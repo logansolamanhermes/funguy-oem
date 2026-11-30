@@ -8,8 +8,8 @@ Supplier: [SUPPLIER LEGAL NAME / 供應商名稱] · Date: ________
 | Item | Requirement |
 |---|---|
 | Format | 100 g bar, moulded, **10 squares of 10 g**, snap-apart |
-| Emboss | FC monogram on every square, depth ____ mm, per drawing FG-MOLD-001 |
-| Cacao | 85% couverture declared; **finished cacao ≥83%** — final label figure agreed from the couverture's actual cocoa solids |
+| Emboss | FC monogram on every square, depth ____ mm, per drawing FG-MOLD-001; **mould material PC plastic, food-grade with contact declaration** |
+| Cacao | **87% couverture; finished cacao must be ≥85.0% — label 85%** |
 | Chocolate system | Cocoa mass + cane sugar + cocoa butter (+ soy lecithin, vanilla). **No CBS / 代可可脂, no palm kernel oil, no compound coating** |
 | Extract inclusion | **2.0 g per 100 g bar** (2.0%), milled <30 µm, dispersed without grittiness |
 | Added cocoa butter | +1.5% for viscosity (declare on label if it changes composition) |

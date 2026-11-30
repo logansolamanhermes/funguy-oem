@@ -14,8 +14,8 @@ PO No. FG-PO-2026-001 · Date: ____ · Page 1 of 1
 
 | # | Description / 品名 | Spec ref | Qty | Unit price (pre-tax) | Amount |
 |---|---|---|---|---|---|
-| 1 | 85% functional dark chocolate bar, 100 g, 10 squares, FC monogram embossed / 85%機能巧克力 100g | Spec Sheet FG-SPEC-001 v__ | 2,000 pcs | NT$________ | NT$________ |
-| 2 | Custom logo mould / 客製化logo模具 | Drawing FG-MOLD-001 | 1 | NT$________ (free if 代工 fee ≥ NT$[THRESHOLD]) | NT$________ |
+| 1 | 85% functional dark chocolate bar (87% couverture), 100 g, 128 x 78 x 10 mm, 10 squares, FC monogram embossed / 85%機能巧克力 100g（87%調溫巧克力） | Spec Sheet FG-SPEC-001 v__ | 2,000 pcs | NT$________ | NT$________ |
+| 2 | **PC plastic** custom logo mould, food-grade / PC塑膠客製化模具（食品級） | Drawing FG-MOLD-001 | 1 | NT$________ (free if 代工 fee ≥ NT$[THRESHOLD]) | NT$________ |
 
 Subtotal (未稅) NT$________ · Business tax 5% (營業稅) NT$________ · **Total (含稅) NT$________**
 

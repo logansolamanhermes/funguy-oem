@@ -12,16 +12,18 @@ Anything left blank after the first production run is a defect in this process.
 
 | # | Decision | Where in spec | Your answer |
 |---|---|---|---|
-| A1 | **Cacao %: print 83% (85% couverture) or 85% (87% couverture)?** | §0 | |
-| A2 | Couverture brand + product code | §2 RM-01 | |
+| A1 | ~~Cacao %: 83% or 85%~~ — **DECIDED: label 85% on 87% couverture** | §0 | ✅ done |
+| A2 | **87% couverture brand + product code + price delta vs 85%** | §2 RM-01 | |
 | A3 | Extract supplier (and whether factory buys or we supply) | §2 RM-02 | |
 | A4 | Vanilla: extract / powder / none — and quantity | §2 | |
 | A5 | Python: shelf life in months | §1 | |
 | A6 | HS code (confirm with broker) | §1 | |
-| A7 | **Cavity dimensions: match the silicone (100 g) or the CAD (81 g)?** | FGC-DIM-001 §2.1 | |
-| A8 | **Bar thickness 10 mm vs board thickness — does the wrapped bar fit the 13 mm carton?** | FGC-DIM-001 §2.2 | |
+| A7 | ~~Cavity dimensions~~ — **RESOLVED: bar is 128 × 78 × 10, 3 mm border, 34.5 × 22.0 × 10 cavities, 100 g confirmed** | FGC-DIM-001 §2.1 | ✅ done |
+| A7b | **Measure the exact border on the test bar** (±0.5 mm border = ±5 g bar weight) | FGC-DIM-001 §2.1 | |
+| A7c | **How many PC mould sets to buy** (one 10-cavity set ≈ 17 working days per 2,000 bars) | FGC-DIM-001 §2.4 | |
+| A8 | **Board caliper — does a 10.2 mm wrapped bar fit the 13 mm carton?** (fails on 1.5 mm board) | FGC-DIM-001 §2.2 | |
 | A9 | **Five printed SKUs vs FOCUS-only launch — which recipe set is committed?** | FGC-DIM-001 §3 | |
-| A10 | Batch size the factory will run (kg / bars) | §6 | |
+| A10 | Batch size the factory will run (kg / bars) — now constrained by PC mould throughput | §6 | |
 
 ## B. PROCESS — machine-specific, ask the factory to propose
 
@@ -63,6 +65,18 @@ Anything left blank after the first production run is a defect in this process.
 | D5 | Shipper grade + bars per shipper | §10.3 | |
 | D6 | Insulation trigger temperature | §10.3 | |
 | D7 | Colour proof acceptance method (ΔE vs visual) | §10.4 | |
+
+## D2. PC MOULD — specific to the chosen material
+
+| # | 項目 | 位置 | 您的決定 |
+|---|---|---|---|
+| D2-1 | **食品級 PC 聲明 + 食品接觸證明**（不得含回收料） | FGC-DIM-001 §2.4 | |
+| D2-2 | **模具組數**（依每週產能需求推算） | §2.4 | |
+| D2-3 | 模具額定循環次數與淘汰標準（刮傷／霧化即換） | §2.4 | |
+| D2-4 | 清潔方式（禁用研磨劑與含氯消毒劑） | §2.4 | |
+| D2-5 | 平放、陰涼、避光的存放方式（PC 會永久變形） | §2.4 | |
+| D2-6 | 每 1,000 片攤提的模具更換成本 | §2.4 | |
+| D2-7 | **首批量測 10 個模穴各自的重量**（PC 較易變異） | §9.1 | |
 
 ## E. LABELLING & CODING
 
@@ -108,13 +122,15 @@ Anything left blank after the first production run is a defect in this process.
 
 ## THE SIX THAT MATTER MOST
 
-1. **A1 — 83% or 85%.** Blocks artwork and the couverture order. Wrong answer here is a
-   label-integrity failure and the one thing this brand cannot survive.
+1. ~~A1 — 83% or 85%~~ **DECIDED: 85% on 87% couverture.** Remaining task: verify the
+   couverture arrives at 87% — a 86.4% delivery makes the label false.
 2. **A3 — extract supplier and who buys it.** The 8:1 ratio in writing, or the dose claim
    collapses to 2 g. This is the product.
 3. **C1 — bloom limit.** Without a number, the factory's "bloom is normal" clause stands
    and every transit failure is our cost.
 4. **G1 — Incoterm.** Determines who owns the goods when they melt.
-5. **G10 — landed cost per bar.** Replaces the an earlier figure assumption in internal reference with a real number.
+5. **G10 — landed cost per bar.** The only figure that should drive retail pricing.
+6. **A7c — how many PC mould sets.** One 10-cavity mould needs ~17 working days for
+   2,000 bars; the quantity and the mould count are now the same decision.
 
 Everything else can be filled while the first batch is being made. These five cannot.

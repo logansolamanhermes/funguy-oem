@@ -491,16 +491,17 @@ nothing is invented.</p>
   <div class="metric"><span class="k">Documents</span><span class="v">7</span><span class="s">spec + forms</span></div>
   <div class="metric"><span class="k">Sections</span><span class="v">18</span><span class="s">master spec</span></div>
   <div class="metric"><span class="k">Open fields</span><span class="v">114</span><span class="s">buyer decisions</span></div>
-  <div class="metric"><span class="k">Bar</span><span class="v">100 g</span><span class="s">128 &times; 78 &times; 10 mm</span></div>
+  <div class="metric"><span class="k">Bar</span><span class="v">100 g</span><span class="s">128 &times; 78 &times; 10 mm ✓</span></div>
   <div class="metric"><span class="k">Carton</span><span class="v">135&times;86&times;13</span><span class="s">mm external</span></div>
 </div>
 
 <div class="note"><span class="lab">Read this first</span>
-<p>Section 0 is one blocking decision: 98 g of <strong>85% couverture</strong> plus 2 g
-extract yields <strong>83.3%</strong> cacao, so the honest label is 83%. Printing 85%
-requires <strong>87% couverture</strong>. Separately, the CAD as drawn implies
-<strong>81 g</strong> bars against the 100 g measured in silicone &mdash; measure the
-mould before steel is cut.</p></div>
+<p><strong>Decided:</strong> 85% label, on <strong>87% couverture</strong> (98 g &times; 0.87
+= 85.26 g cocoa). <strong>Confirmed:</strong> the bar is <strong>128 &times; 78 &times; 10 mm</strong>
+and weighs <strong>100 g</strong>; at a 3 mm border the geometry closes to within 0.1 mm.
+<strong>Open:</strong> the exact border width (&plusmn;0.5 mm = &plusmn;5 g), the board caliper
+(a 10.2 mm wrapped bar does not fit a 13 mm carton on 1.5 mm board), and how many
+<strong>PC mould sets</strong> to buy &mdash; one 10-cavity set needs ~17 working days per 2,000 bars.</p></div>
 
 <p class="h2plain">Documents</p>
 <div class="docs">__CARDS__</div>
@@ -516,8 +517,9 @@ mould before steel is cut.</p></div>
       <p>Specs, artwork and site pages say &ldquo;awaiting report&rdquo; until a real
       third-party COA exists.</p></div>
     <div class="blk stop"><span class="lab">What stops it today</span>
-      <p>The cacao figure is undecided, the mould dimensions are unmeasured, the carton
-      may not clear a wrapped bar, and five printed SKUs conflict with a one-recipe launch.</p></div>
+      <p>The border width is unmeasured, the carton board may be too thick for a wrapped
+      bar, PC mould count is undecided against a 17-day throughput, and five printed SKUs
+      conflict with a one-recipe launch.</p></div>
   </div>
 </section>
 

@@ -1,5 +1,5 @@
 # FGC-DIM-001 — BAR, MOULD AND PACK DIMENSIONS
-**Revision 0.2 · 16 November 2026 · weight CONFIRMED by factory-tested mould; footprint still to measure**
+**Revision 0.3 · 16 November 2026 · bar dimensions CONFIRMED by buyer; mould is PC, not steel**
 Attach this to FGC-MPS-001 as the controlling dimensional data.
 
 ---
@@ -9,80 +9,127 @@ Attach this to FGC-MPS-001 as the controlling dimensional data.
 | Item | Value | Source |
 |---|---|---|
 | Carton, external | **135 × 86 × 13 mm** | Buyer measurement |
-| Bar, finished | **128 × 78 × 10 mm** | Buyer measurement |
+| Bar, finished — **CONFIRMED** | **128 × 78 × 10 mm** (this is the bar, and the mould is built to it) | Buyer measurement |
 | Cavities per bar | **10**, arranged **2 columns × 5 rows** | CAD view |
 | Cavity emboss | circular emblem, outer ring + spiral motif | CAD view |
 | Bar weight, **confirmed** | **100 g per bar**, 85% dark chocolate + extract mix | Buyer poured a real test bar, 16 Nov 2026 |
 | Boxes on hand | **2,500** | Buyer measurement |
-| Moulds on hand | **silicone**, 10-cavity, bar weighed at ~100 g | Buyer |
+| Moulds on hand | **silicone** trial mould (10-cavity) + **PC plastic** production moulds | Buyer |
 | Wrap | **thin aluminium foil sheet** (not a printed foil pouch) | Buyer |
 
-**Status of the CAD:** the four-view drawing shows an outer plate of
-127.99 × 78.00 mm with a 5.00 mm border and 10.00 mm overall thickness. **The
-cavity depth is not dimensioned separately from the plate thickness** — the
-10.00 mm is the plate, and the cavities are milled into it.
+**Status of the CAD:** the four-view drawing shows 127.99 × 78.00 mm with a
+5.00 mm border and 10.00 mm overall thickness — **that outer profile is the bar**.
+The cavity depth is not dimensioned separately on the drawing, which is what
+created the earlier confusion: the drawing gives the bar's outer size and its
+border, but not the cavity depth as a separate figure. At a 3 mm border the
+cavity is 34.5 × 22.0 × 10 mm and the maths closes to 100.2 g (§2.1).
 
 ---
 
-## 2. THREE ARITHMETIC CONFLICTS TO RESOLVE BEFORE STEEL IS CUT
+## 2. WHAT IS CONFIRMED, AND WHAT STILL NEEDS MEASURING
 
-The silicone mould produced ~100 g bars. The CAD, as drawn, does not.
+The silicone trial mould produces **100 g bars**. The CAD, read as a solid block,
+seemed to imply 81 g — but that reading was wrong: the missing 24% is the snap
+gaps and border, not absent chocolate. See §2.1.
 
-### 2.1 RESOLVED — 100 g confirmed, and that tells us what 128 × 78 × 10 is
+### 2.1 CONFIRMED — 100 g, 128 × 78 × 10 mm, and the arithmetic now agrees
 
-The buyer poured a test bar: **85% dark chocolate plus the extract mix weighs
-100 g in the silicone mould.** Weight is settled. No arithmetic dispute remains.
+The buyer poured a test bar: **85% dark chocolate plus extract weighs 100 g**, and
+**128 × 78 × 10 mm is the bar itself** — the mould is built to that dimension.
 
-But the arithmetic now explains the CAD. 100 g of dark chocolate at a density of
-~1.32 g/cm³ occupies **75.8 cm³**. The plate envelope of 128 × 78 × 10 mm is
-**99.8 cm³** — so the chocolate fills only **76%** of it.
+**An earlier revision of this sheet claimed 128 × 78 × 10 was the mould plate and
+that the bar must be smaller. That was wrong.** It assumed a solid chocolate
+block. At a **3 mm** border and a **2 × 5** cavity grid the numbers land exactly:
 
-> **Therefore 128 × 78 × 10 mm is the silicone plate, not the bar.** The bar
-> itself is smaller than its plate: roughly **72 × 122 mm at ~10 mm deep** if the
-> borders are 3 mm, or **68 × 118 mm at ~12 mm deep** if the borders are 5 mm.
+| Check | Calculation | Result |
+|---|---|---|
+| Cavity | (78 − 3×3)/2 × (128 − 6×3)/5 | **34.50 × 22.00 × 10 mm** |
+| Footprint width | 2 × 34.5 + 3 × 3.0 | **78.0 mm ✓** |
+| Footprint length | 5 × 22.0 + 6 × 3.0 | **128.0 mm ✓** |
+| Volume per cavity | 34.5 × 22.0 × 10 | 7.59 cm³ |
+| Mass per cavity at 1.32 g/cm³ | 7.59 × 1.32 | **10.02 g** |
+| **Bar mass** | 10 × 10.02 | **100.2 g ✓** |
 
-| Border | Cavity | Chocolate footprint | Depth needed for 100 g |
-|---|---|---|---|
-| 3 mm | 34.5 × 22.0 mm | ~72 × 122 mm | 9.98 mm |
-| 4 mm | 33.0 × 20.8 mm | ~70 × 120 mm | 11.04 mm |
-| 5 mm | 31.5 × 19.6 mm | ~68 × 118 mm | 12.27 mm |
+The 24% difference between the 99.8 cm³ envelope and the 75.8 cm³ of actual
+chocolate is the **snap-line gaps and edge border**, not a smaller bar. Width and
+length close to within 0.1 mm, and the weight matches the measured 100 g.
 
-**Two consequences:**
+**Therefore: the bag of open questions here shrinks to one — the exact border
+width.** 3.0 mm gives 100.2 g; 2.5 mm gives 105.2 g; 3.5 mm gives 95.3 g. A
+0.5 mm change moves the bar weight by ±5 g, which is outside the 100 g ± 2 g
+tolerance. **Measure the border on the test bar and record it**, because it is
+the parameter that decides whether every bar makes weight.
 
-1. **The carton is probably oversized.** A ~110 × 69 mm bar in a 135 × 86 mm
-   carton leaves **12.5 mm** of slack per side (X) and **8.5 mm** (Y). A bar that
-   rattles is a broken bar in transit and a cheap-feeling unboxing. Either the
-   carton needs an insert/内衬, or it is too big.
-2. **The dimension to send the mould maker and the carton printer is the
-   CHOCOLATE FOOTPRINT**, not the plate. Measure a real bar with callipers —
-   length, width, thickness — and one square. That number is currently unknown.
+| Border | Cavity | Bar weight |
+|---|---|---|
+| 2.5 mm | 35.25 × 22.60 × 10 mm | 105.2 g — too heavy |
+| **3.0 mm** | **34.50 × 22.00 × 10 mm** | **100.2 g — correct** |
+| 3.5 mm | 33.75 × 21.40 × 10 mm | 95.3 g — too light |
 
-> **Action:** measure the test bar and record it here. Until then the CAD, the
-> carton fit and the foil length are all being specified off the wrong number.
+### 2.2 The carton fit is tight — which is correct, but leaves no room for error
 
-### 2.2 The box may not close over the wrapped bar
-The bar's *thickness* is not 10 mm — 10 mm is the plate. If a 100 g bar is
-~10 mm deep it is only because the borders are ~3 mm. Measure it. Assuming a
-10.2 mm wrapped bar:
+At 128 × 78 mm in a 135 × 86 mm carton the clearance is only
+**3.5 mm per side (width)** and **4.0 mm per side (length)**. That is right for a
+foil-wrapped bar: enough to slide in, not enough to rattle. **No insert needed —
+my earlier "oversized carton" note was based on the wrong bar size and is withdrawn.**
 
-| Board | Internal height | Bar + foil (10.2 mm) | Clearance |
+The risk moves to the **height**:
+
+| Board thickness | Internal height (ext. 13 mm) | Bar + foil (10.2 mm) | Clearance |
 |---|---|---|---|
 | 1.0 mm | 11.0 mm | 10.2 mm | +0.8 mm ✓ |
 | 1.2 mm | 10.6 mm | 10.2 mm | +0.4 mm ✓ |
 | **1.5 mm** | **10.0 mm** | **10.2 mm** | **−0.2 mm ✗** |
 | 2.0 mm | 9.0 mm | 10.2 mm | −1.2 mm ✗ |
 
-Rigid greyboard is usually 1.5–2.0 mm. If the carton is 1.5 mm board and the bar
-really is 10 mm thick, the bar **cannot sit inside once foil-wrapped**. But if a
-measured bar comes in at 9 mm, the same carton works on 1.5 mm board.
-**Test one wrapped bar in one real carton before the run** — this is a ten-minute
-test that decides whether 2,500 cartons are usable.
+Rigid greyboard is usually 1.5–2.0 mm. **On 1.5 mm board the wrapped bar does not
+fit.** Confirm the board caliper and test one wrapped bar in one real carton —
+ten minutes that decides whether 2,500 cartons are usable.
 
 ### 2.3 Foil wrap has no machine specified
 Thin aluminium sheet is hand-wrap or semi-auto only. It has no seal, so it gives
 **no barrier and no tamper evidence** — the carton must carry both. Confirm:
 one sheet per bar, folded ends, sticker or heat-seal tab, and who does it (factory
 or a separate packer).
+
+### 2.4 The mould is PC plastic, not steel — this changes the production plan
+
+**Buyer confirmed: the mould will be PC (polycarbonate) plastic, not a machined
+steel mould.**
+
+That is a legitimate choice for a 10-cavity bar mould — PC is cheap to tool,
+transparent (you can see fill and bubbles), and standard for craft chocolate.
+But it constrains throughput, and that constraint has not been priced:
+
+| Cycle time (mould → fill → set → demould) | 200 fills for 2,000 bars | Working days (8 h) |
+|---|---|---|
+| 30 min | 100 h | 12.5 |
+| 40 min | 133 h | 16.7 |
+| 50 min | 167 h | 20.8 |
+| 60 min | 200 h | 25.0 |
+
+> **2,000 bars cannot come off one 10-cavity PC mould in a sensible window.**
+> At a realistic 40-minute cycle it is ~17 working days of continuous mould
+> occupancy. Either the factory buys **multiple PC mould sets** (cheap — this is
+> the point of PC), or the run is split across weeks, or the quantity drops.
+
+**PC-specific requirements that must be in the spec:**
+
+| Item | Requirement |
+|---|---|
+| Food contact | **Food-grade PC only**, with a food-contact declaration. No regrind, no unknown recycled PC |
+| Temperature limit | PC softens well below steel service temps — **demould and clean within the mould's rated range**; no hot-water wash above the maker's limit |
+| Flex life | PC moulds flex to release; record rated cycles and **retire at the maker's limit** (scratched or crazed moulds produce dull bars) |
+| Cleaning | No abrasives, no chlorinated sanitisers on PC; document the approved method |
+| Storage | Flat, cool, away from heat and sunlight — PC warps and holds warp permanently |
+| Quantity | `[ FILL: how many mould sets ]` — sized to the weekly output required |
+| Replacement | Budget per 1,000 bars, so the cost model includes mould attrition |
+| Ownership | Moulds paid for by the LLC remain LLC property, marked and returned on termination (unchanged) |
+
+**Weight tolerance consequence:** PC moulds vary slightly more than machined steel
+across cavities because they flex. The 100 g ± 2 g acceptance test (§9.1 of
+FGC-MPS-001) must be run **across all ten cavities**, not on a pooled sample, and
+recorded per cavity on the first batch.
 
 ---
 
@@ -92,7 +139,8 @@ or a separate packer).
 |---|---|---|
 | Boxes on hand | 2,500 | 500 spare over a 2,000-bar run — reasonable waste allowance (25%) |
 | Boxes vs 5 printed SKUs | 500 per SKU | **Contradicts the FOCUS-only launch decision.** Five printed SKUs at 500 boxes each cannot fill a 2,000-bar run of one recipe |
-| Carton size vs bar size | slack 12.5 / 8.5 mm per side if the bar is ~110 × 69 | oversized unless an insert is added (§2.1) |
+| Carton vs bar | slack 3.5 / 4.0 mm per side | correct fit; height is the real risk on 1.5 mm board (§2.2) |
+| Mould throughput | PC, 10 cavities, ~40 min/cycle | ~17 working days for 2,000 bars on one mould (§2.4) — buy multiple sets |
 | Bar weight | ~100 g | Matches the spec's 100 g net weight ✓ |
 | Squares | 10 | Matches spec ✓ |
 | Extract per bar | 2.0 g | Consistent with measured 100 g after mixing ✓ |

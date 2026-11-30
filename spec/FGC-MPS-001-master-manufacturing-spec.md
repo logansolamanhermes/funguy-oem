@@ -3,7 +3,7 @@
 **Document:** FGC-MPS-001 · **Revision:** 0.1 DRAFT · **Date:** 16 November 2026
 **Buyer:** Fungi Socolatae LLC (Wyoming, US) · **Brand:** Fun Guy Chocolate
 **Manufacturer:** [SUPPLIER LEGAL NAME / 供應商名稱], Taichung
-**Production context (16 Nov 2026):** **2,500 cartons already printed and on hand**; silicone mould **confirmed at 100 g/bar by a real test pour**; wrap is thin aluminium foil sheet. **Five printed SKUs exist — see the SKU conflict in FGC-DIM-001 §3 and resolve before production.**
+**Production context (16 Nov 2026):** **2,500 cartons on hand**; **bar 128 × 78 × 10 mm confirmed, 100 g confirmed by test pour**; **PC plastic moulds, not steel**; **87% couverture decided, label 85%**; wrap is thin aluminium foil sheet. **Five printed SKUs exist — see the SKU conflict in FGC-DIM-001 §3 and resolve before production.**
 
 **Status:** FRAMEWORK — fields marked `[ FILL ]` must be completed and signed before production. Fields marked `🔒` are locked decisions and must not be changed without a written revision.
 
@@ -29,24 +29,36 @@ agreements are void.
 
 ---
 
-# ⚠ SECTION 0 — THE ONE DECISION THAT BLOCKS EVERYTHING
+# SECTION 0 — DECIDED: 85% ON 87% COUVERTURE
 
-**Cacao percentage: 83% or 85%?**
+**Cacao percentage: settled. Label 85%, using 87% couverture.**
 
-Our locked formulation (6 Nov minutes) uses **85% couverture**, which yields
-**83.3% finished cacao** — so the honest label is **83%**.
+The buyer selected **option B**: 98 g of **87% couverture** plus 2 g extract.
 
-But: the factory's quotation is for **"85% 機能巧克力"**, the packaging renders
-say **"85% DARK CHOCOLATE"**, and the brand guide says 85%.
+| Check | Calculation | Result |
+|---|---|---|
+| Cocoa from couverture | 98 g × 0.87 | **85.26 g** |
+| Total bar | 100 g | — |
+| **Finished cacao** | 85.26 / 100 | **85.3% → label 85% ✓** |
 
-| Option | Formulation | Label | Consequence |
-|---|---|---|---|
-| **A. Print 83%** | 98 g of 85% couverture + 2 g extract | `83% cacao` | Honest to the maths. All five packaging renders must be re-typeset. |
-| **B. Print 85%** | 98 g of **87%** couverture (98 × 0.867 = 85.0 g cacao) | `85% cacao` | Renders stay. Must buy an 87% couverture — confirm availability and price. |
-| **C. Print 85% with 85% couverture** | current formulation | `85% cacao` | ❌ **Rejected — it is arithmetically false and would fail a label audit.** |
+`83%` is **no longer a live option** — the packaging artwork says 85% and the
+formulation now supports it. The spec, artwork, COA and website all read 85%.
 
-> **DECISION: `[ FILL: A or B ]`** — made by ____________ on ____________.
-> Until this is filled, artwork cannot be released and the factory cannot quote the right couverture.
+**What this cascades into (all must be updated together):**
+
+| Item | Change |
+|---|---|
+| Couverture purchase spec | **87% cocoa solids ±0.5**, cocoa butter only, no CBS |
+| RM-01 supplier part number | `[ FILL: 87% product code ]` — confirm availability and price |
+| Finished-cacao acceptance | **85.0–85.6%** on the COA; anything below 85% cannot be labelled 85% |
+| Artwork | no change — already says 85% |
+| Website / brand guide | no change — already says 85% |
+| Cost | 87% couverture costs more than 85%; `[ FILL: price delta per kg ]` |
+
+> **Verification gate:** the first production batch's COA must show finished cacao
+> ≥85.0%. If the couverture ships at 86.4% instead of 87%, the bar is 84.7% and
+> the label becomes false. **Test the couverture on arrival, not the finished bar
+> only** — a couverture shortfall must be caught before 2,000 bars are poured.
 
 ---
 
@@ -57,7 +69,7 @@ say **"85% DARK CHOCOLATE"**, and the brand guide says 85%.
 | Product name (internal) | FGC-BAR-100-FOCUS |
 | Commercial name | FOCUS — LION'S MANE |
 | Description | Moulded dark chocolate bar with lion's mane extract inclusion |
-| Format | **100 g net — CONFIRMED by factory test pour, 85% dark + extract mix** · 10 snap-apart squares (~10 g each) · silicone plate 128 × 78 × 10 mm · **bar footprint `[ FILL: measure ]`** · carton 135 × 86 × 13 mm (FGC-DIM-001) |
+| Format | **100 g net — CONFIRMED by test pour** · 10 snap-apart squares (~10 g each) · **bar 128 × 78 × 10 mm — CONFIRMED** · carton 135 × 86 × 13 mm (FGC-DIM-001) |
 | Target consumer | Adult, 18+ · no medical claims |
 | Shelf life | `[ FILL: ___ months ]` at ≤24 °C / ≤60% RH |
 | Storage | Cool, dry, odour-free, away from light; **never above 24 °C** |
@@ -73,7 +85,7 @@ say **"85% DARK CHOCOLATE"**, and the brand guide says 85%.
 
 | # | Component | Mass/bar | % | Specification ref | Supplier |
 |---|---|---|---|---|---|
-| 1 | Dark couverture `[ FILL: 85% or 87% ]`, min cocoa butter only | 98.0 g | 98.0% | RM-01 | `[ FILL: Cacao Barry / Callebaut / Valrhona + product code ]` |
+| 1 | Dark couverture **87% cocoa solids**, cocoa butter only | 98.0 g | 98.0% | RM-01 | `[ FILL: Cacao Barry / Callebaut / Valrhona + product code ]` |
 | 2 | Lion's mane 8:1 dual extract, 100% fruiting body, milled <30 µm | 2.0 g | 2.0% | RM-02 | `[ FILL: supplier name ]` |
 | 3 | Cocoa butter (added for viscosity) | 1.5 g | 1.5% | RM-03 | `[ FILL ]` |
 | 4 | Soy lecithin (emulsifier) | 0.3 g | 0.3% | RM-04 | `[ FILL ]` |
@@ -88,15 +100,15 @@ say **"85% DARK CHOCOLATE"**, and the brand guide says 85%.
 | Cocoa butter | 1.5 g | 3.00 kg | kg | `[ FILL ]` kg |
 | Lecithin | 0.3 g | 0.60 kg | kg | `[ FILL ]` kg |
 
-> **Mould / tooling — weight confirmed, footprint still to measure (FGC-DIM-001):**
-> 10-cavity, 2 × 5 grid, plate 127.99 × 78.00 × 10.00 mm, circular emblem emboss.
-> **A factory test pour of 85% dark chocolate + extract weighs 100 g per bar — the
-> weight is settled.** But 100 g of chocolate at ~1.32 g/cm³ is 75.8 cm³ against a
-> 99.8 cm³ plate envelope: the chocolate fills 76% of the plate, so **128 × 78 × 10
-> is the silicone plate and the bar is smaller than it.** The bar footprint
-> (~110 × 69 or ~118 × 68 mm depending on border) must be measured with callipers
-> and recorded before the mould maker cuts steel and before the carton or foil is
-> specified. Mould ownership: LLC property.
+> **Mould / tooling — CONFIRMED (FGC-DIM-001):** 10-cavity, **2 × 5** grid,
+> **bar 128 × 78 × 10 mm**, 3 mm nominal border (34.5 × 22.0 × 10 mm cavities),
+> circular emblem emboss. **Mould material is PC (polycarbonate) plastic, not
+> steel.** A test pour of 87% couverture + extract weighs **100 g per bar**.
+> PC consequences: food-grade only with a food-contact declaration; observe the
+> mould's rated temperature; record and retire at the rated cycle limit; no
+> abrasive or chlorinated cleaning; store flat and cool; **buy multiple mould sets
+> — one 10-cavity mould needs ~17 working days for 2,000 bars** (FGC-DIM-001 §2.4).
+> Mould ownership: LLC property, marked, returned on termination.
 >
 > **Note on the extract:** 4 kg is the theoretical requirement. Buy
 > `[ FILL: ___ ]` kg to cover loss, retained samples and a re-run margin.
@@ -110,7 +122,7 @@ say **"85% DARK CHOCOLATE"**, and the brand guide says 85%.
 ## 3.1 RM-01 — Dark couverture
 | Parameter | Requirement | AC |
 |---|---|---|
-| Cocoa solids | `[ FILL: 85% or 87% ]` ±0.5 | COA on arrival |
+| Cocoa solids | **87% ±0.5** — verified on arrival against the COA | COA on arrival |
 | Fat | cocoa butter only; **no CBS / 代可可脂, no palm kernel oil, no compound coating** | declaration + COA |
 | Format | callets or block `[ FILL ]` | visual |
 | Appearance | glossy, no bloom, no foreign odour | visual + sensory |
@@ -247,9 +259,10 @@ a first run; accuracy matters more than tidiness.
 | Test | Method | AC |
 |---|---|---|
 
-| Dimensions (bar) | callipers | **`[ FILL: length × width × thickness ]`** ± `[ FILL ]` — MEASURE a real bar; 128 × 78 × 10 is the plate, not the bar (FGC-DIM-001 §2.1) |
+| Dimensions (bar) | callipers | **128 × 78 × 10 mm** ± `[ FILL ]` (confirmed, FGC-DIM-001) |
 | Weight | calibrated scale, `[ FILL: n ]` bars | **100 g ± `[ FILL: 2 ]` g — confirmed attainable** |
 | Squares per bar | count | exactly **10** in a **2 × 5** grid; emboss = circular emblem (outer ring + spiral) fully formed |
+| Weight per cavity | each of the 10 cavities, first batch | **10.0 g ± `[ FILL ]` g per cavity** — PC moulds flex, so check all ten, not a pooled sample |
 | Emboss | visual vs golden sample | FC monogram fully formed on every square |
 | Colour / gloss | visual vs golden sample under `[ FILL: lux ]` | match |
 | Snap | sensory panel `[ FILL: n ]` people | clean snap, no crumb |
