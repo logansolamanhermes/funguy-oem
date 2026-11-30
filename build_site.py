@@ -24,7 +24,7 @@ CSS = """
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:74px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:82px}
 body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 
 .hd{position:sticky;top:0;z-index:40;height:58px;background:rgba(245,245,239,.94);
@@ -59,7 +59,8 @@ body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit
  font:500 10.5px/1.3 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .side .status .dot{width:7px;height:7px;background:#3B7A2F}
 
-main{padding:26px 28px 90px;min-width:0}
+main{padding:30px 28px 90px;min-width:0}
+.card, .note, .metrics{scroll-margin-top:82px}
 h1{font:700 clamp(24px,3.2vw,32px)/1.15 var(--display);letter-spacing:-.02em;margin:10px 0 8px}
 .lede{font-size:15.5px;color:var(--muted);max-width:70ch;margin-bottom:22px}
 
@@ -186,10 +187,17 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
 def inline(s: str) -> str:
     s = H.escape(s)
     s = re.sub(r"\[\s*FILL[^\]]*\]", lambda m: f'<span class="fill">{m.group(0)}</span>', s)
-    s = re.sub(r"`([^`]+?)`", r"<code>\1</code>", s)
-    s = re.sub(r"(?<![\w*])\*\*(.+?)\*\*(?![\w*])", r"<strong>\1</strong>", s)
-    s = re.sub(r"(?<![\w*])\*([^*\n]+?)\*(?![\w*])", r"<em>\1</em>", s)
+    s = re.sub(r"`([^`]+?)`", lambda m: "<code>" + m.group(1).replace("*", "&#42;") + "</code>", s)
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', s)
+    # bold: run repeatedly so nested/overlapping spans collapse cleanly
+    for _ in range(3):
+        new = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+        if new == s:
+            break
+        s = new
+    s = re.sub(r"(?<![\w*])\*([^*\n]+?)\*(?![\w*])", r"<em>\1</em>", s)
+    # anything left is a stray marker: drop it rather than show asterisks
+    s = s.replace("**", "")
     return s.replace("\U0001F512", '<span class="lock">locked</span>')
 
 
@@ -258,10 +266,27 @@ def md_body(md: str) -> str:
             continue
         if st.startswith("- "):
             items = []
-            while i < len(lines) and lines[i].strip().startswith("- "):
-                items.append(inline(lines[i].strip()[2:]))
-                i += 1
-            out.append("<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>")
+            while i < len(lines):
+                cur = lines[i]
+                cur_st = cur.strip()
+                if cur_st.startswith("- "):
+                    items.append(cur_st[2:])
+                    i += 1
+                    # absorb wrapped continuation lines (indented, not a new bullet)
+                    while i < len(lines):
+                        nxt = lines[i]
+                        nxt_st = nxt.strip()
+                        if (not nxt_st or nxt_st.startswith(("- ", "#", "|", ">", "```"))
+                                or nxt == "---" or re.match(r"^\d+\.\s", nxt_st)):
+                            break
+                        if nxt.startswith((" ", "\t")):
+                            items[-1] += " " + nxt_st
+                            i += 1
+                        else:
+                            break
+                else:
+                    break
+            out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ul>")
             continue
         if re.match(r"^\d+\.\s", st):
             items = []
