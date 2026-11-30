@@ -1,106 +1,186 @@
 #!/usr/bin/env python3
-"""Build the public GitHub Pages HTML from the markdown sources.
+"""Build the public OEM documentation site in the NextStop docs shell style.
 
-Mobile-first: sticky-free single column, horizontally scrollable tables with a
-swipe hint, FILL fields highlighted, lock glyph rendered as a text badge so it
-does not depend on emoji fonts.
+Layout modelled on the technical build spec shell already used by the owner:
+58px sticky header, left sidebar with expandable groups, content column of
+section cards, each with an eyebrow ID, a status badge and paired
+"what is true / what stops it" blocks. Space Grotesk + Inter, #F5F5EF paper.
 
-Usage:  python3 build_site.py
-Output: index.html + spec/*.html + forms/*.html in this directory.
+Run:  python3 sync_private.py && python3 build_site.py
 """
 import html as H
 import os
 import re
 
-REPO = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 CSS = """
-:root{--ink:#161311;--paper:#F2ECE1;--gold:#D4AF6A;--bronze:#8C6239;--cobalt:#1B4DFF;
---rule:rgba(22,19,17,.16);--muted:#6b5c4c}
+:root{
+  --paper:#F5F5EF; --ink:#111513; --muted:#5C635C; --line:#E3E5DF;
+  --card:#FFFFFF; --lime:#D8F06B; --lime-ink:#2B3300;
+  --warn:#B4232A; --tan:#8A6A21; --tan-bg:#F6EEDA;
+  --sans:Inter,"Noto Sans TC","Noto Sans SC",ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang HK",sans-serif;
+  --display:"Space Grotesk","Noto Sans TC",ui-sans-serif,system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);
-font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;
--webkit-font-smoothing:antialiased;padding:0 0 60px}
-a{color:var(--bronze);text-decoration:none;border-bottom:1px solid rgba(140,98,57,.35)}
-a:active{color:var(--cobalt)}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px}
-header{background:var(--ink);color:var(--paper);padding:26px 0 22px;margin-bottom:26px}
-header .wrap{padding:0 18px}
-.eyebrow{font:600 10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
-text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block}
-header h1{font-size:clamp(22px,6vw,30px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
-header p{color:rgba(242,236,225,.72);font-size:13.5px;margin-top:8px}
-.back{display:inline-block;margin-top:14px;font:600 11px/1 ui-monospace,monospace;
-letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:0}
-h1,h2,h3,h4{line-height:1.22;letter-spacing:-.015em}
-h1{font-size:clamp(24px,7vw,34px);margin:0 0 14px}
-h2{font-size:clamp(19px,5vw,24px);margin:38px 0 12px;padding-top:16px;border-top:1px solid var(--rule)}
-h3{font-size:17px;margin:26px 0 8px}
-h4{font-size:15px;margin:20px 0 6px;color:var(--bronze)}
-p,li{font-size:15.5px}
-p{margin:0 0 12px}
-ul,ol{margin:0 0 14px 20px}
-li{margin-bottom:7px}
-strong{font-weight:700}
-code{font:600 .88em/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(22,19,17,.055);
-padding:1.5px 5px;border-radius:2px;word-break:break-word}
-hr{border:0;border-top:1px solid var(--rule);margin:26px 0}
-blockquote{border-left:3px solid var(--gold);background:rgba(212,175,106,.13);
-padding:12px 14px;margin:14px 0;font-size:14.5px}
-blockquote p{margin:0 0 6px}
-blockquote p:last-child{margin:0}
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 0;
-border:1px solid var(--rule);border-radius:3px;background:rgba(255,255,255,.42)}
-table{border-collapse:collapse;width:100%;min-width:440px;font-size:13.5px}
-th{background:rgba(22,19,17,.06);text-align:left;font:700 10.5px/1.35 ui-monospace,monospace;
-letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:9px 10px;
-border-bottom:1px solid var(--rule);white-space:nowrap}
-td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:74px}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+
+.hd{position:sticky;top:0;z-index:40;height:58px;background:rgba(245,245,239,.94);
+ backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--line);
+ display:flex;align-items:center;gap:12px;padding:0 16px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--lime);
+ box-shadow:0 0 0 1px rgba(43,51,0,.25);flex:0 0 auto}
+.brand{font:700 15px/1 var(--display);letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--muted);font-weight:500}
+.hd-links{margin-left:auto;display:flex;gap:6px}
+.hd-links a{font:600 12px/1 var(--sans);color:var(--ink);text-decoration:none;
+ padding:8px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.hd-links a:hover{background:#fff;border-color:var(--line)}
+.menu-btn{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);
+ border-radius:6px;padding:8px 11px;font:600 12px/1 var(--sans);cursor:pointer;color:var(--ink)}
+
+.shell{display:grid;grid-template-columns:268px minmax(0,1fr);max-width:1400px;
+ margin:0 auto;align-items:start}
+.side{position:sticky;top:58px;height:calc(100vh - 58px);overflow-y:auto;
+ padding:18px 12px 40px;border-right:1px solid var(--line)}
+.eyebrow{font:600 10.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+ color:var(--muted);display:block}
+.side .eyebrow{margin:0 0 12px 6px}
+.grp{margin-bottom:6px}
+.grp>span{display:block;padding:8px 10px;font:600 13.5px/1.3 var(--sans)}
+.grp .kids{list-style:none;margin:0 0 8px;padding-left:12px;border-left:1px solid var(--line)}
+.grp .kids a{display:block;padding:8px 10px;border-radius:6px;font:500 13px/1.35 var(--sans);
+ color:var(--ink);text-decoration:none}
+.grp .kids a:hover{background:#fff}
+.grp .kids a.on{background:var(--lime);color:var(--lime-ink);font-weight:600}
+.side .status{margin:16px 6px 0;display:flex;align-items:center;gap:8px;
+ font:500 10.5px/1.3 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.side .status .dot{width:7px;height:7px;background:#3B7A2F}
+
+main{padding:26px 28px 90px;min-width:0}
+h1{font:700 clamp(24px,3.2vw,32px)/1.15 var(--display);letter-spacing:-.02em;margin:10px 0 8px}
+.lede{font-size:15.5px;color:var(--muted);max-width:70ch;margin-bottom:22px}
+
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin:0 0 24px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 13px}
+.metric .k{font:600 9.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+ color:var(--muted);display:block;margin-bottom:6px}
+.metric .v{font:700 20px/1.1 var(--display);letter-spacing:-.02em;display:block}
+.metric .s{font-size:11.5px;color:var(--muted);display:block;margin-top:4px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+ padding:18px 20px 20px;margin:0 0 14px}
+.card>.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+ align-items:start;gap:10px 12px;
+ padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.card>.head .id{font:600 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+ color:var(--muted);padding-top:5px;white-space:nowrap;grid-column:1}
+.card>.head h2{font:700 18.5px/1.28 var(--display);letter-spacing:-.015em;
+ grid-column:2;min-width:0}
+.badge{font:700 9px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+ padding:6px 8px;border-radius:5px;white-space:nowrap;grid-column:3;justify-self:end}
+.b-open{background:var(--tan-bg);color:var(--tan)}
+.b-ok{background:#E6F2E0;color:#2F6B27}
+.b-stop{background:#FBE7E8;color:var(--warn)}
+.b-lock{background:#E4E8FB;color:#243B8F}
+
+.pair{display:grid;gap:10px}
+.blk{border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.blk .lab{font:600 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+ color:var(--muted);display:block;margin-bottom:4px}
+.blk.true{border-left-color:#8FBF7A}
+.blk.stop{border-left-color:#D98A8E}
+.blk.stop p{color:var(--warn)}
+.blk p{font-size:14.5px;margin:0}
+.blk p+p{margin-top:7px}
+
+.card h3{font:700 14.5px/1.3 var(--display);margin:18px 0 8px;letter-spacing:-.01em}
+.card h3:first-child{margin-top:0}
+.card h4{font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+ color:var(--muted);margin:16px 0 6px}
+.card p{font-size:14.5px;margin:0 0 10px;max-width:78ch}
+.card ul,.card ol{margin:0 0 12px 18px}
+.card li{font-size:14.5px;margin-bottom:5px}
+.card code{font:600 12.5px/1.4 var(--mono);background:#F1F2EC;border:1px solid var(--line);
+ padding:1px 5px;border-radius:4px;word-break:break-word}
+.card a{color:#1B4DFF;text-decoration:none;border-bottom:1px solid rgba(27,77,255,.3)}
+.card blockquote{border-left:3px solid var(--lime);background:#FAFBEF;padding:10px 12px;
+ border-radius:0 6px 6px 0;margin:10px 0;font-size:14px}
+.card blockquote p{margin:0 0 6px}
+.card blockquote p:last-child{margin:0}
+.card hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 4px;
+ border:1px solid var(--line);border-radius:8px;background:#FCFCF9}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:13px}
+th{background:#F1F2EC;text-align:left;font:700 9.5px/1.3 var(--mono);letter-spacing:.09em;
+ text-transform:uppercase;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
-.swipe{font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;
-color:var(--bronze);margin:6px 0 18px;opacity:.8}
-.fill{background:#FFF3C4;box-shadow:0 0 0 1px #E8CF7A inset;border-radius:2px;font-weight:600;
-padding:1px 4px;font-size:.92em}
-.lock{display:inline-block;font:700 9px/1 ui-monospace,monospace;letter-spacing:.1em;
-text-transform:uppercase;color:#fff;background:var(--cobalt);padding:3px 6px;border-radius:2px;
-vertical-align:1px;white-space:nowrap}
+.swipe{font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+ color:var(--muted);margin:6px 0 14px}
+
+.fill{background:#FFF6C9;box-shadow:0 0 0 1px #E7D27A inset;border-radius:3px;
+ padding:1px 4px;font:600 12px/1.4 var(--mono);white-space:nowrap}
+.lock{display:inline-block;font:700 8.5px/1 var(--mono);letter-spacing:.09em;
+ text-transform:uppercase;color:#fff;background:#243B8F;padding:3px 5px;border-radius:3px;vertical-align:1px}
 .chk{list-style:none;margin-left:0}
-.chk li{padding-left:24px;position:relative}
-.chk li:before{content:"\\2610";position:absolute;left:0;color:var(--bronze);font-size:15px}
-.cards{display:grid;gap:12px;margin:18px 0 8px}
-.card{display:block;background:#fff;border:1px solid var(--rule);border-radius:4px;
-padding:16px 16px 14px}
-.card:active{background:#fffdf5}
-.card .t{font-weight:800;font-size:16px;display:block;color:var(--ink);margin-bottom:4px}
-.card .d{font-size:13.5px;color:var(--muted);display:block;line-height:1.5}
-.card .m{font:600 10px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;
-color:var(--bronze);display:block;margin-bottom:8px}
-.warn{background:var(--ink);color:var(--paper);border-radius:4px;padding:16px 16px 14px;margin:20px 0}
-.warn .h{font:700 10.5px/1.4 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;
-color:var(--gold);display:block;margin-bottom:8px}
-.warn p{font-size:14.5px;color:rgba(242,236,225,.9);margin:0}
-.warn code{background:rgba(242,236,225,.14);color:var(--paper)}
-footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);
-font-size:12px;color:var(--muted)}
+.chk li{padding-left:22px;position:relative}
+.chk li:before{content:"\\2610";position:absolute;left:0;color:var(--muted)}
+
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:0 0 22px}
+.doc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+ border-radius:12px;padding:16px 17px;text-decoration:none;color:inherit;min-height:104px}
+.doc:hover{border-color:#C9CCC2}
+.doc .g{font:600 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+ color:var(--muted);display:block;margin-bottom:8px}
+.doc .t{font:700 15.5px/1.3 var(--display);display:block;margin-bottom:5px}
+.doc .d{font-size:12.5px;color:var(--muted);display:block;line-height:1.45;margin-top:auto;padding-top:6px}
+
+.note{background:#111513;color:#F5F5EF;border-radius:12px;padding:16px 18px;margin:0 0 20px}
+.note .lab{font:700 9.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+ color:var(--lime);display:block;margin-bottom:7px}
+.note p{font-size:14px;margin:0;color:rgba(245,245,239,.92);max-width:80ch}
+.note code{background:rgba(245,245,239,.14);border:0;color:#fff}
+
+.h2plain{font:700 18px/1.25 var(--display);margin:0 0 12px}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
+ font:400 12px/1.6 var(--sans);color:var(--muted)}
+
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);
+   padding:12px 14px 16px}
+  .side[data-open="false"] .grp{display:none}
+  .side[data-open="false"] .status{display:none}
+  main{padding:18px 14px 70px}
+  .menu-btn{display:block}
+  .hd-links{display:none}
+  .card{padding:15px 15px 16px}
+  .card>.head{grid-template-columns:auto minmax(0,1fr);gap:8px 10px;
+   padding-bottom:10px;margin-bottom:12px}
+  .card>.head h2{font-size:16.5px;grid-column:2}
+  .card>.head .id{padding-top:3px;grid-column:1}
+  .badge{grid-column:2;justify-self:start;margin-top:2px}
+}
 @media(prefers-color-scheme:dark){
-  body{background:#171310;color:#EDE6DA}
-  a{color:var(--gold)}
-  header{background:#0F0C0A}
-  .tw{background:rgba(255,255,255,.04)}
-  th{background:rgba(255,255,255,.06);color:#B9AA93}
-  td,th{border-color:rgba(237,230,218,.16)}
-  code{background:rgba(255,255,255,.1);color:#F5EEE2}
-  .card{background:#211B16;border-color:rgba(237,230,218,.16)}
-  .card .t{color:#EDE6DA}
-  .card .d{color:#B9AA93}
-  .fill{background:#4A3D10;box-shadow:0 0 0 1px #8A7326 inset;color:#FFE9A8}
-  .warn{background:#0F0C0A}
-  h2{border-color:rgba(237,230,218,.16)}
+  :root{--paper:#111413;--ink:#EDEFEA;--muted:#9AA39A;--line:#242A26;--card:#171B18;
+   --tan-bg:#2C2410;--tan:#D9B96A}
+  .hd{background:rgba(17,20,19,.94)}
+  .hd-links a:hover,.grp .kids a:hover{background:#171B18}
+  .grp .kids a.on{background:var(--lime);color:#2B3300}
+  .metric,.doc,.card{background:var(--card)}
+  .card code{background:#20241F;border-color:var(--line)}
+  .tw{background:#141816}
+  th{background:#1D221E}
+  .card blockquote{background:#1A1F18}
+  .note{background:#0B0E0C}
+  .blk.stop p{color:#F09AA0}
+  .card a{color:#8FB0FF}
 }
 """
-
-SEPARATOR = re.compile(r"^[\s|:\-]+$")
 
 
 def inline(s: str) -> str:
@@ -110,8 +190,7 @@ def inline(s: str) -> str:
     s = re.sub(r"(?<![\w*])\*\*(.+?)\*\*(?![\w*])", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*([^*\n]+?)\*(?![\w*])", r"<em>\1</em>", s)
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', s)
-    s = s.replace("\U0001F512", '<span class="lock">locked</span>')
-    return s
+    return s.replace("\U0001F512", '<span class="lock">locked</span>')
 
 
 def _is_sep(row: str) -> bool:
@@ -119,7 +198,7 @@ def _is_sep(row: str) -> bool:
     return bool(cells) and all(c and set(c) <= set("-: ") for c in cells)
 
 
-def md_to_html(md: str) -> str:
+def md_body(md: str) -> str:
     out, i, lines = [], 0, md.split("\n")
     while i < len(lines):
         st = lines[i].strip()
@@ -132,7 +211,6 @@ def md_to_html(md: str) -> str:
         if not st:
             i += 1
             continue
-
         if st.startswith("|"):
             rows = []
             while i < len(lines) and lines[i].strip().startswith("|"):
@@ -154,159 +232,298 @@ def md_to_html(md: str) -> str:
                 h.append('<p class="swipe">swipe the table sideways &rarr;</p>')
             out.append("".join(h))
             continue
-
         if st == "---":
-            out.append("<hr>")
-            i += 1
-            continue
-        for hashes, tag in ((4, "h4"), (3, "h3"), (2, "h2"), (1, "h1")):
-            if st.startswith("#" * hashes + " "):
-                out.append(f"<{tag}>{inline(st[hashes + 1:])}</{tag}>")
-                break
-        else:
-            if st.startswith(">"):
-                buf = []
-                while i < len(lines) and lines[i].strip().startswith(">"):
-                    buf.append(inline(lines[i].strip().lstrip(">").strip()))
-                    i += 1
-                out.append("<blockquote>" + "".join(f"<p>{b}</p>" for b in buf if b) + "</blockquote>")
-                continue
-            if re.match(r"^- \[[ xX]\] ", st):
-                items = []
-                while i < len(lines) and re.match(r"^- \[[ xX]\] ", lines[i].strip()):
-                    items.append(inline(re.sub(r"^- \[[ xX]\] ", "", lines[i].strip())))
-                    i += 1
-                out.append('<ul class="chk">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>")
-                continue
-            if st.startswith("- "):
-                items = []
-                while i < len(lines) and lines[i].strip().startswith("- "):
-                    items.append(inline(lines[i].strip()[2:]))
-                    i += 1
-                out.append("<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>")
-                continue
-            if re.match(r"^\d+\.\s", st):
-                items = []
-                while i < len(lines) and re.match(r"^\d+\.\s", lines[i].strip()):
-                    items.append(inline(re.sub(r"^\d+\.\s", "", lines[i].strip())))
-                    i += 1
-                out.append("<ol>" + "".join(f"<li>{x}</li>" for x in items) + "</ol>")
-                continue
-            buf = [st]
-            i += 1
-            while i < len(lines):
-                n = lines[i].strip()
-                if (not n or n.startswith(("#", "|", ">", "- ", "```"))
-                        or n == "---" or re.match(r"^\d+\.\s", n)):
-                    break
-                buf.append(n)
+            out.append("<hr>"); i += 1; continue
+        if st.startswith("#### "):
+            out.append(f"<h4>{inline(st[5:])}</h4>"); i += 1; continue
+        if st.startswith("### "):
+            out.append(f"<h3>{inline(st[4:])}</h3>"); i += 1; continue
+        if st.startswith("## "):
+            out.append(f"<h3>{inline(st[3:])}</h3>"); i += 1; continue
+        if st.startswith("# "):
+            i += 1; continue
+        if st.startswith(">"):
+            buf = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                buf.append(inline(lines[i].strip().lstrip(">").strip()))
                 i += 1
-            out.append(f"<p>{inline(' '.join(buf))}</p>")
+            out.append("<blockquote>" + "".join(f"<p>{b}</p>" for b in buf if b) + "</blockquote>")
             continue
-        i += 1
+        if re.match(r"^- \[[ xX]\] ", st):
+            items = []
+            while i < len(lines) and re.match(r"^- \[[ xX]\] ", lines[i].strip()):
+                items.append(inline(re.sub(r"^- \[[ xX]\] ", "", lines[i].strip())))
+                i += 1
+            out.append('<ul class="chk">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>")
+            continue
+        if st.startswith("- "):
+            items = []
+            while i < len(lines) and lines[i].strip().startswith("- "):
+                items.append(inline(lines[i].strip()[2:]))
+                i += 1
+            out.append("<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>")
+            continue
+        if re.match(r"^\d+\.\s", st):
+            items = []
+            while i < len(lines) and re.match(r"^\d+\.\s", lines[i].strip()):
+                items.append(inline(re.sub(r"^\d+\.\s", "", lines[i].strip())))
+                i += 1
+            out.append("<ol>" + "".join(f"<li>{x}</li>" for x in items) + "</ol>")
+            continue
+        buf = [st]; i += 1
+        while i < len(lines):
+            n = lines[i].strip()
+            if (not n or n.startswith(("#", "|", ">", "- ", "```"))
+                    or n == "---" or re.match(r"^\d+\.\s", n)):
+                break
+            buf.append(n); i += 1
+        out.append(f"<p>{inline(' '.join(buf))}</p>")
     return "\n".join(out)
 
 
-def page(title: str, subtitle: str, body: str, back: bool = True) -> str:
-    nav = '<a class="back" href="../index.html">&larr; All documents</a>' if back else ""
-    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#161311">
-<title>{H.escape(title)} &mdash; Fun Guy Chocolate OEM</title>
-<style>{CSS}</style></head><body>
-<header><div class="wrap"><span class="eyebrow">Fun Guy Chocolate &middot; OEM specification</span>
-<h1>{H.escape(title)}</h1><p>{H.escape(subtitle)}</p>{nav}</div></header>
-<main class="wrap">{body}
-<footer>Fungi Socolatae LLC &middot; trading as Fun Guy Chocolate &middot; framework v0.1 &middot; CC BY 4.0<br>
-Not legal, regulatory or food-safety advice.</footer>
-</main></body></html>"""
+
+BRAND_TOKENS = [
+    ("FUN GUY CHOCOLATE", "\u0000B1\u0000"),
+    ("FUN GUY", "\u0000B2\u0000"),
+    ("FUNGI SOCOLATAE", "\u0000B3\u0000"),
+]
+
+
+def sentence_case(s: str) -> str:
+    """Lowercase an ALL-CAPS heading, preserving acronyms, IDs, numbers, brands."""
+    protected = {}
+    for phrase, token in BRAND_TOKENS:
+        if phrase in s.upper():
+            s = re.sub(phrase.replace(" ", r"\s+"), token, s, flags=re.I)
+            protected[token] = phrase.title()
+    if not s or sum(1 for c in s if c.isalpha()) < 4:
+        return s
+    letters = [c for c in s if c.isalpha()]
+    if not letters or sum(1 for c in letters if c.isupper()) / len(letters) < 0.85:
+        return s
+    keep = {"FC", "OEM", "COA", "CTA", "PDP", "QR", "ISO", "FDA", "HS", "AC", "IPC",
+            "NCR", "GRN", "RM", "PO", "IP", "SKU", "DDP", "DAP", "EXW", "FOB", "CIF",
+            "FGC", "MPS", "DIM", "RTE", "RH", "TPC", "NMR", "BOM", "LLC", "US", "UK",
+            "EU", "CV", "QC", "UV", "R&D", "AQL", "Cd", "Pb", "As", "Hg", "EPE"}
+    out, cap_next = [], True
+    for tok in s.split(" "):
+        stripped = tok.strip("\u2014\u2013-.,:;()")
+        if stripped.upper() in keep or any(ch.isdigit() for ch in stripped) or stripped.startswith("#"):
+            out.append(tok)
+        elif cap_next:
+            out.append(tok[:1].upper() + tok[1:].lower())
+        else:
+            out.append(tok.lower())
+        cap_next = tok.endswith(".") or tok.endswith(":") or tok.endswith("\u2014")
+    res = " ".join(out)
+    res = res[:1].upper() + res[1:] if res else res
+    for token, phrase in protected.items():
+        res = res.replace(token, phrase)
+    return res
+
+def split_sections(md: str):
+    lines = md.split("\n")
+    title, chunks, cur = "", [], None
+    for ln in lines:
+        s = ln.strip()
+        if s.startswith("# ") and not title:
+            title = s[2:].strip()
+            continue
+        if s.startswith("## "):
+            if cur:
+                chunks.append(cur)
+            cur = [s[3:].strip(), []]
+            continue
+        if cur is None:
+            cur = ["Overview", []]
+        cur[1].append(ln)
+    if cur:
+        chunks.append(cur)
+    return title, [(h, "\n".join(b)) for h, b in chunks]
 
 
 DOCS = [
     ("spec/FGC-MPS-001-master-manufacturing-spec.md", "spec/master-manufacturing-spec.html",
-     "Master Manufacturing Specification", "18 sections: make, pack, test, ship"),
+     "Master Manufacturing Specification", "Specification",
+     "18 sections: make, pack, test, ship"),
     ("spec/FGC-DIM-001-bar-and-pack-dimensions.md", "spec/dimensions.html",
-     "Bar & Pack Dimensions", "FGC-DIM-001 — measured sizes and three conflicts to resolve"),
+     "Bar & Pack Dimensions", "Specification",
+     "Measured sizes and three conflicts"),
     ("spec/FGC-MPS-001-decisions-worksheet.md", "spec/decisions-worksheet.html",
-     "Decisions Worksheet", "Every blank reduced to a decision"),
+     "Decisions Worksheet", "Specification",
+     "Every blank reduced to a decision"),
     ("forms/FG-PO-001-purchase-order.md", "forms/purchase-order.html",
-     "Purchase Order", "Order terms with quality and tooling attached"),
+     "Purchase Order", "Forms", "Order terms with quality attached"),
     ("forms/FG-SPEC-001-product-spec.md", "forms/product-spec.html",
-     "Product Specification", "FG-SPEC-001 — the finished bar"),
+     "Product Specification", "Forms", "FG-SPEC-001, the finished bar"),
     ("forms/FG-SPEC-002-extract-spec.md", "forms/extract-spec.html",
-     "Extract Specification", "FG-SPEC-002 — the mushroom input"),
+     "Extract Specification", "Forms", "FG-SPEC-002, the mushroom input"),
     ("forms/quality-agreement.md", "forms/quality-agreement.html",
-     "Quality Agreement", "Standards, testing, acceptance, remedy"),
+     "Quality Agreement", "Forms", "Standards, testing, acceptance"),
 ]
 
-INDEX = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+
+def shell(active: str, title: str, body: str, prefix: str) -> str:
+    groups = {}
+    for _s, dst, t, g, _d in DOCS:
+        groups.setdefault(g, []).append((dst, t))
+    nav = []
+    for gname, items in groups.items():
+        kids = "".join(
+            f'<li><a href="{prefix}{href}" class="{"on" if href == active else ""}">'
+            f'{H.escape(label)}</a></li>'
+            for href, label in items
+        )
+        nav.append(f'<div class="grp"><span>{H.escape(gname)}</span>'
+                   f'<ul class="kids">{kids}</ul></div>')
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#161311">
-<title>Fun Guy Chocolate &mdash; OEM Specification</title>
-<style>{css}</style></head><body>
-<header><div class="wrap"><span class="eyebrow">Fungi Socolatae LLC &middot; Fun Guy Chocolate</span>
-<h1>OEM Manufacturing Specification</h1>
-<p>How the bar is made, packed, tested and shipped &mdash; written so a contract
-manufacturer can follow it line by line.</p></div></header>
-<main class="wrap">
-<div class="warn"><span class="h">Read this first</span>
-<p>Section&nbsp;0 of the master spec is one blocking decision: 98&nbsp;g of
-<strong>85% couverture</strong> plus 2&nbsp;g extract yields <strong>83.3%</strong>
-cacao, so the honest label is 83%. Printing 85% requires
-<strong>87% couverture</strong>. Everything else follows that choice.</p></div>
-<h2>Documents</h2>
-<div class="cards">{cards}</div>
-<h2>What this framework enforces</h2>
-<ul>
-<li><strong>The dose is the product.</strong> A milligram figure without species,
-plant part, extraction ratio and assay method is not a specification.</li>
-<li><strong>No number prints before the lab returns.</strong> Specs, artwork and web
-pages say &ldquo;awaiting report&rdquo; until a real third-party COA exists.</li>
-<li><strong>Bloom is measurable.</strong> A maximum bloom rate on arrival replaces
-&ldquo;bloom is normal&rdquo;, with retained samples to prove cause.</li>
-<li><strong>Tooling belongs to the brand.</strong> Buyer-paid moulds are marked,
-returned, never reused for another customer.</li>
-<li><strong>Quality is a release gate.</strong> Pass/fail criteria with a remedy
-ladder: rework &rarr; credit &rarr; replacement &rarr; termination.</li>
-</ul>
-<h2>How to use it</h2>
-<ol>
-<li>Read Section&nbsp;0. Decide the cacao figure.</li>
-<li>Fill the decisions worksheet top to bottom &mdash; it is ordered by dependency.</li>
-<li>Send the factory the spec, product spec, extract spec and quality agreement.
-Ask what they cannot meet <em>before</em> quoting.</li>
-<li>Make and sign a golden sample. It becomes the definition of &ldquo;correct&rdquo;.</li>
-<li>No deposit before the manufacturing agreement, IP assignment and signed golden
-sample exist.</li>
-</ol>
-<footer>Documentation CC BY 4.0 &mdash; adapt freely, credit &ldquo;Fun Guy Chocolate
-OEM Specification&rdquo;.<br>Not legal, regulatory or food-safety advice. Commercial
-terms and supplier identities are not published.</footer>
-</main></body></html>"""
+<meta name="theme-color" content="#F5F5EF">
+<title>{H.escape(title)} — Fun Guy Chocolate OEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>{CSS}</style></head><body>
+<header class="hd">
+  <span class="dot"></span>
+  <span class="brand">Fun Guy Chocolate <span>/ OEM spec</span></span>
+  <button class="menu-btn" aria-label="Toggle contents"
+    onclick="var s=document.querySelector('.side');s.dataset.open=s.dataset.open==='false'?'true':'false'">Contents</button>
+  <nav class="hd-links">
+    <a href="{prefix}index.html">All documents</a>
+    <a href="https://funguychocolate.com">funguychocolate.com &nearr;</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" data-open="false">
+    <span class="eyebrow">Contents</span>
+    {''.join(nav)}
+    <div class="status"><span class="dot"></span>Framework v0.1 &middot; draft</div>
+  </aside>
+  <main>{body}</main>
+</div>
+</body></html>"""
+
+
+def badge_for(text: str) -> tuple:
+    low = text.lower()
+    if any(w in low for w in ("decision", "block", "conflict", "stop", "awaiting")):
+        return "b-stop", "action needed"
+    if any(w in low for w in ("principle", "rule", "locked", "sign-off")):
+        return "b-lock", "locked"
+    if any(w in low for w in ("form", "spec", "template")):
+        return "b-ok", "ready"
+    return "b-open", "in progress"
+
+
+def doc_page(md: str) -> str:
+    title, sections = split_sections(md)
+    cards = []
+    for idx, (heading, body_md) in enumerate(sections, start=1):
+        rendered = md_body(body_md)
+        rendered = re.sub(r"(?:\s*<hr>\s*)+$", "", rendered).strip()
+        if not rendered or re.fullmatch(r"(<p></p>|<hr>|\s)*", rendered):
+            continue
+        m = re.match(r"^(\d+[A-Z]?\.?|SECTION \d+|\u26a0 SECTION \d+|PART \d+|APPENDIX [A-D])"
+                     r"\s*[\u2014\u2013-]\s*(.+)$", heading, re.I)
+        if m:
+            eid, hname = m.group(1).strip(), m.group(2).strip()
+        else:
+            eid, hname = f"{idx:02d}", heading
+        cls, label = badge_for(heading + " " + body_md[:400])
+        cards.append(
+            f'<section class="card"><div class="head"><span class="id">{H.escape(eid)}</span>'
+            f'<h2>{inline(sentence_case(hname))}</h2><span class="badge {cls}">{label}</span></div>'
+            f'{rendered}</section>'
+        )
+    body = (f'<span class="eyebrow">Fun Guy Chocolate &middot; OEM specification</span>'
+            f'<h1>{H.escape(title)}</h1>'
+            f'<p class="lede">Controlling document for manufacturing, packing, testing and shipping. '
+            f'Fields marked <span class="fill">[ FILL ]</span> are buyer decisions; '
+            f'<span class="lock">locked</span> items are non-negotiable.</p>'
+            f'{"".join(cards)}'
+            f'<footer>Fungi Socolatae LLC &middot; trading as Fun Guy Chocolate &middot; '
+            f'framework v0.1 &middot; CC BY 4.0 &middot; Not legal, regulatory or food-safety advice.</footer>')
+    return body
+
+
+INDEX_BODY = """<span class="eyebrow">Fun Guy Chocolate &middot; OEM specification</span>
+<h1>How the bar is made, packed, tested and shipped</h1>
+<p class="lede">A manufacturing specification written so a contract manufacturer can
+follow it line by line. Every number here is either measured or blank &mdash;
+nothing is invented.</p>
+
+<div class="metrics">
+  <div class="metric"><span class="k">Documents</span><span class="v">7</span><span class="s">spec + forms</span></div>
+  <div class="metric"><span class="k">Sections</span><span class="v">18</span><span class="s">master spec</span></div>
+  <div class="metric"><span class="k">Open fields</span><span class="v">114</span><span class="s">buyer decisions</span></div>
+  <div class="metric"><span class="k">Bar</span><span class="v">100 g</span><span class="s">128 &times; 78 &times; 10 mm</span></div>
+  <div class="metric"><span class="k">Carton</span><span class="v">135&times;86&times;13</span><span class="s">mm external</span></div>
+</div>
+
+<div class="note"><span class="lab">Read this first</span>
+<p>Section 0 is one blocking decision: 98 g of <strong>85% couverture</strong> plus 2 g
+extract yields <strong>83.3%</strong> cacao, so the honest label is 83%. Printing 85%
+requires <strong>87% couverture</strong>. Separately, the CAD as drawn implies
+<strong>81 g</strong> bars against the 100 g measured in silicone &mdash; measure the
+mould before steel is cut.</p></div>
+
+<p class="h2plain">Documents</p>
+<div class="docs">__CARDS__</div>
+
+<section class="card">
+  <div class="head"><span class="id">Principles</span><h2>What this framework enforces</h2>
+  <span class="badge b-lock">rules</span></div>
+  <div class="pair">
+    <div class="blk true"><span class="lab">The dose is the product</span>
+      <p>A milligram figure without species, plant part, extraction ratio and assay
+      method is not a specification &mdash; it is marketing.</p></div>
+    <div class="blk true"><span class="lab">No number prints before the lab returns</span>
+      <p>Specs, artwork and site pages say &ldquo;awaiting report&rdquo; until a real
+      third-party COA exists.</p></div>
+    <div class="blk stop"><span class="lab">What stops it today</span>
+      <p>The cacao figure is undecided, the mould dimensions are unmeasured, the carton
+      may not clear a wrapped bar, and five printed SKUs conflict with a one-recipe launch.</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="head"><span class="id">Use</span><h2>How to use it</h2>
+  <span class="badge b-open">sequence</span></div>
+  <ol>
+    <li>Read Section 0. Decide the cacao figure.</li>
+    <li>Fill the decisions worksheet top to bottom &mdash; it is ordered by dependency.</li>
+    <li>Send the factory the spec, product spec, extract spec and quality agreement.
+        Ask what they cannot meet <em>before</em> quoting.</li>
+    <li>Make and sign a golden sample. It becomes the definition of &ldquo;correct&rdquo;.</li>
+    <li>No deposit before the manufacturing agreement, IP assignment and signed golden
+        sample exist.</li>
+  </ol>
+</section>
+
+<footer>Documentation CC BY 4.0 &mdash; adapt freely, credit &ldquo;Fun Guy Chocolate OEM
+Specification&rdquo;. Commercial terms and supplier identities are not published.<br>
+Not legal, regulatory or food-safety advice.</footer>"""
 
 
 def main() -> None:
-    built = []
-    for src, dst, title, sub in DOCS:
-        md = open(os.path.join(REPO, src), encoding="utf-8").read()
-        out = page(title, sub, md_to_html(md))
-        path = os.path.join(REPO, dst)
+    for src, dst, title, _g, _d in DOCS:
+        md = open(os.path.join(HERE, src), encoding="utf-8").read()
+        html = shell(dst, title, doc_page(md), prefix="../")
+        path = os.path.join(HERE, dst)
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(out)
-        built.append((dst, len(out)))
+        open(path, "w", encoding="utf-8").write(html)
+        print(f"{dst:44} {len(html):>8,}")
 
     cards = "\n".join(
-        f'<a class="card" href="{dst}"><span class="m">{dst.split("/")[0]}</span>'
-        f'<span class="t">{t}</span><span class="d">{d}</span></a>'
-        for _, dst, t, d in DOCS
+        f'<a class="doc" href="{dst}"><span class="g">{g}</span>'
+        f'<span class="t">{H.escape(t)}</span><span class="d">{H.escape(d)}</span></a>'
+        for _s, dst, t, g, d in DOCS
     )
-    with open(os.path.join(REPO, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(INDEX.format(css=CSS, cards=cards))
-    built.append(("index.html", len(INDEX)))
-
-    for name, size in built:
-        print(f"{name:46} {size:>8,} bytes")
+    index = shell("index.html", "OEM Manufacturing Specification",
+                  INDEX_BODY.replace("__CARDS__", cards), prefix="")
+    open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(index)
+    print(f"{'index.html':44} {len(index):>8,}")
 
 
 if __name__ == "__main__":
