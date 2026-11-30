@@ -381,7 +381,7 @@ DOCS = [
      "18 sections: make, pack, test, ship"),
     ("spec/FGC-DIM-001-bar-and-pack-dimensions.md", "spec/dimensions.html",
      "Bar & Pack Dimensions", "Specification",
-     "Measured sizes and three conflicts"),
+     "Measured sizes, mould and carton fit"),
     ("spec/FGC-MPS-001-decisions-worksheet.md", "spec/decisions-worksheet.html",
      "Decisions Worksheet", "Specification",
      "Every blank reduced to a decision"),
@@ -397,13 +397,25 @@ DOCS = [
 
 
 def shell(active: str, title: str, body: str, prefix: str) -> str:
+    """prefix is the path back to the site root, e.g. "../" for /spec/x.html.
+
+    Every sidebar link is emitted with an explicit language segment so the URL
+    itself states which language it serves: /spec/... vs /zh-tw/spec/...
+    """
     groups = {}
     for _s, dst, t, g, _d in DOCS:
         groups.setdefault(g, []).append((dst, t))
+
+    def lang_href(dst: str, lang: str, active_page: str) -> str:
+        """Root-relative href with the language made explicit."""
+        seg = "" if lang == "en" else "zh-tw/"
+        return f"{prefix}{seg}{dst}"
+
     nav = []
     for gname, items in groups.items():
         kids = "".join(
-            f'<li><a href="{prefix}{href}" class="{"on" if href == active else ""}">'
+            f'<li><a href="{lang_href(href, "en", active)}" '
+            f'hreflang="en" class="{"on" if href == active else ""}">'
             f'{H.escape(label)}</a></li>'
             for href, label in items
         )
@@ -423,8 +435,8 @@ def shell(active: str, title: str, body: str, prefix: str) -> str:
   <button class="menu-btn" aria-label="Toggle contents"
     onclick="var s=document.querySelector('.side');s.dataset.open=s.dataset.open==='false'?'true':'false'">Menu</button>
   <nav class="hd-links">
-    <a href="{prefix}index.html">All documents</a>
-    <a class="lang" href="{prefix}zh-tw/index.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW">中文</a>
+    <a href="{prefix}index.html" hreflang="en">All documents</a>
+    <a class="lang" href="{prefix}zh-tw/{active}" hreflang="zh-Hant-TW" lang="zh-Hant-TW">中文</a>
     <a href="https://funguychocolate.com">funguychocolate.com &nearr;</a>
   </nav>
 </header>
@@ -492,16 +504,19 @@ nothing is invented.</p>
   <div class="metric"><span class="k">Sections</span><span class="v">18</span><span class="s">master spec</span></div>
   <div class="metric"><span class="k">Open fields</span><span class="v">114</span><span class="s">buyer decisions</span></div>
   <div class="metric"><span class="k">Bar</span><span class="v">100 g</span><span class="s">128 &times; 78 &times; 10 mm ✓</span></div>
-  <div class="metric"><span class="k">Carton</span><span class="v">135&times;86&times;13</span><span class="s">mm external</span></div>
+  <div class="metric"><span class="k">Carton</span><span class="v">135&times;86&times;13</span><span class="s">mm external ✓ fits</span></div>
 </div>
 
 <div class="note"><span class="lab">Read this first</span>
 <p><strong>Decided:</strong> 85% label, on <strong>87% couverture</strong> (98 g &times; 0.87
 = 85.26 g cocoa). <strong>Confirmed:</strong> the bar is <strong>128 &times; 78 &times; 10 mm</strong>
 and weighs <strong>100 g</strong>; at a 3 mm border the geometry closes to within 0.1 mm.
-<strong>Open:</strong> the exact border width (&plusmn;0.5 mm = &plusmn;5 g), the board caliper
-(a 10.2 mm wrapped bar does not fit a 13 mm carton on 1.5 mm board), and how many
-<strong>PC mould sets</strong> to buy &mdash; one 10-cavity set needs ~17 working days per 2,000 bars.</p></div>
+<strong>Closed since:</strong> the border is measured, and a wrapped bar has been
+tested in the printed carton &mdash; the 2,500 cartons are usable.
+<strong>Still open:</strong> how many <strong>PC mould sets</strong> the Taichung factory
+will run (one 10-cavity set needs ~17 working days per 2,000 bars, so this is a
+questions-for-the-RFQ item, not a desk decision), and <strong>how many of the five
+printed SKUs ship in the first OEM run</strong>.</p></div>
 
 <p class="h2plain">Documents</p>
 <div class="docs">__CARDS__</div>
@@ -517,9 +532,9 @@ and weighs <strong>100 g</strong>; at a 3 mm border the geometry closes to withi
       <p>Specs, artwork and site pages say &ldquo;awaiting report&rdquo; until a real
       third-party COA exists.</p></div>
     <div class="blk stop"><span class="lab">What stops it today</span>
-      <p>The border width is unmeasured, the carton board may be too thick for a wrapped
-      bar, PC mould count is undecided against a 17-day throughput, and five printed SKUs
-      conflict with a one-recipe launch.</p></div>
+      <p>Two things, both needing someone else's answer: <strong>how many PC mould sets the
+      factory will run</strong> (goes in the RFQ), and <strong>how many of the five printed
+      SKUs the first run makes</strong> (our decision, and it gates the extract order).</p></div>
   </div>
 </section>
 

@@ -106,7 +106,10 @@ def zh_doc_page(md: str) -> str:
     )
 
 
-def zh_shell(active: str, title: str, body: str) -> str:
+def zh_shell(active: str, title: str, body: str, prefix: str = "../") -> str:
+    """prefix = path back to the site root, e.g. "../" from /zh-tw/spec/x.html."""
+    # language switch lands on the SAME document in the other language
+    en_href = f"{prefix}{active}"
     groups = {}
     for _s, dst, t, g in DOCS_ZH:
         groups.setdefault(g, []).append((dst, t))
@@ -114,7 +117,8 @@ def zh_shell(active: str, title: str, body: str) -> str:
     nav = []
     for gname, items in groups.items():
         kids = "".join(
-            f'<li><a href="../{href}" class="{"on" if href == active else ""}">'
+            f'<li><a href="{prefix}{href}" hreflang="zh-Hant-TW" '
+            f'lang="zh-Hant-TW" class="{"on" if href == active else ""}">'
             f"{H.escape(label)}</a></li>"
             for href, label in items
         )
@@ -137,8 +141,8 @@ def zh_shell(active: str, title: str, body: str) -> str:
   <button class="menu-btn" aria-label="展開目錄"
     onclick="var s=document.querySelector('.side');s.dataset.open=s.dataset.open==='false'?'true':'false'">選單</button>
   <nav class="hd-links">
-    <a href="../index.html">所有文件</a>
-    <a class="lang" href="../index.html" hreflang="en" lang="en">EN</a>
+    <a href="{prefix}index.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW">所有文件</a>
+    <a class="lang" href="{en_href}" hreflang="en" lang="en">EN</a>
   </nav>
 </header>
 <div class="shell">
@@ -162,16 +166,17 @@ INDEX_ZH = """<span class="eyebrow">Fun Guy Chocolate · OEM 製造規範</span>
   <div class="metric"><span class="k">章節</span><span class="v">18</span><span class="s">製造規範總表</span></div>
   <div class="metric"><span class="k">待填欄位</span><span class="v">114</span><span class="s">買方決策</span></div>
   <div class="metric"><span class="k">每片重量</span><span class="v">100 g</span><span class="s">128 × 78 × 10 mm ✓</span></div>
-  <div class="metric"><span class="k">紙盒</span><span class="v">135×86×13</span><span class="s">mm 外徑</span></div>
+  <div class="metric"><span class="k">紙盒</span><span class="v">135×86×13</span><span class="s">mm 外徑 ✓ 可放入</span></div>
 </div>
 
 <div class="note"><span class="lab">請先閱讀</span>
 <p><strong>已定案：</strong>標示 85%，使用 <strong>87% 調溫巧克力</strong>（98 g × 0.87
 = 85.26 g 可可）。<strong>已確認：</strong>磚體為 <strong>128 × 78 × 10 mm</strong>、
 重量 <strong>100 g</strong>；以 3 mm 邊框計算，幾何誤差在 0.1 mm 內。
-<strong>仍待確認：</strong>精確邊框寬度（±0.5 mm = ±5 g）、紙板厚度
-（1.5 mm 紙板時 10.2 mm 的包裝後磚體放不進 13 mm 紙盒）、以及
-<strong>PC 模具組數</strong> — 單組 10 模穴模具生產 2,000 片約需 17 個工作天。</p></div>
+<strong>已於 11-30 結案：</strong>邊框寬度已實測；包裝後磚體已實際放入紙盒測試通過，
+<strong>現有 2,500 個紙盒可用</strong>。
+<strong>仍待決定：</strong><strong>PC 模具組數</strong>（須由台中代工廠依實際循環時間回覆，
+列入詢價單）、以及<strong>第一批 OEM 生產五款中的幾款</strong>。</p></div>
 
 <p class="h2plain">文件</p>
 <div class="docs">__CARDS__</div>
@@ -185,9 +190,8 @@ INDEX_ZH = """<span class="eyebrow">Fun Guy Chocolate · OEM 製造規範</span>
     <div class="blk true"><span class="lab">報告未出，數字不印</span>
       <p>在第三方檢驗報告核發之前，規格書、包裝稿與官網一律標示「檢驗中」。</p></div>
     <div class="blk stop"><span class="lab">目前卡住的地方</span>
-      <p>邊框寬度尚未實測、紙板可能過厚導致包裝後磚體放不進紙盒、
-      PC 模具組數尚未決定（單組需 17 個工作天），
-      且已印製的五款 SKU 與單一配方上市計畫衝突。</p></div>
+      <p>只剩兩件事，而且都要等別人的回答：<strong>代工廠要用幾組 PC 模具</strong>（列入詢價單），
+      以及<strong>第一批生產五款中的幾款</strong>（這是我們的決定，且卡住萃取物採購）。</p></div>
   </div>
 </section>
 
@@ -212,7 +216,7 @@ def main() -> None:
     for src, dst, title, _g in DOCS_ZH:
         path_in = os.path.join(ZH_ROOT, src)
         md = open(path_in, encoding="utf-8").read()
-        html = zh_shell(dst, title, zh_doc_page(md))
+        html = zh_shell(dst, title, zh_doc_page(md), prefix="../")
         path_out = os.path.join(ZH_ROOT, dst)
         os.makedirs(os.path.dirname(path_out), exist_ok=True)
         open(path_out, "w", encoding="utf-8").write(html)
@@ -223,7 +227,8 @@ def main() -> None:
         f'<span class="t">{H.escape(t)}</span></a>'
         for _s, dst, t, g in DOCS_ZH
     )
-    index = zh_shell("index.html", "OEM 製造規範", INDEX_ZH.replace("__CARDS__", cards))
+    index = zh_shell("index.html", "OEM 製造規範",
+                     INDEX_ZH.replace("__CARDS__", cards), prefix="")
     open(os.path.join(ZH_ROOT, "index.html"), "w", encoding="utf-8").write(index)
     print(f"{'zh-tw/index.html':45} {len(index):>8,}")
 

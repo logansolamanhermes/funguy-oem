@@ -205,14 +205,14 @@ th{ letter-spacing:.02em; text-transform:none; font-size:11px; }
   <button class="menu-btn" aria-label="展開目錄"
     onclick="var s=document.querySelector('.side');s.dataset.open=s.dataset.open==='false'?'true':'false'">選單</button>
   <nav class="hd-links">
-    <a href="../index.html">所有文件</a>
-    <a class="lang" href="../index.html" hreflang="en" lang="en">EN</a>
+    <a href="index.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW">所有文件</a>
+    <a class="lang" href="index.html" hreflang="en" lang="en">EN</a>
   </nav>
 </header>
 <div class="shell">
   <aside class="side" data-open="false">
     <span class="eyebrow">文件目錄</span>
-    <div class="grp"><span>規範</span><ul class="kids"><li><a href="../spec/master-manufacturing-spec.html" class="">製造規範總表</a></li><li><a href="../spec/dimensions.html" class="">磚體、模具與包裝尺寸</a></li><li><a href="../spec/decisions-worksheet.html" class="">決策清單</a></li></ul></div><div class="grp"><span>表單</span><ul class="kids"><li><a href="../forms/purchase-order.html" class="">採購訂單</a></li><li><a href="../forms/product-spec.html" class="">產品規格書</a></li><li><a href="../forms/extract-spec.html" class="">萃取物規格書</a></li><li><a href="../forms/quality-agreement.html" class="">品質協議</a></li></ul></div>
+    <div class="grp"><span>規範</span><ul class="kids"><li><a href="spec/master-manufacturing-spec.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">製造規範總表</a></li><li><a href="spec/dimensions.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">磚體、模具與包裝尺寸</a></li><li><a href="spec/decisions-worksheet.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">決策清單</a></li></ul></div><div class="grp"><span>表單</span><ul class="kids"><li><a href="forms/purchase-order.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">採購訂單</a></li><li><a href="forms/product-spec.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">產品規格書</a></li><li><a href="forms/extract-spec.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">萃取物規格書</a></li><li><a href="forms/quality-agreement.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">品質協議</a></li></ul></div>
     <div class="status"><span class="dot"></span>框架 v0.1 · 草案</div>
   </aside>
   <main><span class="eyebrow">Fun Guy Chocolate · OEM 製造規範</span>
@@ -225,16 +225,17 @@ th{ letter-spacing:.02em; text-transform:none; font-size:11px; }
   <div class="metric"><span class="k">章節</span><span class="v">18</span><span class="s">製造規範總表</span></div>
   <div class="metric"><span class="k">待填欄位</span><span class="v">114</span><span class="s">買方決策</span></div>
   <div class="metric"><span class="k">每片重量</span><span class="v">100 g</span><span class="s">128 × 78 × 10 mm ✓</span></div>
-  <div class="metric"><span class="k">紙盒</span><span class="v">135×86×13</span><span class="s">mm 外徑</span></div>
+  <div class="metric"><span class="k">紙盒</span><span class="v">135×86×13</span><span class="s">mm 外徑 ✓ 可放入</span></div>
 </div>
 
 <div class="note"><span class="lab">請先閱讀</span>
 <p><strong>已定案：</strong>標示 85%，使用 <strong>87% 調溫巧克力</strong>（98 g × 0.87
 = 85.26 g 可可）。<strong>已確認：</strong>磚體為 <strong>128 × 78 × 10 mm</strong>、
 重量 <strong>100 g</strong>；以 3 mm 邊框計算，幾何誤差在 0.1 mm 內。
-<strong>仍待確認：</strong>精確邊框寬度（±0.5 mm = ±5 g）、紙板厚度
-（1.5 mm 紙板時 10.2 mm 的包裝後磚體放不進 13 mm 紙盒）、以及
-<strong>PC 模具組數</strong> — 單組 10 模穴模具生產 2,000 片約需 17 個工作天。</p></div>
+<strong>已於 11-30 結案：</strong>邊框寬度已實測；包裝後磚體已實際放入紙盒測試通過，
+<strong>現有 2,500 個紙盒可用</strong>。
+<strong>仍待決定：</strong><strong>PC 模具組數</strong>（須由台中代工廠依實際循環時間回覆，
+列入詢價單）、以及<strong>第一批 OEM 生產五款中的幾款</strong>。</p></div>
 
 <p class="h2plain">文件</p>
 <div class="docs"><a class="doc" href="spec/master-manufacturing-spec.html"><span class="g">規範</span><span class="t">製造規範總表</span></a>
@@ -254,9 +255,8 @@ th{ letter-spacing:.02em; text-transform:none; font-size:11px; }
     <div class="blk true"><span class="lab">報告未出，數字不印</span>
       <p>在第三方檢驗報告核發之前，規格書、包裝稿與官網一律標示「檢驗中」。</p></div>
     <div class="blk stop"><span class="lab">目前卡住的地方</span>
-      <p>邊框寬度尚未實測、紙板可能過厚導致包裝後磚體放不進紙盒、
-      PC 模具組數尚未決定（單組需 17 個工作天），
-      且已印製的五款 SKU 與單一配方上市計畫衝突。</p></div>
+      <p>只剩兩件事，而且都要等別人的回答：<strong>代工廠要用幾組 PC 模具</strong>（列入詢價單），
+      以及<strong>第一批生產五款中的幾款</strong>（這是我們的決定，且卡住萃取物採購）。</p></div>
   </div>
 </section>
 

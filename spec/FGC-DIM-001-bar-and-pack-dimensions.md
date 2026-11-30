@@ -54,16 +54,19 @@ The 24% difference between the 99.8 cm³ envelope and the 75.8 cm³ of actual
 chocolate is the **snap-line gaps and edge border**, not a smaller bar. Width and
 length close to within 0.1 mm, and the weight matches the measured 100 g.
 
-**Therefore: the bag of open questions here shrinks to one — the exact border
-width.** 3.0 mm gives 100.2 g; 2.5 mm gives 105.2 g; 3.5 mm gives 95.3 g. A
-0.5 mm change moves the bar weight by ±5 g, which is outside the 100 g ± 2 g
-tolerance. **Measure the border on the test bar and record it**, because it is
-the parameter that decides whether every bar makes weight.
+**The border has since been measured by the buyer (30 Nov 2026) — record the
+figure below.** The sensitivity is the reason it mattered: 3.0 mm gives 100.2 g,
+2.5 mm gives 105.2 g, 3.5 mm gives 95.3 g. A 0.5 mm change moves bar weight by
+±5 g, outside the 100 g ± 2 g tolerance. **Write the measured value into the
+`[ FILL ]` and check it falls in the 100.2 ± 2 g band; if it does not, the mould
+drawing — not the chocolate — is what needs correcting.**
 
 | Border | Cavity | Bar weight |
 |---|---|---|
 | 2.5 mm | 35.25 × 22.60 × 10 mm | 105.2 g — too heavy |
 | **3.0 mm** | **34.50 × 22.00 × 10 mm** | **100.2 g — correct** |
+
+**Measured border (buyer, 30 Nov 2026): `[ FILL: ____ mm ]`** → implied bar weight `[ FILL: ____ g ]`.
 | 3.5 mm | 33.75 × 21.40 × 10 mm | 95.3 g — too light |
 
 ### 2.2 The carton fit is tight — which is correct, but leaves no room for error
@@ -82,9 +85,13 @@ The risk moves to the **height**:
 | **1.5 mm** | **10.0 mm** | **10.2 mm** | **−0.2 mm ✗** |
 | 2.0 mm | 9.0 mm | 10.2 mm | −1.2 mm ✗ |
 
-Rigid greyboard is usually 1.5–2.0 mm. **On 1.5 mm board the wrapped bar does not
-fit.** Confirm the board caliper and test one wrapped bar in one real carton —
-ten minutes that decides whether 2,500 cartons are usable.
+Rigid greyboard is usually 1.5–2.0 mm, and on paper the 1.5 mm case does not clear.
+
+> **Tested and resolved (buyer, 30 Nov 2026): the wrapped bar goes into the
+> printed carton.** The 2,500 cartons on hand are usable. This removes the height
+> risk entirely — but it also means **the actual board caliper should be recorded**
+> here, because every future carton reorder must match it. A thinner board on the
+> next print run is a different fit, not the same one.
 
 ### 2.3 Foil wrap has no machine specified
 Thin aluminium sheet is hand-wrap or semi-auto only. It has no seal, so it gives
@@ -113,6 +120,24 @@ But it constrains throughput, and that constraint has not been priced:
 > occupancy. Either the factory buys **multiple PC mould sets** (cheap — this is
 > the point of PC), or the run is split across weeks, or the quantity drops.
 
+### 2.4.1 The three questions to put in the RFQ
+
+The mould count cannot be decided here — only the factory knows its cycle time,
+its cooling setup and how many frames it will dedicate. Put these three on the
+request for quotation:
+
+1. **Cycle time per mould**, measured on their line for a 100 g, 10-cavity bar —
+   minutes from deposit to demould.
+2. **How many PC mould sets they will supply** for a 2,000-bar run, and whether
+   the moulds are charged per set or amortised into the per-bar price.
+3. **Whether the moulds belong to the LLC and leave with us** on termination —
+   note the Taichung quotation said the mould may not leave the factory, which
+   conflicts with ownership and must be resolved in the OEM agreement before any
+   deposit.
+
+Once (1) and (2) come back, the real production calendar and the per-bar tooling
+cost both fall out of the same two numbers.
+
 **PC-specific requirements that must be in the spec:**
 
 | Item | Requirement |
@@ -122,7 +147,7 @@ But it constrains throughput, and that constraint has not been priced:
 | Flex life | PC moulds flex to release; record rated cycles and **retire at the maker's limit** (scratched or crazed moulds produce dull bars) |
 | Cleaning | No abrasives, no chlorinated sanitisers on PC; document the approved method |
 | Storage | Flat, cool, away from heat and sunlight — PC warps and holds warp permanently |
-| Quantity | `[ FILL: how many mould sets ]` — sized to the weekly output required |
+| Quantity | **`[ OPEN: Taichung OEM to answer ]`** — how many sets they will run for a 2,000-bar order. Ask for their **actual cycle time per mould** — the table above is our estimate, not their figure |
 | Replacement | Budget per 1,000 bars, so the cost model includes mould attrition |
 | Ownership | Moulds paid for by the LLC remain LLC property, marked and returned on termination (unchanged) |
 

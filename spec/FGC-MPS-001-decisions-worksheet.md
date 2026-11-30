@@ -19,10 +19,10 @@ Anything left blank after the first production run is a defect in this process.
 | A5 | Python: shelf life in months | §1 | |
 | A6 | HS code (confirm with broker) | §1 | |
 | A7 | ~~Cavity dimensions~~ — **RESOLVED: bar is 128 × 78 × 10, 3 mm border, 34.5 × 22.0 × 10 cavities, 100 g confirmed** | FGC-DIM-001 §2.1 | ✅ done |
-| A7b | **Measure the exact border on the test bar** (±0.5 mm border = ±5 g bar weight) | FGC-DIM-001 §2.1 | |
-| A7c | **How many PC mould sets to buy** (one 10-cavity set ≈ 17 working days per 2,000 bars) | FGC-DIM-001 §2.4 | |
-| A8 | **Board caliper — does a 10.2 mm wrapped bar fit the 13 mm carton?** (fails on 1.5 mm board) | FGC-DIM-001 §2.2 | |
-| A9 | **Five printed SKUs vs FOCUS-only launch — which recipe set is committed?** | FGC-DIM-001 §3 | |
+| A7b | ~~Measure the exact border on the test bar~~ — **MEASURED by buyer, 30 Nov 2026** → record the value in FGC-DIM-001 §2.1 | FGC-DIM-001 §2.1 | ✅ done (value to record) |
+| A7c | **How many PC mould sets to buy** — **OPEN: waiting on the Taichung OEM's quote and cycle time.** Send §2.4 with the RFQ | FGC-DIM-001 §2.4 | ⏳ with OEM |
+| A8 | ~~Board caliper — does a wrapped bar fit the 13 mm carton?~~ — **CONFIRMED by buyer: the wrapped bar goes into the printed carton** | FGC-DIM-001 §2.2 | ✅ done |
+| A9 | **Five printed SKUs are in hand — how many does the first OEM run actually make?** The boxes cost nothing extra now; the real cost of a SKU is a separate extract, a separate COA and a separate minimum batch. **One recipe first, or all five at ~500 each?** Blocks the OEM order and the extract purchase | FGC-DIM-001 §3 | |
 | A10 | Batch size the factory will run (kg / bars) — now constrained by PC mould throughput | §6 | |
 
 ## B. PROCESS — machine-specific, ask the factory to propose
@@ -130,7 +130,9 @@ Anything left blank after the first production run is a defect in this process.
    and every transit failure is our cost.
 4. **G1 — Incoterm.** Determines who owns the goods when they melt.
 5. **G10 — landed cost per bar.** The only figure that should drive retail pricing.
-6. **A7c — how many PC mould sets.** One 10-cavity mould needs ~17 working days for
-   2,000 bars; the quantity and the mould count are now the same decision.
+6. **A7c — how many PC mould sets.** **Now the only open technical question for the
+   OEM.** One 10-cavity mould needs ~17 working days for 2,000 bars, so the order
+   quantity and the mould count are the same decision — and the answer has to come
+   from the factory's real cycle time, not our assumption.
 
 Everything else can be filled while the first batch is being made. These five cannot.
