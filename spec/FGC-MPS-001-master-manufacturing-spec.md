@@ -51,6 +51,27 @@ accountable, and the measures that prove it worked.
 are Act. A clause that states a requirement without a named check and a named
 record is an incomplete clause — the record is what proves the clause was met.
 
+## 0.0 WHO THIS DOCUMENT IS FOR
+
+**This is a universal specification.** It is written so that **any** OEM factory
+that Fungi Socolatae LLC engages — in Taiwan, elsewhere in Asia, Europe or North
+America — can make this chocolate to the same standard without site-specific
+knowledge. Nothing in it depends on a particular building, machine brand or
+supplier.
+
+Three consequences follow, and the factory should understand them before pricing:
+
+| Consequence | What it means |
+|---|---|
+| Site-specific values are blank | Fields marked `[ FILL ]` are things only the *contracting* factory knows — its equipment, its measured parameters, its local tax, its port. They are not negotiable requirements; they are the factory's own disclosure |
+| The process is fixed, the equipment is not | Temper curve, deposit weight, cooling and acceptance criteria are the requirements. Whether you reach them with a continuous temperer or a bowl is your choice, provided the recorded curve and the finished bar meet §7 and §9 |
+| Location changes the paperwork, not the product | Country of origin, export documents, tax and incoterm vary by site. The bar, the extract dose, the carton and the acceptance criteria do not |
+
+**If a clause cannot be met at your site, say so in writing before the quotation
+is priced** (§18). A requirement quietly missed is a rejected consignment.
+
+---
+
 ## 0.1 SCOPE AND EXCLUSIONS
 
 **In scope:** manufacture, in-process control, finished-product testing, primary
@@ -87,27 +108,6 @@ allergen, foreign-matter or label-integrity concern, without seeking permission
 first. Material produced before the stop is quarantined under §14 until QA
 dispositions it. **No one may override a stop except Factory QA and the Buyer
 jointly, in writing.**
-
----
-
-## 0.0 WHO THIS DOCUMENT IS FOR
-
-**This is a universal specification.** It is written so that **any** OEM factory
-that Fungi Socolatae LLC engages — in Taiwan, elsewhere in Asia, Europe or North
-America — can make this chocolate to the same standard without site-specific
-knowledge. Nothing in it depends on a particular building, machine brand or
-supplier.
-
-Three consequences follow, and the factory should understand them before pricing:
-
-| Consequence | What it means |
-|---|---|
-| Site-specific values are blank | Fields marked `[ FILL ]` are things only the *contracting* factory knows — its equipment, its measured parameters, its local tax, its port. They are not negotiable requirements; they are the factory's own disclosure |
-| The process is fixed, the equipment is not | Temper curve, deposit weight, cooling and acceptance criteria are the requirements. Whether you reach them with a continuous temperer or a bowl is your choice, provided the recorded curve and the finished bar meet §7 and §9 |
-| Location changes the paperwork, not the product | Country of origin, export documents, tax and incoterm vary by site. The bar, the extract dose, the carton and the acceptance criteria do not |
-
-**If a clause cannot be met at your site, say so in writing before the quotation
-is priced** (§18). A requirement quietly missed is a rejected consignment.
 
 ---
 
