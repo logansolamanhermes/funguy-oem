@@ -65,6 +65,11 @@ h1{font:700 clamp(24px,3.2vw,32px)/1.15 var(--display);letter-spacing:-.02em;mar
 .lede{font-size:15.5px;color:var(--muted);max-width:70ch;margin-bottom:22px}
 
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin:0 0 24px}
+@media(max-width:560px){
+  .metrics{grid-template-columns:1fr 1fr}
+  .metrics .metric:last-child:nth-child(odd){grid-column:1 / -1}
+  .metric .v{font-size:18px}
+}
 .metric{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 13px}
 .metric .k{font:600 9.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;
  color:var(--muted);display:block;margin-bottom:6px}
@@ -413,7 +418,7 @@ def shell(active: str, title: str, body: str, prefix: str) -> str:
   <span class="dot"></span>
   <span class="brand">Fun Guy Chocolate <span>/ OEM spec</span></span>
   <button class="menu-btn" aria-label="Toggle contents"
-    onclick="var s=document.querySelector('.side');s.dataset.open=s.dataset.open==='false'?'true':'false'">Contents</button>
+    onclick="var s=document.querySelector('.side');s.dataset.open=s.dataset.open==='false'?'true':'false'">Menu</button>
   <nav class="hd-links">
     <a href="{prefix}index.html">All documents</a>
     <a href="https://funguychocolate.com">funguychocolate.com &nearr;</a>
