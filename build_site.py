@@ -136,7 +136,10 @@ tr:last-child td{border-bottom:0}
 .chk li{padding-left:22px;position:relative}
 .chk li:before{content:"\\2610";position:absolute;left:0;color:var(--muted)}
 
-.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:0 0 22px}
+.docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 22px}
+@media(max-width:1100px){.docs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.docs{grid-template-columns:1fr}}
 .doc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
  border-radius:12px;padding:16px 17px;text-decoration:none;color:inherit;min-height:104px}
 .doc:hover{border-color:#C9CCC2}
@@ -421,6 +424,7 @@ def shell(active: str, title: str, body: str, prefix: str) -> str:
     onclick="var s=document.querySelector('.side');s.dataset.open=s.dataset.open==='false'?'true':'false'">Menu</button>
   <nav class="hd-links">
     <a href="{prefix}index.html">All documents</a>
+    <a class="lang" href="{prefix}zh-tw/index.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW">中文</a>
     <a href="https://funguychocolate.com">funguychocolate.com &nearr;</a>
   </nav>
 </header>

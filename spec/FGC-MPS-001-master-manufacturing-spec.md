@@ -3,7 +3,7 @@
 **Document:** FGC-MPS-001 · **Revision:** 0.1 DRAFT · **Date:** 16 November 2026
 **Buyer:** Fungi Socolatae LLC (Wyoming, US) · **Brand:** Fun Guy Chocolate
 **Manufacturer:** [SUPPLIER LEGAL NAME / 供應商名稱], Taichung
-**Production context (16 Nov 2026):** **2,500 cartons already printed and on hand**; silicone mould measured at ~100 g/bar; wrap is thin aluminium foil sheet. **Five printed SKUs exist — see the SKU conflict in FGC-DIM-001 §3 and resolve before production.**
+**Production context (16 Nov 2026):** **2,500 cartons already printed and on hand**; silicone mould **confirmed at 100 g/bar by a real test pour**; wrap is thin aluminium foil sheet. **Five printed SKUs exist — see the SKU conflict in FGC-DIM-001 §3 and resolve before production.**
 
 **Status:** FRAMEWORK — fields marked `[ FILL ]` must be completed and signed before production. Fields marked `🔒` are locked decisions and must not be changed without a written revision.
 
@@ -57,7 +57,7 @@ say **"85% DARK CHOCOLATE"**, and the brand guide says 85%.
 | Product name (internal) | FGC-BAR-100-FOCUS |
 | Commercial name | FOCUS — LION'S MANE |
 | Description | Moulded dark chocolate bar with lion's mane extract inclusion |
-| Format | **100 g net, 10 snap-apart squares (~10 g each)** · bar **128 × 78 × 10 mm** · carton **135 × 86 × 13 mm** (see FGC-DIM-001) |
+| Format | **100 g net — CONFIRMED by factory test pour, 85% dark + extract mix** · 10 snap-apart squares (~10 g each) · silicone plate 128 × 78 × 10 mm · **bar footprint `[ FILL: measure ]`** · carton 135 × 86 × 13 mm (FGC-DIM-001) |
 | Target consumer | Adult, 18+ · no medical claims |
 | Shelf life | `[ FILL: ___ months ]` at ≤24 °C / ≤60% RH |
 | Storage | Cool, dry, odour-free, away from light; **never above 24 °C** |
@@ -88,12 +88,15 @@ say **"85% DARK CHOCOLATE"**, and the brand guide says 85%.
 | Cocoa butter | 1.5 g | 3.00 kg | kg | `[ FILL ]` kg |
 | Lecithin | 0.3 g | 0.60 kg | kg | `[ FILL ]` kg |
 
-> **Mould / tooling — measured and locked (see FGC-DIM-001):** 10-cavity plate,
-> plate **127.99 × 78.00 mm**, **10.00 mm** overall thickness, cavity emboss = circular
-> emblem. **The cavity depth is not separately dimensioned on the CAD and the CAD
-> implies ~81 g/bar, against ~100 g measured in the silicone mould.** The factory
-> must cut steel only after the measured silicone cavity is dimensioned and signed
-> off. Mould ownership per `brand-style-guide`/agreement: LLC property.
+> **Mould / tooling — weight confirmed, footprint still to measure (FGC-DIM-001):**
+> 10-cavity, 2 × 5 grid, plate 127.99 × 78.00 × 10.00 mm, circular emblem emboss.
+> **A factory test pour of 85% dark chocolate + extract weighs 100 g per bar — the
+> weight is settled.** But 100 g of chocolate at ~1.32 g/cm³ is 75.8 cm³ against a
+> 99.8 cm³ plate envelope: the chocolate fills 76% of the plate, so **128 × 78 × 10
+> is the silicone plate and the bar is smaller than it.** The bar footprint
+> (~110 × 69 or ~118 × 68 mm depending on border) must be measured with callipers
+> and recorded before the mould maker cuts steel and before the carton or foil is
+> specified. Mould ownership: LLC property.
 >
 > **Note on the extract:** 4 kg is the theoretical requirement. Buy
 > `[ FILL: ___ ]` kg to cover loss, retained samples and a re-run margin.
@@ -243,8 +246,9 @@ a first run; accuracy matters more than tidiness.
 ## 9.1 Physical
 | Test | Method | AC |
 |---|---|---|
-| Net weight | calibrated scale, `[ FILL: n ]` bars | 100 g ± `[ FILL: 2 ]` g |
-| Dimensions | callipers | **128 × 78 × 10 mm** ± `[ FILL: ___ ]` (FGC-DIM-001) |
+
+| Dimensions (bar) | callipers | **`[ FILL: length × width × thickness ]`** ± `[ FILL ]` — MEASURE a real bar; 128 × 78 × 10 is the plate, not the bar (FGC-DIM-001 §2.1) |
+| Weight | calibrated scale, `[ FILL: n ]` bars | **100 g ± `[ FILL: 2 ]` g — confirmed attainable** |
 | Squares per bar | count | exactly **10** in a **2 × 5** grid; emboss = circular emblem (outer ring + spiral) fully formed |
 | Emboss | visual vs golden sample | FC monogram fully formed on every square |
 | Colour / gloss | visual vs golden sample under `[ FILL: lux ]` | match |

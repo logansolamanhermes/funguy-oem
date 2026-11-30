@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5F5EF">
+<title>OEM 製造規範 — Fun Guy Chocolate 製造規範</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F5EF; --ink:#111513; --muted:#5C635C; --line:#E3E5DF;
+  --card:#FFFFFF; --lime:#D8F06B; --lime-ink:#2B3300;
+  --warn:#B4232A; --tan:#8A6A21; --tan-bg:#F6EEDA;
+  --sans:Inter,"Noto Sans TC","Noto Sans SC",ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang HK",sans-serif;
+  --display:"Space Grotesk","Noto Sans TC",ui-sans-serif,system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:82px}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+
+.hd{position:sticky;top:0;z-index:40;height:58px;background:rgba(245,245,239,.94);
+ backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--line);
+ display:flex;align-items:center;gap:12px;padding:0 16px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--lime);
+ box-shadow:0 0 0 1px rgba(43,51,0,.25);flex:0 0 auto}
+.brand{font:700 15px/1 var(--display);letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--muted);font-weight:500}
+.hd-links{margin-left:auto;display:flex;gap:6px}
+.hd-links a{font:600 12px/1 var(--sans);color:var(--ink);text-decoration:none;
+ padding:8px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
+.hd-links a:hover{background:#fff;border-color:var(--line)}
+.menu-btn{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);
+ border-radius:6px;padding:8px 11px;font:600 12px/1 var(--sans);cursor:pointer;color:var(--ink)}
+
+.shell{display:grid;grid-template-columns:268px minmax(0,1fr);max-width:1400px;
+ margin:0 auto;align-items:start}
+.side{position:sticky;top:58px;height:calc(100vh - 58px);overflow-y:auto;
+ padding:18px 12px 40px;border-right:1px solid var(--line)}
+.eyebrow{font:600 10.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+ color:var(--muted);display:block}
+.side .eyebrow{margin:0 0 12px 6px}
+.grp{margin-bottom:6px}
+.grp>span{display:block;padding:8px 10px;font:600 13.5px/1.3 var(--sans)}
+.grp .kids{list-style:none;margin:0 0 8px;padding-left:12px;border-left:1px solid var(--line)}
+.grp .kids a{display:block;padding:8px 10px;border-radius:6px;font:500 13px/1.35 var(--sans);
+ color:var(--ink);text-decoration:none}
+.grp .kids a:hover{background:#fff}
+.grp .kids a.on{background:var(--lime);color:var(--lime-ink);font-weight:600}
+.side .status{margin:16px 6px 0;display:flex;align-items:center;gap:8px;
+ font:500 10.5px/1.3 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.side .status .dot{width:7px;height:7px;background:#3B7A2F}
+
+main{padding:30px 28px 90px;min-width:0}
+.card, .note, .metrics{scroll-margin-top:82px}
+h1{font:700 clamp(24px,3.2vw,32px)/1.15 var(--display);letter-spacing:-.02em;margin:10px 0 8px}
+.lede{font-size:15.5px;color:var(--muted);max-width:70ch;margin-bottom:22px}
+
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin:0 0 24px}
+@media(max-width:560px){
+  .metrics{grid-template-columns:1fr 1fr}
+  .metrics .metric:last-child:nth-child(odd){grid-column:1 / -1}
+  .metric .v{font-size:18px}
+}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 13px}
+.metric .k{font:600 9.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+ color:var(--muted);display:block;margin-bottom:6px}
+.metric .v{font:700 20px/1.1 var(--display);letter-spacing:-.02em;display:block}
+.metric .s{font-size:11.5px;color:var(--muted);display:block;margin-top:4px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+ padding:18px 20px 20px;margin:0 0 14px}
+.card>.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+ align-items:start;gap:10px 12px;
+ padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.card>.head .id{font:600 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+ color:var(--muted);padding-top:5px;white-space:nowrap;grid-column:1}
+.card>.head h2{font:700 18.5px/1.28 var(--display);letter-spacing:-.015em;
+ grid-column:2;min-width:0}
+.badge{font:700 9px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+ padding:6px 8px;border-radius:5px;white-space:nowrap;grid-column:3;justify-self:end}
+.b-open{background:var(--tan-bg);color:var(--tan)}
+.b-ok{background:#E6F2E0;color:#2F6B27}
+.b-stop{background:#FBE7E8;color:var(--warn)}
+.b-lock{background:#E4E8FB;color:#243B8F}
+
+.pair{display:grid;gap:10px}
+.blk{border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.blk .lab{font:600 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+ color:var(--muted);display:block;margin-bottom:4px}
+.blk.true{border-left-color:#8FBF7A}
+.blk.stop{border-left-color:#D98A8E}
+.blk.stop p{color:var(--warn)}
+.blk p{font-size:14.5px;margin:0}
+.blk p+p{margin-top:7px}
+
+.card h3{font:700 14.5px/1.3 var(--display);margin:18px 0 8px;letter-spacing:-.01em}
+.card h3:first-child{margin-top:0}
+.card h4{font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+ color:var(--muted);margin:16px 0 6px}
+.card p{font-size:14.5px;margin:0 0 10px;max-width:78ch}
+.card ul,.card ol{margin:0 0 12px 18px}
+.card li{font-size:14.5px;margin-bottom:5px}
+.card code{font:600 12.5px/1.4 var(--mono);background:#F1F2EC;border:1px solid var(--line);
+ padding:1px 5px;border-radius:4px;word-break:break-word}
+.card a{color:#1B4DFF;text-decoration:none;border-bottom:1px solid rgba(27,77,255,.3)}
+.card blockquote{border-left:3px solid var(--lime);background:#FAFBEF;padding:10px 12px;
+ border-radius:0 6px 6px 0;margin:10px 0;font-size:14px}
+.card blockquote p{margin:0 0 6px}
+.card blockquote p:last-child{margin:0}
+.card hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 4px;
+ border:1px solid var(--line);border-radius:8px;background:#FCFCF9}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:13px}
+th{background:#F1F2EC;text-align:left;font:700 9.5px/1.3 var(--mono);letter-spacing:.09em;
+ text-transform:uppercase;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.swipe{font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+ color:var(--muted);margin:6px 0 14px}
+
+.fill{background:#FFF6C9;box-shadow:0 0 0 1px #E7D27A inset;border-radius:3px;
+ padding:1px 4px;font:600 12px/1.4 var(--mono);white-space:nowrap}
+.lock{display:inline-block;font:700 8.5px/1 var(--mono);letter-spacing:.09em;
+ text-transform:uppercase;color:#fff;background:#243B8F;padding:3px 5px;border-radius:3px;vertical-align:1px}
+.chk{list-style:none;margin-left:0}
+.chk li{padding-left:22px;position:relative}
+.chk li:before{content:"\2610";position:absolute;left:0;color:var(--muted)}
+
+.docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 22px}
+@media(max-width:1100px){.docs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.docs{grid-template-columns:1fr}}
+.doc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+ border-radius:12px;padding:16px 17px;text-decoration:none;color:inherit;min-height:104px}
+.doc:hover{border-color:#C9CCC2}
+.doc .g{font:600 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+ color:var(--muted);display:block;margin-bottom:8px}
+.doc .t{font:700 15.5px/1.3 var(--display);display:block;margin-bottom:5px}
+.doc .d{font-size:12.5px;color:var(--muted);display:block;line-height:1.45;margin-top:auto;padding-top:6px}
+
+.note{background:#111513;color:#F5F5EF;border-radius:12px;padding:16px 18px;margin:0 0 20px}
+.note .lab{font:700 9.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+ color:var(--lime);display:block;margin-bottom:7px}
+.note p{font-size:14px;margin:0;color:rgba(245,245,239,.92);max-width:80ch}
+.note code{background:rgba(245,245,239,.14);border:0;color:#fff}
+
+.h2plain{font:700 18px/1.25 var(--display);margin:0 0 12px}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
+ font:400 12px/1.6 var(--sans);color:var(--muted)}
+
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);
+   padding:12px 14px 16px}
+  .side[data-open="false"] .grp{display:none}
+  .side[data-open="false"] .status{display:none}
+  main{padding:18px 14px 70px}
+  .menu-btn{display:block}
+  .hd-links{display:none}
+  .card{padding:15px 15px 16px}
+  .card>.head{grid-template-columns:auto minmax(0,1fr);gap:8px 10px;
+   padding-bottom:10px;margin-bottom:12px}
+  .card>.head h2{font-size:16.5px;grid-column:2}
+  .card>.head .id{padding-top:3px;grid-column:1}
+  .badge{grid-column:2;justify-self:start;margin-top:2px}
+}
+@media(prefers-color-scheme:dark){
+  :root{--paper:#111413;--ink:#EDEFEA;--muted:#9AA39A;--line:#242A26;--card:#171B18;
+   --tan-bg:#2C2410;--tan:#D9B96A}
+  .hd{background:rgba(17,20,19,.94)}
+  .hd-links a:hover,.grp .kids a:hover{background:#171B18}
+  .grp .kids a.on{background:var(--lime);color:#2B3300}
+  .metric,.doc,.card{background:var(--card)}
+  .card code{background:#20241F;border-color:var(--line)}
+  .tw{background:#141816}
+  th{background:#1D221E}
+  .card blockquote{background:#1A1F18}
+  .note{background:#0B0E0C}
+  .blk.stop p{color:#F09AA0}
+  .card a{color:#8FB0FF}
+}
+
+/* 7 documents: 4-up then 3-up, centred row avoids a hole in the grid */
+.docs{grid-template-columns:repeat(4,minmax(0,1fr));}
+@media(max-width:1100px){.docs{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:820px){.docs{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:560px){.docs{grid-template-columns:1fr;}}
+
+:lang(zh-Hant-TW), .zh body { font-family: "Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",ui-sans-serif,system-ui,sans-serif; }
+h1,h2,.brand,.metric .v{ font-family:"Space Grotesk","Noto Sans TC","PingFang TC",ui-sans-serif,system-ui,sans-serif; }
+body{ line-height:1.75; }
+h1{ line-height:1.35; letter-spacing:0; }
+.card>.head h2{ line-height:1.45; letter-spacing:0; }
+.lede{ line-height:1.8; }
+.card p,.card li,.blk p{ line-height:1.8; }
+table{ font-size:13px; line-height:1.6; }
+th{ letter-spacing:.02em; text-transform:none; font-size:11px; }
+.fill{ font-family:"Noto Sans TC",ui-monospace,monospace; }
+.lang{ font-weight:700; }
+</style></head><body>
+<header class="hd">
+  <span class="dot"></span>
+  <span class="brand">Fun Guy Chocolate <span>/ 製造規範</span></span>
+  <button class="menu-btn" aria-label="展開目錄"
+    onclick="var s=document.querySelector('.side');s.dataset.open=s.dataset.open==='false'?'true':'false'">選單</button>
+  <nav class="hd-links">
+    <a href="../index.html">所有文件</a>
+    <a class="lang" href="../index.html" hreflang="en" lang="en">EN</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside class="side" data-open="false">
+    <span class="eyebrow">文件目錄</span>
+    <div class="grp"><span>規範</span><ul class="kids"><li><a href="../spec/master-manufacturing-spec.html" class="">製造規範總表</a></li><li><a href="../spec/dimensions.html" class="">磚體、模具與包裝尺寸</a></li><li><a href="../spec/decisions-worksheet.html" class="">決策清單</a></li></ul></div><div class="grp"><span>表單</span><ul class="kids"><li><a href="../forms/purchase-order.html" class="">採購訂單</a></li><li><a href="../forms/product-spec.html" class="">產品規格書</a></li><li><a href="../forms/extract-spec.html" class="">萃取物規格書</a></li><li><a href="../forms/quality-agreement.html" class="">品質協議</a></li></ul></div>
+    <div class="status"><span class="dot"></span>框架 v0.1 · 草案</div>
+  </aside>
+  <main><span class="eyebrow">Fun Guy Chocolate · OEM 製造規範</span>
+<h1>巧克力磚如何製造、包裝、檢驗與出貨</h1>
+<p class="lede">這是一份讓代工廠能逐條遵循的製造規範。所有數字都是實測值或空白 —
+沒有任一個是憑空填寫的。</p>
+
+<div class="metrics">
+  <div class="metric"><span class="k">文件</span><span class="v">7</span><span class="s">規範 + 表單</span></div>
+  <div class="metric"><span class="k">章節</span><span class="v">18</span><span class="s">製造規範總表</span></div>
+  <div class="metric"><span class="k">待填欄位</span><span class="v">114</span><span class="s">買方決策</span></div>
+  <div class="metric"><span class="k">每片重量</span><span class="v">100 g</span><span class="s">已由試澆驗證</span></div>
+  <div class="metric"><span class="k">紙盒</span><span class="v">135×86×13</span><span class="s">mm 外徑</span></div>
+</div>
+
+<div class="note"><span class="lab">請先閱讀</span>
+<p>第 0 節是一個卡住全案的決定：98 g 的 <strong>85% 調溫巧克力</strong>加 2 g 萃取物，
+成品可可含量為 <strong>83.3%</strong>，因此誠實標示為 83%。若要標 85%，必須改用
+<strong>87% 調溫巧克力</strong>。另外，實際澆注已確認每片 <strong>100 g</strong>，
+而 128 × 78 × 10 mm 是<strong>矽膠模版</strong>、不是磚體 — 開鋼模前必須實測磚體尺寸。</p></div>
+
+<p class="h2plain">文件</p>
+<div class="docs"><a class="doc" href="spec/master-manufacturing-spec.html"><span class="g">規範</span><span class="t">製造規範總表</span></a>
+<a class="doc" href="spec/dimensions.html"><span class="g">規範</span><span class="t">磚體、模具與包裝尺寸</span></a>
+<a class="doc" href="spec/decisions-worksheet.html"><span class="g">規範</span><span class="t">決策清單</span></a>
+<a class="doc" href="forms/purchase-order.html"><span class="g">表單</span><span class="t">採購訂單</span></a>
+<a class="doc" href="forms/product-spec.html"><span class="g">表單</span><span class="t">產品規格書</span></a>
+<a class="doc" href="forms/extract-spec.html"><span class="g">表單</span><span class="t">萃取物規格書</span></a>
+<a class="doc" href="forms/quality-agreement.html"><span class="g">表單</span><span class="t">品質協議</span></a></div>
+
+<section class="card">
+  <div class="head"><span class="id">原則</span><h2>本規範強制執行的事項</h2>
+  <span class="badge b-lock">已定案</span></div>
+  <div class="pair">
+    <div class="blk true"><span class="lab">劑量就是產品</span>
+      <p>沒有載明菌種、使用部位、萃取比例與檢驗方法的毫克數字，不是規格，而是行銷話術。</p></div>
+    <div class="blk true"><span class="lab">報告未出，數字不印</span>
+      <p>在第三方檢驗報告核發之前，規格書、包裝稿與官網一律標示「檢驗中」。</p></div>
+    <div class="blk stop"><span class="lab">目前卡住的地方</span>
+      <p>可可標示尚未決定、磚體尺寸尚未實測、包裝後磚體可能放不進紙盒，
+      且已印製的五款 SKU 與單一配方上市計畫衝突。</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="head"><span class="id">使用</span><h2>如何使用本文件</h2>
+  <span class="badge b-open">進行中</span></div>
+  <ol>
+    <li>先讀第 0 節，決定可可含量標示。</li>
+    <li>由上而下填完決策清單 — 它依相依順序排列。</li>
+    <li>把製造規範、產品規格書、萃取物規格書與品質協議交給工廠，
+        要求他們在報價<em>之前</em>說明無法達成的項目。</li>
+    <li>製作並簽署金標樣品，它就是「正確」的定義。</li>
+    <li>在代工合約、IP 讓與與金標樣品齊備之前，不支付訂金。</li>
+  </ol>
+</section>
+
+<footer>文件採用 CC BY 4.0 — 可自由改作，請註明「Fun Guy Chocolate OEM 製造規範」。
+商業條件與供應商身分不對外公布。<br>本文件不構成法律、法規或食品安全意見。</footer></main>
+</div>
+</body></html>

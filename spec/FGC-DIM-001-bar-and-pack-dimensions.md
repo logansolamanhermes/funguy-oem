@@ -1,5 +1,5 @@
 # FGC-DIM-001 — BAR, MOULD AND PACK DIMENSIONS
-**Revision 0.1 · 16 November 2026 · Buyer-measured, not yet factory-confirmed**
+**Revision 0.2 · 16 November 2026 · weight CONFIRMED by factory-tested mould; footprint still to measure**
 Attach this to FGC-MPS-001 as the controlling dimensional data.
 
 ---
@@ -12,7 +12,7 @@ Attach this to FGC-MPS-001 as the controlling dimensional data.
 | Bar, finished | **128 × 78 × 10 mm** | Buyer measurement |
 | Cavities per bar | **10**, arranged **2 columns × 5 rows** | CAD view |
 | Cavity emboss | circular emblem, outer ring + spiral motif | CAD view |
-| Bar weight, measured | **~100 g** per bar after extract mixing | Buyer, silicone mould trial |
+| Bar weight, **confirmed** | **100 g per bar**, 85% dark chocolate + extract mix | Buyer poured a real test bar, 16 Nov 2026 |
 | Boxes on hand | **2,500** | Buyer measurement |
 | Moulds on hand | **silicone**, 10-cavity, bar weighed at ~100 g | Buyer |
 | Wrap | **thin aluminium foil sheet** (not a printed foil pouch) | Buyer |
@@ -28,25 +28,42 @@ cavity depth is not dimensioned separately from the plate thickness** — the
 
 The silicone mould produced ~100 g bars. The CAD, as drawn, does not.
 
-### 2.1 The CAD yields ~81 g, not 100 g
-At a 5.00 mm border the cavities are roughly 31.5 × 19.6 mm. At 10 mm deep and a
-dark-chocolate density of ~1.32 g/cm³, each cavity holds **~8.15 g**, so a bar is
-**~81 g** — not the ~100 g measured in silicone.
+### 2.1 RESOLVED — 100 g confirmed, and that tells us what 128 × 78 × 10 is
 
-| Border | Cavity | Volume | Per cavity | Per bar |
-|---|---|---|---|---|
-| 3.0 mm | 34.5 × 22.0 × 10 | 7.59 cm³ | 10.02 g | **100 g** ✓ |
-| 5.0 mm | 31.5 × 19.6 × 10 | 6.17 cm³ | 8.15 g | **81 g** ✗ |
+The buyer poured a test bar: **85% dark chocolate plus the extract mix weighs
+100 g in the silicone mould.** Weight is settled. No arithmetic dispute remains.
 
-> **Implication:** a steel mould cut to this CAD produces ~81 g bars in a carton
-> printed "100 g". That is a false net-weight statement and a labelling offence.
-> Either the border must shrink to **~3 mm**, the depth must increase to
-> **~12.3 mm** at a 5 mm border, or the declared net weight must change.
-> **Confirm the silicone mould's actual cavity dimensions before releasing CAD
-> to the mould maker.** The silicone evidence (100 g) beats the drawing.
+But the arithmetic now explains the CAD. 100 g of dark chocolate at a density of
+~1.32 g/cm³ occupies **75.8 cm³**. The plate envelope of 128 × 78 × 10 mm is
+**99.8 cm³** — so the chocolate fills only **76%** of it.
+
+> **Therefore 128 × 78 × 10 mm is the silicone plate, not the bar.** The bar
+> itself is smaller than its plate: roughly **72 × 122 mm at ~10 mm deep** if the
+> borders are 3 mm, or **68 × 118 mm at ~12 mm deep** if the borders are 5 mm.
+
+| Border | Cavity | Chocolate footprint | Depth needed for 100 g |
+|---|---|---|---|
+| 3 mm | 34.5 × 22.0 mm | ~72 × 122 mm | 9.98 mm |
+| 4 mm | 33.0 × 20.8 mm | ~70 × 120 mm | 11.04 mm |
+| 5 mm | 31.5 × 19.6 mm | ~68 × 118 mm | 12.27 mm |
+
+**Two consequences:**
+
+1. **The carton is probably oversized.** A ~110 × 69 mm bar in a 135 × 86 mm
+   carton leaves **12.5 mm** of slack per side (X) and **8.5 mm** (Y). A bar that
+   rattles is a broken bar in transit and a cheap-feeling unboxing. Either the
+   carton needs an insert/内衬, or it is too big.
+2. **The dimension to send the mould maker and the carton printer is the
+   CHOCOLATE FOOTPRINT**, not the plate. Measure a real bar with callipers —
+   length, width, thickness — and one square. That number is currently unknown.
+
+> **Action:** measure the test bar and record it here. Until then the CAD, the
+> carton fit and the foil length are all being specified off the wrong number.
 
 ### 2.2 The box may not close over the wrapped bar
-External height 13 mm minus two board thicknesses:
+The bar's *thickness* is not 10 mm — 10 mm is the plate. If a 100 g bar is
+~10 mm deep it is only because the borders are ~3 mm. Measure it. Assuming a
+10.2 mm wrapped bar:
 
 | Board | Internal height | Bar + foil (10.2 mm) | Clearance |
 |---|---|---|---|
@@ -55,10 +72,11 @@ External height 13 mm minus two board thicknesses:
 | **1.5 mm** | **10.0 mm** | **10.2 mm** | **−0.2 mm ✗** |
 | 2.0 mm | 9.0 mm | 10.2 mm | −1.2 mm ✗ |
 
-Rigid greyboard is usually 1.5–2.0 mm. If the carton is 1.5 mm board, the bar
-**physically cannot sit inside once foil-wrapped**. Three options: reduce bar
-thickness to 9 mm, specify 1.2 mm board, or increase carton external height to
-~14.5 mm. **Test one wrapped bar in one real carton before the run.**
+Rigid greyboard is usually 1.5–2.0 mm. If the carton is 1.5 mm board and the bar
+really is 10 mm thick, the bar **cannot sit inside once foil-wrapped**. But if a
+measured bar comes in at 9 mm, the same carton works on 1.5 mm board.
+**Test one wrapped bar in one real carton before the run** — this is a ten-minute
+test that decides whether 2,500 cartons are usable.
 
 ### 2.3 Foil wrap has no machine specified
 Thin aluminium sheet is hand-wrap or semi-auto only. It has no seal, so it gives
@@ -74,6 +92,7 @@ or a separate packer).
 |---|---|---|
 | Boxes on hand | 2,500 | 500 spare over a 2,000-bar run — reasonable waste allowance (25%) |
 | Boxes vs 5 printed SKUs | 500 per SKU | **Contradicts the FOCUS-only launch decision.** Five printed SKUs at 500 boxes each cannot fill a 2,000-bar run of one recipe |
+| Carton size vs bar size | slack 12.5 / 8.5 mm per side if the bar is ~110 × 69 | oversized unless an insert is added (§2.1) |
 | Bar weight | ~100 g | Matches the spec's 100 g net weight ✓ |
 | Squares | 10 | Matches spec ✓ |
 | Extract per bar | 2.0 g | Consistent with measured 100 g after mixing ✓ |
