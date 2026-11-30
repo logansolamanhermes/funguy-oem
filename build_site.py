@@ -128,7 +128,22 @@ tr:last-child td{border-bottom:0}
 .swipe{font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;
  color:var(--muted);margin:6px 0 14px}
 
-.fill{background:#FFF6C9;color:#000;box-shadow:0 0 0 1px #E7D27A inset;border-radius:3px;
+.img{max-width:100%;width:auto;height:auto;display:block;border-radius:6px;border:1px solid var(--line);background:#fff}
+.card>p>img,.card>img{max-width:640px;margin:14px 0;width:auto}
+figure{margin:0}
+.fig{display:grid;gap:10px;margin:16px 0}
+.fig figcaption{font:500 12px/1.5 var(--mono);color:var(--mute);letter-spacing:.02em}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+@media(max-width:820px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.gallery{grid-template-columns:1fr}}
+.gallery figure{display:grid;gap:6px;min-width:0}
+.gallery img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.gallery figcaption{font:600 12px/1.45 var(--mono);color:#161311;letter-spacing:.01em}
+.slot{border:2px dashed #C9C4B4;border-radius:8px;background:#FBFAF4;padding:22px 16px;text-align:center}
+.slot strong{display:block;font:700 12px/1.4 var(--mono);letter-spacing:.04em;color:#8A8474;margin-bottom:4px}
+.slot span{font:400 12.5px/1.6 Inter,system-ui,sans-serif;color:#8A8474}
+fill{background:#FFF6C9;color:#000;box-shadow:0 0 0 1px #E7D27A inset;border-radius:3px;
  padding:1px 4px;font:600 12px/1.4 var(--mono);white-space:normal;word-break:break-word;
  display:inline}
 .lock{display:inline-block;font:700 8.5px/1 var(--mono);letter-spacing:.09em;
@@ -207,6 +222,9 @@ def inline(s: str) -> str:
     s = re.sub(r"\[\s*FILL[^\]]*\]", lambda m: f'<span class="fill">{m.group(0)}</span>', s)
     s = re.sub(r"`([^`]+?)`", lambda m: "<code>" + m.group(1).replace("*", "&#42;") + "</code>", s)
     # links may be absolute (https://...) or relative to the page (../assets/x.dwg)
+    # images first: ![alt](src) must be consumed before the link rule
+    s = re.sub(r"!\[([^\]]*)\]\(((?:https?://|\.{0,2}/|/)[^)\s]+)\)",
+               r'<img src="\2" alt="\1" loading="lazy">', s)
     # links may be absolute (https://), site-root (/path) or relative (../path)
     s = re.sub(r"\[([^\]]+)\]\(((?:https?://|\.{0,2}/)[^)\s]+)\)",
                r'<a href="\2">\1</a>', s)
@@ -231,6 +249,43 @@ def md_body(md: str) -> str:
     out, i, lines = [], 0, md.split("\n")
     while i < len(lines):
         st = lines[i].strip()
+        # :::gallery / :::slot directives -> raw HTML blocks (the markdown body is
+        # escaped, so layout markup cannot be written inline in the source)
+        if st.startswith(":::gallery"):
+            i += 1
+            items, pending = [], None
+            while i < len(lines) and not lines[i].strip().startswith(":::"):
+                ln = lines[i].strip()
+                if ln.startswith("!["):
+                    if pending:
+                        items.append(pending)
+                    pending = [inline(ln), ""]
+                elif ln and pending is not None and not pending[1]:
+                    pending[1] = inline(ln)
+                i += 1
+            if pending:
+                items.append(pending)
+            i += 1
+            figs = "".join(
+                f"<figure>{img}<figcaption>{cap}</figcaption></figure>"
+                for img, cap in items
+            )
+            out.append('<div class="gallery">' + figs + "</div>")
+            continue
+        if st.startswith(":::slot"):
+            label = st[7:].strip()
+            i += 1
+            body = []
+            while i < len(lines) and not lines[i].strip().startswith(":::"):
+                if lines[i].strip():
+                    body.append(lines[i].strip())
+                i += 1
+            i += 1
+            out.append(
+                f'<div class="slot"><strong>{H.escape(label or "TO BE SUPPLIED")}</strong>'
+                f'<span>{inline(" ".join(body))}</span></div>'
+            )
+            continue
         if st.startswith("```"):
             i += 1
             while i < len(lines) and not lines[i].strip().startswith("```"):

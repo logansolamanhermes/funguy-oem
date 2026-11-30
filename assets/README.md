@@ -1,12 +1,18 @@
-# Mould drawing FGC-MOLD-001
+# assets/
 
-Place the buyer's DWG here as **FGC-MOLD-001.dwg**.
+| File | What it is | Used by |
+|---|---|---|
+| `FGC-MOLD-001.dwg` | Bar mould drawing, 10-cavity, 127.99 x 78.00 x 10 mm. AutoCAD 2000 (AC1015). 11.8 MB | Spec §2 mould block, both index pages (download) |
+| `bar-cad-4view.jpg` | Four-view render of the same mould | Spec §1B.1 |
+| `box-<sku>.jpg` | Approved carton appearance per SKU | Spec §1B.2 gallery |
+| `drawer-box.png` | Dieline: outer sleeve (left) + self-locking inner tray (right) | Spec §1B.3 |
 
-The spec links to `../assets/FGC-MOLD-001.dwg` from both /spec/ and /zh-tw/spec/.
-As soon as this file exists and is pushed, the download link on both index pages
-and in the master spec §2 works — no rebuild needed, GitHub Pages serves it
-directly.
+## Still to be supplied
 
-Why the drawing lives here rather than being redrawn: the cavity border decides
-bar weight (3.0 mm -> 100.2 g, 2.5 mm -> 105.2 g, 3.5 mm -> 95.3 g), so the
-factory must tool to the buyer's actual geometry, not to a description of it.
+Drop these in and add the matching `:::slot` -> image, then rebuild:
+
+- `bar-finished-top.jpg` — finished bar, top face (gloss, emboss, snap lines)
+- `foil-wrap-guide.png` — aluminium foil wrap sequence and finished appearance
+
+Carton JPGs were downscaled from 2048 to 1200 px to keep the page usable on a
+phone; the source PNGs are larger if print-resolution is ever needed.

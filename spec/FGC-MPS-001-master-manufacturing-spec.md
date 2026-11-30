@@ -2,7 +2,7 @@
 ## FUN GUY CHOCOLATE — THE BAR
 **Document:** FGC-MPS-001 · **Revision:** 0.1 DRAFT · **Date:** 16 November 2026
 **Buyer:** Fungi Socolatae LLC (Wyoming, US) · **Brand:** Fun Guy Chocolate
-**Manufacturer:** [SUPPLIER LEGAL NAME / 供應商名稱], Taichung
+**Manufacturer:** `[ FILL: contracting factory legal name and address ]` — this specification is written for **any** OEM factory engaged by Fungi Socolatae LLC, not a specific site
 **Production context (30 Nov 2026):** **five SKUs x 500 units = 2,500 bars**, matched exactly to the **2,500 printed cartons on hand**; **bar 128 × 78 × 10 mm confirmed, 100 g confirmed by test pour**; **PC plastic moulds are required**; **87% couverture, label 85%**; wrap is thin aluminium foil. **The five printed cartons and the five extracts are supplied by the buyer.**
 
 **Status:** FRAMEWORK — fields marked `[ FILL ]` must be completed and signed before production. Fields marked `🔒` are locked decisions and must not be changed without a written revision.
@@ -90,6 +90,27 @@ jointly, in writing.**
 
 ---
 
+## 0.0 WHO THIS DOCUMENT IS FOR
+
+**This is a universal specification.** It is written so that **any** OEM factory
+that Fungi Socolatae LLC engages — in Taiwan, elsewhere in Asia, Europe or North
+America — can make this chocolate to the same standard without site-specific
+knowledge. Nothing in it depends on a particular building, machine brand or
+supplier.
+
+Three consequences follow, and the factory should understand them before pricing:
+
+| Consequence | What it means |
+|---|---|
+| Site-specific values are blank | Fields marked `[ FILL ]` are things only the *contracting* factory knows — its equipment, its measured parameters, its local tax, its port. They are not negotiable requirements; they are the factory's own disclosure |
+| The process is fixed, the equipment is not | Temper curve, deposit weight, cooling and acceptance criteria are the requirements. Whether you reach them with a continuous temperer or a bowl is your choice, provided the recorded curve and the finished bar meet §7 and §9 |
+| Location changes the paperwork, not the product | Country of origin, export documents, tax and incoterm vary by site. The bar, the extract dose, the carton and the acceptance criteria do not |
+
+**If a clause cannot be met at your site, say so in writing before the quotation
+is priced** (§18). A requirement quietly missed is a rejected consignment.
+
+---
+
 # SECTION 0 — LABEL 85%, ON 87% COUVERTURE
 
 **This product is labelled 85%. The couverture must be 87% cocoa solids.**
@@ -128,7 +149,7 @@ jointly, in writing.**
 | Storage | Cool, dry, odour-free, away from light; **never above 24 °C** |
 | Carton | 135 × 86 × 13 mm external, board thickness **[ FILL: confirm — see FGC-DIM-001 §2.2 ]** |
 | Wrap | **thin aluminium foil sheet**, hand or semi-auto, no seal (see FGC-DIM-001 §2.3) |
-| Country of manufacture | Taiwan |
+| Country of manufacture | `[ FILL: country of the factory performing this run ]` — must appear on the pack and the Certificate of Origin |
 | HS code | `[ FILL: 1806.xx.xx ]` — confirm with customs broker |
 | Mode of sale | DTC e-commerce + wholesale, one unit per carton |
 | Allergen status | **Contains: soy (lecithin).** May contain: `[ FILL: tree nuts / milk — confirm from the couverture's "may contain" statement ]`. See §2A.2 |
@@ -153,7 +174,7 @@ process between SKUs.**
 | 1 | **Body Guard** | Chaga | *Inonotus obliquus* | 500 | Dark green | `85% CHOCOLATE · CHAGA · SYSTEMIC DEFENSE` |
 | 2 | **Brain Booster** | Lion's mane | *Hericium erinaceus* | 500 | Black | `85% CHOCOLATE · LION'S MANE · COGNITIVE CLARITY` |
 | 3 | **Chill Shield** | Reishi | *Ganoderma lucidum* | 500 | Dark brown + purple/green | `85% CHOCOLATE · REISHI · CORTISOL REGULATION` |
-| 4 | **Energy Spark** | Cordyceps | *Cordyceps militaris* | 500 | Dark brown + teal/green | `85% CHOCOLATE · CORDYCEPS · PHYSICAL OUTPUT` |
+| 4 | **Energy Spark** | Cordyceps flower | *Cordyceps militaris* | 500 | Dark brown + teal/green | `85% CHOCOLATE · CORDYCEPS · PHYSICAL OUTPUT` |
 | 5 | **Lady Glow** | Bamboo fungus | *Dictyophora indusiata* | 500 | Dark brown + green/teal | `85% CHOCOLATE · BAMBOO FUNGUS · RADIANCE & VITALITY` |
 | | **Total** | | | **2,500** | | |
 
@@ -203,7 +224,7 @@ SKU stay sealed and palletised until the previous SKU is complete and counted ou
 | # | Component | Mass/bar | % | Specification ref | Supplier |
 |---|---|---|---|---|---|
 | 1 | Dark couverture **87% cocoa solids**, cocoa butter only | 98.0 g | 98.0% | RM-01 | `[ FILL: Cacao Barry / Callebaut / Valrhona + product code ]` |
-| 2 | **Functional mushroom extract — one of five, per SKU (§1A):** chaga, lion's mane, reishi, cordyceps or bamboo fungus. 8:1 dual extract, 100% fruiting body, milled <30 µm | 2.0 g | 2.0% | RM-02a–e | **Supplied by the buyer** |
+| 2 | **Functional mushroom extract — one of five, per SKU (§1A):** chaga, lion's mane, reishi, cordyceps flower or bamboo fungus. 8:1 dual extract, 100% fruiting body, milled <30 µm | 2.0 g | 2.0% | RM-02a–e | **Supplied by the buyer** |
 | 3 | Cocoa butter (added for viscosity) | 1.5 g | 1.5% | RM-03 | `[ FILL ]` |
 | 4 | Soy lecithin (emulsifier) | 0.3 g | 0.3% | RM-04 | `[ FILL ]` |
 | 5 | Vanilla `[ FILL: extract / powder / none ]` | `[ FILL: ___ g ]` | `[ FILL ]` | RM-05 | `[ FILL ]` |
@@ -246,6 +267,80 @@ SKU stay sealed and palletised until the previous SKU is complete and counted ou
 > be used for another.**
 
 ---
+
+# 1B. VISUAL REFERENCE — WHAT IT SHOULD LOOK LIKE
+
+Photographs and drawings are part of the specification, not decoration. Where an
+image and the written text disagree, **the text governs** — but a bar that does
+not resemble these images is a nonconformance under §9.3 regardless of what the
+numbers say.
+
+## 1B.1 The bar — mould geometry
+
+![Four-view drawing of the 10-cavity bar mould: 127.99 x 78.00 mm, 10.00 mm deep, 2 x 5 cavities with an embossed emblem]({ASSETS}bar-cad-4view.jpg)
+
+Ten cavities in a **2 x 5** grid, outer envelope **127.99 x 78.00 mm**, overall
+depth **10.00 mm**, circular emblem embossed into every cavity. This is the
+drawing the mould is cut to (vector file: `assets/FGC-MOLD-001.dwg`).
+
+The emboss is a **circular emblem** — outer ring plus interior form. It must be
+fully formed on every square: no partial fill, no air pocket in the ring, no
+flashing across the ring edge.
+
+## 1B.2 The five cartons — final packed appearance
+
+Each SKU has its own printed carton. **These are the approved appearances.** The
+artwork on the line must match the image for the SKU being packed, and nothing
+else.
+
+:::gallery
+![Body Guard carton — dark green with gold Art Nouveau line work]({ASSETS}box-body-guard.jpg)
+Body Guard — dark green · chaga
+![Brain Booster carton — black with gold line art of a mushroom and brain forms]({ASSETS}box-brain-booster.jpg)
+Brain Booster — black · lion's mane
+![Chill Shield carton — dark brown with purple and green geometric accents]({ASSETS}box-chill-shield.jpg)
+Chill Shield — dark brown + purple/green · reishi
+![Energy Spark carton — dark brown with teal and green stained-glass accents]({ASSETS}box-energy-spark.jpg)
+Energy Spark — dark brown + teal/green · cordyceps flower
+![Lady Glow carton — dark brown with green and teal bamboo fungus illustration]({ASSETS}box-lady-glow.jpg)
+Lady Glow — dark brown + green/teal · bamboo fungus
+:::
+
+**What to check against these images:** the brand lockup at the top, the SKU name,
+`85% DARK CHOCOLATE`, the spine text naming the fungus and the benefit, the gold
+rule border, and the colour way. A carton matching none of these is not ours.
+
+## 1B.3 The inner tray — how the bar is presented
+
+![Dieline for the two-piece drawer box: left blank is the outer sleeve, right blank is the self-locking inner tray]({ASSETS}drawer-box.png)
+
+The pack is a **drawer construction**: an outer printed sleeve plus an inner
+open-top tray that slides out and holds the bar. The right-hand blank is the
+tray — one piece, four walls, rounded corner locking ears, no adhesive. The
+left-hand blank is the sleeve.
+
+Consequences for the factory:
+
+| Item | Requirement |
+|---|---|
+| Tray assembly | Fold and lock the tray square. A twisted or rhomboid tray will not slide in the sleeve — reject it at assembly, do not force it |
+| Slide fit | The tray must slide freely without falling out when the sleeve is held vertically. If it falls out, the fit is loose and the pack is not acceptable |
+| Bar seating | The bar sits flat in the tray with the emboss facing the sleeve opening. It must not rattle or shift when the closed pack is shaken |
+| Sleeve | Square folds, no crushed corners, artwork aligned to the die line |
+
+## 1B.4 Reference images still to be supplied
+
+Two references are outstanding and will be added here when received. **Do not
+begin production without them if they affect your process** — for the foil step
+in particular, the wrap configuration determines whether your line can meet §10.1.
+
+:::slot TO BE SUPPLIED
+Finished bar, top face — showing gloss, emboss definition and snap lines
+:::
+
+:::slot TO BE SUPPLIED
+Aluminium foil wrapping guide — fold sequence, end twist or fold-over, finished wrap appearance
+:::
 
 # 2A. COMPOSITIONAL STANDARD, ALLERGENS AND NUTRITION
 
@@ -338,7 +433,7 @@ extract, matched to its carton:
 | RM-02a | Body Guard | chaga |
 | RM-02b | Brain Booster | lion's mane |
 | RM-02c | Chill Shield | reishi |
-| RM-02d | Energy Spark | cordyceps |
+| RM-02d | Energy Spark | cordyceps flower (蟲草花) |
 | RM-02e | Lady Glow | bamboo fungus | Quality assurance of the extract is the Buyer's
 obligation, discharged before the material ships.
 
@@ -594,7 +689,7 @@ print anything.
 | Body Guard | chaga (*Inonotus obliquus*) |
 | Brain Booster | lion's mane (*Hericium erinaceus*) |
 | Chill Shield | reishi (*Ganoderma lucidum*) |
-| Energy Spark | cordyceps (*Cordyceps militaris*) |
+| Energy Spark | cordyceps flower (*Cordyceps militaris*) |
 | Lady Glow | bamboo fungus (*Dictyophora indusiata*) |
 
 **Check before packing:** the fungus named on the carton must match the drum's
@@ -747,7 +842,7 @@ passed · balance payment terms satisfied · export documents complete.
 | Result | written pass/fail before the forwarder collects |
 
 ## 16.3 Incoterm & responsibility
-`[ FILL: EXW / FOB Taichung / CIF ___ / DAP ___ / DDP ___ ]`
+`[ FILL: EXW / FOB [port] / CIF ___ / DAP ___ / DDP ___ ]`
 
 | Incoterm | Who books freight | Who pays duty | Who owns goods in transit |
 |---|---|---|---|
@@ -785,7 +880,7 @@ passed · balance payment terms satisfied · export documents complete.
 ## 16.6 Export documents (factory prepares, Buyer verifies)
 1. Commercial invoice (buyer = Fungi Socolatae LLC, EIN shown)
 2. Packing list (shipper count, weights, dimensions)
-3. Certificate of Origin — Taiwan
+3. Certificate of Origin — `[ FILL: country of manufacture ]`
 4. Air waybill / bill of lading
 5. Factory's FDA food facility registration number + US agent
 6. **Finished-bar COA — five, one per SKU** (the extracts' COAs are supplied by the Buyer and travel with the shipment)
@@ -818,7 +913,7 @@ passed · balance payment terms satisfied · export documents complete.
 | Line | Amount |
 |---|---|
 | Factory price per bar (ex-tax) | `[ FILL ]` |
-| Taiwan business tax 5% | `[ FILL ]` |
+| Local business tax / VAT at origin | `[ FILL: rate and basis in the factory's jurisdiction ]` |
 | Extract (if buyer-supplied) | `[ FILL ]` |
 | Packaging | `[ FILL ]` |
 | Freight + insurance | `[ FILL ]` |
