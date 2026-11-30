@@ -3,7 +3,7 @@
 **Document:** FGC-MPS-001 · **Revision:** 0.1 DRAFT · **Date:** 16 November 2026
 **Buyer:** Fungi Socolatae LLC (Wyoming, US) · **Brand:** Fun Guy Chocolate
 **Manufacturer:** [SUPPLIER LEGAL NAME / 供應商名稱], Taichung
-**Production context (16 Nov 2026):** **2,500 cartons on hand**; **bar 128 × 78 × 10 mm confirmed, 100 g confirmed by test pour**; **PC plastic moulds, not steel**; **87% couverture decided, label 85%**; wrap is thin aluminium foil sheet. **Five printed SKUs exist — see the SKU conflict in FGC-DIM-001 §3 and resolve before production.**
+**Production context (16 Nov 2026):** **2,500 cartons on hand**; **bar 128 × 78 × 10 mm confirmed, 100 g confirmed by test pour**; **PC plastic moulds are required**; **87% couverture decided, label 85%**; wrap is thin aluminium foil sheet. **Printed cartons for this run are supplied by the buyer.**
 
 **Status:** FRAMEWORK — fields marked `[ FILL ]` must be completed and signed before production. Fields marked `🔒` are locked decisions and must not be changed without a written revision.
 
@@ -15,50 +15,102 @@ This is the single controlling specification for the bar. If a downstream
 document (purchase order, artwork, COA) contradicts it, **this document wins**
 unless it has been formally revised.
 
-- Every `[ FILL ]` is a decision only the Buyer can make.
-- Every 🔒 is already decided. The factory implements; it does not improvise.
-- Every table with `AC` (acceptance criteria) is a **release gate**. Product
-  that fails an AC is not shipped; see §14.
+- The factory **must** implement every clause. It does not improvise.
+- 🔒 marks a fixed requirement. It may not be substituted or omitted.
+- `[ FILL ]` marks a field the factory completes before signing: equipment model,
+  measured parameter, lot number. These are not open questions.
+- Every table with an acceptance criterion is a **release gate**. Product that
+  fails is not shipped; see §14.
 - The factory signs §18 to confirm it can meet every line. **Any line it cannot
   meet must be stated in writing before the quotation is finalised**, not after
   the first batch fails.
 
-**Revision control:** any change to a 🔒 field requires a new revision number,
-Buyer signature, and written acknowledgement from the factory. Verbal
-agreements are void.
+**Revision control:** any change to a 🔒 clause requires a new revision number,
+Buyer signature, and written acknowledgement from the factory. Verbal agreement
+is void. See §17.
 
 ---
 
-# SECTION 0 — DECIDED: 85% ON 87% COUVERTURE
+## HOW THIS DOCUMENT IS STRUCTURED
 
-**Cacao percentage: settled. Label 85%, using 87% couverture.**
+This specification is written as a **process document**, not a recipe. Each
+controlled process is defined by six elements: its inputs, its outputs, the
+sequence of activities, the interfaces where it hands off, the owner who is
+accountable, and the measures that prove it worked.
 
-The buyer selected **option B**: 98 g of **87% couverture** plus 2 g extract.
+| Element | Where it is defined |
+|---|---|
+| Inputs (with source and acceptance condition) | §3 raw materials, §4 receiving |
+| Outputs (with receiver and acceptance standard) | §9 QC & release, §10 packaging |
+| Sequence and interaction | §6 formulation → §7 process → §8 IPC → §9 → §10–§12 |
+| Interfaces and hand-offs | §4 in, §16 out, §8 between stages |
+| Owner and authority | §0.2 roles, §14 stop rule |
+| Measures and limits | §8 IPC, §9 acceptance criteria, §14 NCR |
+
+**Plan–Do–Check–Act.** §1–§7 is Plan and Do; §8–§9 and §13 are Check; §14–§17
+are Act. A clause that states a requirement without a named check and a named
+record is an incomplete clause — the record is what proves the clause was met.
+
+## 0.1 SCOPE AND EXCLUSIONS
+
+**In scope:** manufacture, in-process control, finished-product testing, primary
+and secondary packaging, labelling, cartoning and release-to-ship of the 100 g
+The Fun Guy Chocolate bar at a contract manufacturer, and the factory's role in
+export documentation.
+
+**Out of scope, and why:**
+
+| Excluded | Reason |
+|---|---|
+| Product design and formulation | Fixed by the Buyer; the factory does not develop the recipe |
+| Supplier approval of the extract | The extract is Buyer-supplied (§3.2) |
+| Import clearance and in-market distribution | Buyer's responsibility (§16.7) |
+| Retail shelf-life monitoring after delivery | Buyer's responsibility |
+| Allergen risk assessment for the factory's *other* products | Factory's own QMS obligation; this spec covers only cross-contact onto this product |
+
+## 0.2 ROLES, RESPONSIBILITY AND AUTHORITY
+
+Separation of *perform* and *verify* is required. The person who performs a step
+may not be the only person who verifies it.
+
+| Role | Accountable for | May stop production? | May release product? |
+|---|---|---|---|
+| **Buyer — Quality** (Fungi Socolatae LLC) | specification, acceptance, concession, COA review | Yes — may reject any consignment | **Yes — final release authority** |
+| **Factory — Production Manager** | schedule, batch execution, records | Yes | No |
+| **Factory — QA/QC** | IPC, sampling, finished testing, NCR raising | **Yes — must stop on any IPC failure** | No — recommends only |
+| **Factory — Operator** | executes the step, records the actual value | **Yes — must stop and call QA on any visible deviation** | No |
+| **Factory — Site Manager** | signs §18, answers for the whole document | Yes | No |
+| **Third-party laboratory** | the named tests in §9.2 | n/a | No — reports results only |
+
+**Stop rule.** Any person in the table above may stop the line for a safety,
+allergen, foreign-matter or label-integrity concern, without seeking permission
+first. Material produced before the stop is quarantined under §14 until QA
+dispositions it. **No one may override a stop except Factory QA and the Buyer
+jointly, in writing.**
+
+---
+
+# SECTION 0 — LABEL 85%, ON 87% COUVERTURE
+
+**This product is labelled 85%. The couverture must be 87% cocoa solids.**
 
 | Check | Calculation | Result |
 |---|---|---|
 | Cocoa from couverture | 98 g × 0.87 | **85.26 g** |
 | Total bar | 100 g | — |
-| **Finished cacao** | 85.26 / 100 | **85.3% → label 85% ✓** |
+| **Finished cacao** | 85.26 / 100 | **85.3% → label 85%** |
 
-`83%` is **no longer a live option** — the packaging artwork says 85% and the
-formulation now supports it. The spec, artwork, COA and website all read 85%.
+**Three things the factory must comply with:**
 
-**What this cascades into (all must be updated together):**
-
-| Item | Change |
+| Item | Requirement |
 |---|---|
-| Couverture purchase spec | **87% cocoa solids ±0.5**, cocoa butter only, no CBS |
-| RM-01 supplier part number | `[ FILL: 87% product code ]` — confirm availability and price |
-| Finished-cacao acceptance | **85.0–85.6%** on the COA; anything below 85% cannot be labelled 85% |
-| Artwork | no change — already says 85% |
-| Website / brand guide | no change — already says 85% |
-| Cost | 87% couverture costs more than 85%; `[ FILL: price delta per kg ]` |
+| Couverture specification | **87% cocoa solids ±0.5**, cocoa butter only, **no cocoa butter substitute** |
+| Finished cacao | COA must read **85.0–85.6%**; anything below 85.0% cannot be released |
+| Receiving test | **Test the couverture's cocoa solids on arrival** — not the finished bar alone |
 
-> **Verification gate:** the first production batch's COA must show finished cacao
-> ≥85.0%. If the couverture ships at 86.4% instead of 87%, the bar is 84.7% and
-> the label becomes false. **Test the couverture on arrival, not the finished bar
-> only** — a couverture shortfall must be caught before 2,000 bars are poured.
+> **Why test on arrival:** if the couverture delivers at 86.4% instead of 87%, the
+> finished bar is 84.7% — below the declared figure, and the whole batch cannot be
+> released. That has to be caught before depositing 2,000 bars, not after.
 
 ---
 
@@ -70,6 +122,7 @@ formulation now supports it. The spec, artwork, COA and website all read 85%.
 | Commercial name | FOCUS — LION'S MANE |
 | Description | Moulded dark chocolate bar with lion's mane extract inclusion |
 | Format | **100 g net — CONFIRMED by test pour** · 10 snap-apart squares (~10 g each) · **bar 128 × 78 × 10 mm — CONFIRMED** · carton 135 × 86 × 13 mm (FGC-DIM-001) |
+| Intended use | General adult consumption as a confectionery bar. **Not a medical food, supplement, or meal replacement.** No structure/function or disease claims on pack or site |
 | Target consumer | Adult, 18+ · no medical claims |
 | Shelf life | `[ FILL: ___ months ]` at ≤24 °C / ≤60% RH |
 | Storage | Cool, dry, odour-free, away from light; **never above 24 °C** |
@@ -78,6 +131,8 @@ formulation now supports it. The spec, artwork, COA and website all read 85%.
 | Country of manufacture | Taiwan |
 | HS code | `[ FILL: 1806.xx.xx ]` — confirm with customs broker |
 | Mode of sale | DTC e-commerce + wholesale, one unit per carton |
+| Allergen status | **Contains: soy (lecithin).** May contain: `[ FILL: tree nuts / milk — confirm from the couverture's "may contain" statement ]`. See §2A.2 |
+| Regulatory basis | US FDA 21 CFR 101 (labelling), FDA Food Traceability Rule where applicable, FSMA preventive controls; EU 1169/2011 if sold in the EU; Codex STAN 87-1981 for chocolate composition. **Target market for this run: `[ FILL: US / TW / EU ]`** |
 
 ---
 
@@ -86,7 +141,7 @@ formulation now supports it. The spec, artwork, COA and website all read 85%.
 | # | Component | Mass/bar | % | Specification ref | Supplier |
 |---|---|---|---|---|---|
 | 1 | Dark couverture **87% cocoa solids**, cocoa butter only | 98.0 g | 98.0% | RM-01 | `[ FILL: Cacao Barry / Callebaut / Valrhona + product code ]` |
-| 2 | Lion's mane 8:1 dual extract, 100% fruiting body, milled <30 µm | 2.0 g | 2.0% | RM-02 | `[ FILL: supplier name ]` |
+| 2 | Lion's mane 8:1 dual extract, 100% fruiting body, milled <30 µm | 2.0 g | 2.0% | RM-02 | **Supplied by the buyer** |
 | 3 | Cocoa butter (added for viscosity) | 1.5 g | 1.5% | RM-03 | `[ FILL ]` |
 | 4 | Soy lecithin (emulsifier) | 0.3 g | 0.3% | RM-04 | `[ FILL ]` |
 | 5 | Vanilla `[ FILL: extract / powder / none ]` | `[ FILL: ___ g ]` | `[ FILL ]` | RM-05 | `[ FILL ]` |
@@ -100,20 +155,89 @@ formulation now supports it. The spec, artwork, COA and website all read 85%.
 | Cocoa butter | 1.5 g | 3.00 kg | kg | `[ FILL ]` kg |
 | Lecithin | 0.3 g | 0.60 kg | kg | `[ FILL ]` kg |
 
-> **Mould / tooling — CONFIRMED (FGC-DIM-001):** 10-cavity, **2 × 5** grid,
-> **bar 128 × 78 × 10 mm**, 3 mm nominal border (34.5 × 22.0 × 10 mm cavities),
-> circular emblem emboss. **Mould material is PC (polycarbonate) plastic, not
-> steel.** A test pour of 87% couverture + extract weighs **100 g per bar**.
-> PC consequences: food-grade only with a food-contact declaration; observe the
-> mould's rated temperature; record and retire at the rated cycle limit; no
-> abrasive or chlorinated cleaning; store flat and cool; **buy multiple mould sets
-> — one 10-cavity mould needs ~17 working days for 2,000 bars** (FGC-DIM-001 §2.4).
+> **Mould / tooling — 10-cavity, **2 × 5** grid, **bar 128 × 78 × 10 mm**, 3 mm nominal
+> border (34.5 × 22.0 × 10 mm cavities), circular emblem emboss. **PC (polycarbonate)
+> plastic moulds are required.** A test pour of 87% couverture + extract weighs
+> **100 g per bar**.
+>
+> **Drawing:** [Download FGC-MOLD-001 (DWG)]({ASSETS}FGC-MOLD-001.dwg) — tooling must
+> follow this drawing. Cavity size, border width and emboss may not be altered.
+>
+> PC requirements: food-grade only with a food-contact declaration; observe the
+> mould's rated temperature; record and retire at the rated cycle limit; no abrasive
+> or chlorinated cleaning; store flat and cool, away from heat and sunlight.
 > Mould ownership: LLC property, marked, returned on termination.
 >
-> **Note on the extract:** 4 kg is the theoretical requirement. Buy
-> `[ FILL: ___ ]` kg to cover loss, retained samples and a re-run margin.
-> The extract is the single most expensive line — do not let the factory
-> over-issue without a weighing record.
+> **The extract is supplied by the buyer.** 4 kg is the theoretical requirement for
+> 2,000 bars; the buyer ships more to cover loss and retention samples. Extract is
+> the highest unit-cost item — any over-draw must be weighed and recorded, and the
+> remainder returned in its original drum.
+
+---
+
+# 2A. COMPOSITIONAL STANDARD, ALLERGENS AND NUTRITION
+
+This section is the basis of the label. **Nothing here may be estimated — every
+figure is either calculated from a locked formula or measured by an accredited
+laboratory, and the method is named.**
+
+## 2A.1 Compositional standard
+
+| Parameter | Specification | Tolerance | Method |
+|---|---|---|---|
+| Cacao solids (finished) | **85.0–85.6%** | ±0.3 | Calculation from couverture COA + lab verification |
+| Total cocoa (incl. butter) | `[ FILL: calc from couverture ]` | — | Calculation |
+| Cocoa butter | `[ FILL ]`% | — | Calculation |
+| Milk solids | **0%** — non-dairy product | — | Formulation |
+| Moisture | `[ FILL: 0.8–1.5 ]`% | — | Karl Fischer or oven |
+| **Water activity (aw)** | **≤ 0.60** | — | Aw meter — chocolate is a low-aw product; any batch above 0.60 is a moisture/condensation failure |
+| Total fat | `[ FILL ]` g/100 g | — | Lab (Soxhlet / Weibull) |
+| Lion's mane extract | **2.0 g/100 g** | ±0.1 g | Weigh-back against batch record |
+| β-glucan | **reported, with method named** | — | Megazyme enzymatic |
+
+## 2A.2 Allergen declaration and control
+
+| Allergen (14 EU majors) | Status | Basis |
+|---|---|---|
+| **Soy** | **CONTAINS** — soy lecithin (E322) at 0.3% | Formulation |
+| Milk | `[ FILL: contains / may contain / absent ]` | Couverture declaration — *most dark couverture is "may contain milk"* |
+| Tree nuts | `[ FILL ]` | Couverture declaration + factory allergen matrix |
+| Peanuts, gluten, egg, fish, crustaceans, molluscs, sesame, celery, mustard, lupin, sulphites | `[ FILL: absent / may contain ]` | Factory allergen matrix |
+
+**Cross-contact control the factory must demonstrate:**
+
+1. A written allergen matrix for the whole site, listing every product run on
+   shared equipment.
+2. Allergen changeover cleaning validated for the line (wet or dry clean, with a
+   verification step recorded).
+3. Segregated storage for the soy lecithin and any nut-containing material.
+4. **"May contain" may only appear on the pack if the factory's matrix supports
+   it.** Do not print a precautionary statement to cover an uncontrolled line —
+   that is a labelling failure, not a defence.
+
+## 2A.3 Nutrition declaration
+
+`[ FILL: complete from an accredited laboratory analysis of the finished bar, or
+from a validated nutrition-calculation software using the locked formula and the
+supplier COAs. Do not populate from an online ingredient database. ]`
+
+| Nutrient | Per 100 g | Per 10 g square | Method / source |
+|---|---|---|---|
+| Energy (kJ / kcal) | `[ FILL ]` | `[ FILL ]` | Calculation (Atwater) or lab |
+| Total fat | `[ FILL ]` g | `[ FILL ]` g | Lab |
+| — of which saturates | `[ FILL ]` g | `[ FILL ]` g | Lab |
+| Carbohydrate | `[ FILL ]` g | `[ FILL ]` g | Lab |
+| — of which sugars | `[ FILL ]` g | `[ FILL ]` g | Lab |
+| Protein | `[ FILL ]` g | `[ FILL ]` g | Lab |
+| Salt | `[ FILL ]` g | `[ FILL ]` g | Lab |
+
+> **US labelling:** nutrition facts panel, serving size, and the "added sugars"
+> line are required under 21 CFR 101.9. Serving size must reflect what people
+> actually eat — for a 100 g bar sold as 10 squares, declare the realistic
+> serving and keep it consistent with the pack copy.
+>
+> **EU labelling:** nutrition per 100 g is mandatory under 1169/2011 Art. 30;
+> the 14-allergen declaration must be emphasised in the ingredient list.
 
 ---
 
@@ -272,12 +396,12 @@ a first run; accuracy matters more than tidiness.
 ## 9.2 Chemical / microbiological (per batch, third-party)
 | Test | Limit | Lab |
 |---|---|---|
-| Cd, Pb (finished bar) | `[ FILL: limits ]` | `[ FILL: accredited lab ]` |
-| As, Hg | `[ FILL: limits ]` | same |
+| Cd, Pb (finished bar) | `[ FILL: limits — confirm against the destination market ]` | `[ FILL: accredited lab ]` — **ICP-MS** |
+| As, Hg | `[ FILL: limits ]` | same — **ICP-MS** |
 | β-glucan | reported **with named method** | same |
-| TPC / yeast & mould | `[ FILL ]` | same |
-| E. coli / Salmonella | absent | same |
-| Pesticides | pass | same |
+| TPC / yeast & mould | `[ FILL ]` CFU/g | same — ISO 4833 / ISO 21527 |
+| E. coli / Salmonella | absent | same — ISO 16649 / ISO 6579 |
+| Pesticides | pass | same — multi-residue GC-MS/MS + LC-MS/MS |
 
 > 🔒 **Nothing prints on pack or site until this COA exists.** Until then the
 > specification, the artwork and the website all say "awaiting report".
@@ -425,6 +549,28 @@ excursion.
 | 14.6 | Repeat NCR on same cause → escalation under Quality Agreement §7 | — |
 
 **Nothing is shipped "to be sorted later".** Concession must be in writing.
+
+## 14.7 Acceptance, rejection and the referee lab
+
+A specification only has force if a failed result has a consequence. These are
+the consequences.
+
+| Item | Term |
+|---|---|
+| **Sampling plan** | Attribute sampling to **AQL `[ FILL: 1.0 / 2.5 ]`** on the decisive defects in §9.1; first batch may be 100% inspected at the Buyer's option |
+| **Decisive tests** | Net weight, dimensions, bloom/appearance against the golden sample, seal integrity, lot coding, cacao solids, allergens on pack |
+| **Right to reject** | The Buyer may reject all or part of a consignment where any decisive test fails. Rejection is not subject to the factory's agreement once a referee result confirms it |
+| **Referee laboratory** | `[ FILL: accredited lab name ]`. Where the factory's result and the Buyer's result disagree, the referee lab's result is final and binding on both |
+| **Who pays** | The party whose result is wrong bears the referee cost. If the referee confirms the Buyer, the factory also bears freight both ways |
+| **Remedy ladder** | 1. Rework at factory cost → 2. Credit note for the affected quantity → 3. Replacement at factory cost → 4. Termination under the Quality Agreement after two consecutive failed batches |
+| **Retention** | Retained samples from both parties must be available for the referee test. Samples that were not retained cannot be used in a dispute |
+| **Payment** | The final balance is not payable on a consignment that has failed a decisive test and has not been reworked, credited or replaced |
+
+> **Why this clause exists:** a specification with no rejection right is a
+> request. A specification with a rejection right, a referee lab and a remedy
+> ladder is a contract term.
+
+---
 
 ---
 
@@ -595,15 +741,126 @@ quantity good/rejected · retained samples taken · QC sign-off · released by.
 Quantity · lot identity · carton condition · seal integrity · artwork revision ·
 samples opened · bloom visual · photographs taken · pass/fail · inspector · date.
 
-# APPENDIX D — OPEN ITEMS (`[ FILL ]` SUMMARY)
-Cacao % decision (§0) · shelf life · batch size · temper index · particle-size
-gauge · deposit tolerance · bloom % limit · heavy-metal limits · accredited lab ·
-sampling plans · incoterm · mode and routing · insulation trigger · melt
-guarantee policy · QR scheme confirmation · landed cost table.
+# APPENDIX D — FIELDS THE FACTORY MUST COMPLETE
 
-**Nothing in Appendix D can stay blank past the first production run.**
+The factory fills these in before signing §18 and returns the completed sheet:
+
+| Category | Items to complete |
+|---|---|
+| Equipment | tempering machine model · refiner · depositing method · cooling tunnel temperature · metal detector model |
+| Process | actual temper curve · deposit tolerance · cooling time · ageing time and conditions |
+| Testing | particle-size instrument · sampling plan (AQL) · accredited laboratory name · confirmed heavy-metal limits |
+| Coding | lot-number format · best-before format |
+| Moulds | number of PC mould sets · rated cycle life · cleaning method |
+| Verification | who performs and who verifies each critical control |
+| Sign-off | §18 date, name and signature |
+
+**No field may remain blank at sign-off.** A blank field means the factory has
+not confirmed it can meet that clause.
+
+# APPENDIX E — PROCESS MAP AND INPUT/OUTPUT REGISTER
+
+This appendix is the process view of the same requirements: what enters each
+step, what leaves, who receives it, and which record proves it happened. Use it
+when training a new line, and when investigating where a defect entered.
+
+## E.1 The process network
+
+Each box is a controlled process. Arrows are hand-offs; the text on the arrow is
+what must be true at that hand-off for the next process to start.
+
+```
+   [ P1  RECEIVING ]  --couverture COA >=85.0% cacao, extract lot verified-->
+          |
+          v
+   [ P2  STORAGE ]   --material in date, seal intact, temp logged-->
+          |
+          v
+   [ P3  FORMULATION ]  --weighed batch record signed by 2 people-->
+          |
+          v
+   [ P4  REFINE / CONCHE ]  --particle size <30 um verified-->
+          |
+          v
+   [ P5  TEMPER + DEPOSIT ]  --temper curve recorded, weight 100 +/-2 g-->
+          |
+          v
+   [ P6  COOL + DEMOULD ]  --gloss and snap per golden sample-->
+          |
+          v
+   [ P7  WRAP + CARTON ]  --foil intact, carton artwork matches approval-->
+          |
+          v
+   [ P8  QC + RELEASE ]  --COA complete, Buyer written approval-->
+          |
+          v
+   [ P9  SHIP ]  --pre-shipment checklist signed, docs complete-->
+```
+
+## E.2 Input/output register
+
+Every process states what enters, from where, under what condition; and what
+leaves, to whom, to what standard. A process missing either column is not
+controlled.
+
+| # | Process | Input (source, condition) | Output (receiver, standard) | Measure | Record |
+|---|---|---|---|---|---|
+| P1 | Receiving | Couverture (approved supplier, COA ≥87.0% cacao solids); extract (Buyer, sealed drum, COA) | Accepted material (store, seals intact) or rejected (held, NCR) | Cocoa solids on COA; drum weight vs dispatch note | Goods receipt note (App A) |
+| P2 | Storage | Accepted material (P1) | In-date material (formulation, within shelf life) | Temperature ≤24 °C, RH ≤60% | Temperature log |
+| P3 | Formulation | Material (P2); locked formula §6 | Weighed batch (refining, within tolerance) | Each component within ±0.5% of target | Batch record (App B) |
+| P4 | Refine/conche | Weighed batch (P3) | Refined mass (tempering, <30 µm) | Particle size by gauge | Batch record |
+| P5 | Temper/deposit | Refined mass (P4); PC moulds (clean, dry) | Deposited bars (cooling, 100 ± 2 g) | Temper curve; weight per cavity | Temper log; weight sheet |
+| P6 | Cool/demould | Deposited bars (P5) | Demoulded bars (wrapping, gloss + snap OK) | Visual vs golden sample | Batch record |
+| P7 | Wrap/carton | Bars (P6); foil, cartons, labels (Buyer) | Packed units (QC, complete) | Seal intact; artwork match | Packing record |
+| P8 | QC/release | Packed units (P7); lab results | Released lot (ship, with COA) | All §9 criteria met | COA; release note |
+| P9 | Ship | Released lot (P8) | Consignment (Buyer, on time, in condition) | Pre-shipment checklist; temp in transit | Shipping docs §16.6 |
+
+## E.3 Interfaces that most often fail
+
+| Interface | Failure mode | Control |
+|---|---|---|
+| Buyer → factory (extract) | Drum arrives without COA, or weight short | §3.2 receipt discipline; refuse without COA |
+| Receiving → storage | Material accepted on trust, COA unread | §4 requires COA review before acceptance |
+| Formulation → refine | Over-draw of the expensive extract | §6 two-person weigh, over-draw logged |
+| Temper → deposit | Moulds cold or wet, bars bloom | §7 pre-heat and dry check |
+| QC → ship | Product shipped before release note signed | §16.1 release-to-ship gate |
+| Factory → Buyer (docs) | Missing COA blocks import at destination | §16.6 document checklist |
 
 ---
+
+# APPENDIX F — CLAUSE CROSS-REFERENCE
+
+For audits. Left column is the requirement area; right column is where this
+specification satisfies it.
+
+| Requirement area | This document |
+|---|---|
+| Scope and exclusions | §0.1 |
+| Roles, responsibility, authority | §0.2 |
+| Product identification and version control | §1, header |
+| Compositional standard | §2A.1 |
+| Allergen declaration and control | §2A.2 |
+| Nutrition declaration | §2A.3 |
+| Raw material specifications | §3.1–§3.3 |
+| Externally provided processes and materials | §3, §4 |
+| Receiving and incoming inspection | §4 |
+| Storage and preservation | §5 |
+| Formulation and batch make-up | §6 |
+| Production and process control | §7 |
+| In-process control and monitoring | §8 |
+| Finished product verification | §9.1–§9.3 |
+| Release of product | §9.4, §16.1 |
+| Packaging (product contact and otherwise) | §10.1–§10.4 |
+| Labelling | §11.1–§11.5 |
+| Handling, storage, distribution | §12, §16 |
+| Sampling and retention | §13 |
+| Nonconformity and corrective action | §14, §14.7 |
+| Traceability and records | §15 |
+| Logistics and delivery | §16 |
+| Control of changes | §17 |
+| Management sign-off and competence | §18 |
+| Process map and interfaces | Appendix E |
+| Records and forms | Appendices A–D |
 
 ## Sources
 - Locked formulation and process: project source documents (not published).

@@ -120,7 +120,8 @@ tr:last-child td{border-bottom:0}
  color:var(--muted);margin:6px 0 14px}
 
 .fill{background:#FFF6C9;box-shadow:0 0 0 1px #E7D27A inset;border-radius:3px;
- padding:1px 4px;font:600 12px/1.4 var(--mono);white-space:nowrap}
+ padding:1px 4px;font:600 12px/1.4 var(--mono);white-space:normal;word-break:break-word;
+ display:inline}
 .lock{display:inline-block;font:700 8.5px/1 var(--mono);letter-spacing:.09em;
  text-transform:uppercase;color:#fff;background:#243B8F;padding:3px 5px;border-radius:3px;vertical-align:1px}
 .chk{list-style:none;margin-left:0}
@@ -195,7 +196,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
 <div class="shell">
   <aside class="side" data-open="false">
     <span class="eyebrow">Contents</span>
-    <div class="grp"><span>Specification</span><ul class="kids"><li><a href="spec/master-manufacturing-spec.html" hreflang="en" class="">Master Manufacturing Specification</a></li><li><a href="spec/dimensions.html" hreflang="en" class="">Bar &amp; Pack Dimensions</a></li><li><a href="spec/decisions-worksheet.html" hreflang="en" class="">Decisions Worksheet</a></li></ul></div><div class="grp"><span>Forms</span><ul class="kids"><li><a href="forms/purchase-order.html" hreflang="en" class="">Purchase Order</a></li><li><a href="forms/product-spec.html" hreflang="en" class="">Product Specification</a></li><li><a href="forms/extract-spec.html" hreflang="en" class="">Extract Specification</a></li><li><a href="forms/quality-agreement.html" hreflang="en" class="">Quality Agreement</a></li></ul></div>
+    <div class="grp"><span>Specification</span><ul class="kids"><li><a href="spec/master-manufacturing-spec.html" hreflang="en" class="">Master Manufacturing Specification</a></li><li><a href="spec/dimensions.html" hreflang="en" class="">Bar &amp; Pack Dimensions</a></li></ul></div><div class="grp"><span>Forms</span><ul class="kids"><li><a href="forms/purchase-order.html" hreflang="en" class="">Purchase Order</a></li><li><a href="forms/product-spec.html" hreflang="en" class="">Product Specification</a></li><li><a href="forms/extract-spec.html" hreflang="en" class="">Extract Specification</a></li><li><a href="forms/quality-agreement.html" hreflang="en" class="">Quality Agreement</a></li></ul></div>
     <div class="status"><span class="dot"></span>Framework v0.1 &middot; draft</div>
   </aside>
   <main><span class="eyebrow">Fun Guy Chocolate &middot; OEM specification</span>
@@ -213,54 +214,35 @@ nothing is invented.</p>
 </div>
 
 <div class="note"><span class="lab">Read this first</span>
-<p><strong>Decided:</strong> 85% label, on <strong>87% couverture</strong> (98 g &times; 0.87
-= 85.26 g cocoa). <strong>Confirmed:</strong> the bar is <strong>128 &times; 78 &times; 10 mm</strong>
-and weighs <strong>100 g</strong>; at a 3 mm border the geometry closes to within 0.1 mm.
-<strong>Closed since:</strong> the border is measured, and a wrapped bar has been
-tested in the printed carton &mdash; the 2,500 cartons are usable.
-<strong>Still open:</strong> how many <strong>PC mould sets</strong> the Taichung factory
-will run (one 10-cavity set needs ~17 working days per 2,000 bars, so this is a
-questions-for-the-RFQ item, not a desk decision), and <strong>how many of the five
-printed SKUs ship in the first OEM run</strong>.</p></div>
+<p><strong>This product is labelled 85%, on 87% couverture</strong> (98 g &times; 0.87 =
+85.26 g cacao). The bar is <strong>128 &times; 78 &times; 10 mm</strong>, <strong>100 g</strong>,
+10 squares in a 2 &times; 5 grid. <strong>PC (polycarbonate) moulds are required</strong>,
+made to the buyer's drawing. Wrap is thin aluminium foil into a printed carton.
+<strong>The lion's mane extract is supplied by the buyer</strong> — weigh and record on receipt.</p></div>
 
 <p class="h2plain">Documents</p>
 <div class="docs"><a class="doc" href="spec/master-manufacturing-spec.html"><span class="g">Specification</span><span class="t">Master Manufacturing Specification</span><span class="d">18 sections: make, pack, test, ship</span></a>
 <a class="doc" href="spec/dimensions.html"><span class="g">Specification</span><span class="t">Bar &amp; Pack Dimensions</span><span class="d">Measured sizes, mould and carton fit</span></a>
-<a class="doc" href="spec/decisions-worksheet.html"><span class="g">Specification</span><span class="t">Decisions Worksheet</span><span class="d">Every blank reduced to a decision</span></a>
 <a class="doc" href="forms/purchase-order.html"><span class="g">Forms</span><span class="t">Purchase Order</span><span class="d">Order terms with quality attached</span></a>
 <a class="doc" href="forms/product-spec.html"><span class="g">Forms</span><span class="t">Product Specification</span><span class="d">FG-SPEC-001, the finished bar</span></a>
 <a class="doc" href="forms/extract-spec.html"><span class="g">Forms</span><span class="t">Extract Specification</span><span class="d">FG-SPEC-002, the mushroom input</span></a>
 <a class="doc" href="forms/quality-agreement.html"><span class="g">Forms</span><span class="t">Quality Agreement</span><span class="d">Standards, testing, acceptance</span></a></div>
 
-<section class="card">
-  <div class="head"><span class="id">Principles</span><h2>What this framework enforces</h2>
-  <span class="badge b-lock">rules</span></div>
-  <div class="pair">
-    <div class="blk true"><span class="lab">The dose is the product</span>
-      <p>A milligram figure without species, plant part, extraction ratio and assay
-      method is not a specification &mdash; it is marketing.</p></div>
-    <div class="blk true"><span class="lab">No number prints before the lab returns</span>
-      <p>Specs, artwork and site pages say &ldquo;awaiting report&rdquo; until a real
-      third-party COA exists.</p></div>
-    <div class="blk stop"><span class="lab">What stops it today</span>
-      <p>Two things, both needing someone else's answer: <strong>how many PC mould sets the
-      factory will run</strong> (goes in the RFQ), and <strong>how many of the five printed
-      SKUs the first run makes</strong> (our decision, and it gates the extract order).</p></div>
-  </div>
-</section>
+
 
 <section class="card">
-  <div class="head"><span class="id">Use</span><h2>How to use it</h2>
-  <span class="badge b-open">sequence</span></div>
+  <div class="head"><span class="id">Using</span><h2>How the factory uses this document</h2>
+  <span class="badge b-ok">In order</span></div>
   <ol>
-    <li>Read Section 0. Decide the cacao figure.</li>
-    <li>Fill the decisions worksheet top to bottom &mdash; it is ordered by dependency.</li>
-    <li>Send the factory the spec, product spec, extract spec and quality agreement.
-        Ask what they cannot meet <em>before</em> quoting.</li>
-    <li>Make and sign a golden sample. It becomes the definition of &ldquo;correct&rdquo;.</li>
-    <li>No deposit before the manufacturing agreement, IP assignment and signed golden
-        sample exist.</li>
+    <li>Read §1–§3 first: product identity, bill of materials, ingredient specifications.</li>
+    <li>On receipt, test per §4 — <strong>verify the couverture's cocoa solids</strong>, and check the extract's lot number against its COA.</li>
+    <li>Make per §6–§7, recording every actual parameter.</li>
+    <li>Control the process per §8; test and release per §9.</li>
+    <li>Pack, label and case per §10–§12.</li>
+    <li>Run the pre-shipment check per §16. Payment is released after it passes.</li>
+    <li>Before signing §18, raise anything you cannot meet <strong>in writing, before the first bad batch — not after</strong>.</li>
   </ol>
+  <p><strong>Attachment:</strong> <a href="/funguy-oem/assets/FGC-MOLD-001.dwg" download>Download mould drawing FGC-MOLD-001 (DWG)</a> — tooling must follow this drawing; cavity size and emboss may not be altered.</p>
 </section>
 
 <footer>Documentation CC BY 4.0 &mdash; adapt freely, credit &ldquo;Fun Guy Chocolate OEM

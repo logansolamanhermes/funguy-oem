@@ -129,7 +129,8 @@ tr:last-child td{border-bottom:0}
  color:var(--muted);margin:6px 0 14px}
 
 .fill{background:#FFF6C9;box-shadow:0 0 0 1px #E7D27A inset;border-radius:3px;
- padding:1px 4px;font:600 12px/1.4 var(--mono);white-space:nowrap}
+ padding:1px 4px;font:600 12px/1.4 var(--mono);white-space:normal;word-break:break-word;
+ display:inline}
 .lock{display:inline-block;font:700 8.5px/1 var(--mono);letter-spacing:.09em;
  text-transform:uppercase;color:#fff;background:#243B8F;padding:3px 5px;border-radius:3px;vertical-align:1px}
 .chk{list-style:none;margin-left:0}
@@ -192,11 +193,23 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);
 """
 
 
+
+SITE_BASE = "/funguy-oem/"   # GitHub Pages project path; also correct locally via file://
+
+
+def asset_path(page_rel: str) -> str:
+    """Absolute-from-site-root path to /assets/, valid at any page depth."""
+    return SITE_BASE + "assets/"
+
+
 def inline(s: str) -> str:
     s = H.escape(s)
     s = re.sub(r"\[\s*FILL[^\]]*\]", lambda m: f'<span class="fill">{m.group(0)}</span>', s)
     s = re.sub(r"`([^`]+?)`", lambda m: "<code>" + m.group(1).replace("*", "&#42;") + "</code>", s)
-    s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2">\1</a>', s)
+    # links may be absolute (https://...) or relative to the page (../assets/x.dwg)
+    # links may be absolute (https://), site-root (/path) or relative (../path)
+    s = re.sub(r"\[([^\]]+)\]\(((?:https?://|\.{0,2}/)[^)\s]+)\)",
+               r'<a href="\2">\1</a>', s)
     # bold: run repeatedly so nested/overlapping spans collapse cleanly
     for _ in range(3):
         new = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
@@ -331,7 +344,10 @@ def sentence_case(s: str) -> str:
             protected[token] = phrase.title()
     if not s or sum(1 for c in s if c.isalpha()) < 4:
         return s
-    letters = [c for c in s if c.isalpha()]
+    # Judge "is this ALL CAPS?" on the heading proper, ignoring parentheticals
+    # such as "(template)" which are legitimately lowercase.
+    core = re.sub(r"\([^)]*\)", "", s)
+    letters = [c for c in core if c.isalpha()]
     if not letters or sum(1 for c in letters if c.isupper()) / len(letters) < 0.85:
         return s
     keep = {"FC", "OEM", "COA", "CTA", "PDP", "QR", "ISO", "FDA", "HS", "AC", "IPC",
@@ -352,6 +368,9 @@ def sentence_case(s: str) -> str:
     res = res[:1].upper() + res[1:] if res else res
     for token, phrase in protected.items():
         res = res.replace(token, phrase)
+    # An appendix designator is a single letter and must never be lowercased:
+    # "APPENDIX F" -> "Appendix F", not "Appendix f".
+    res = re.sub(r"(?i)(appendix\s+)([a-f])\b", lambda m: m.group(1) + m.group(2).upper(), res)
     return res
 
 def split_sections(md: str):
@@ -366,6 +385,14 @@ def split_sections(md: str):
             if cur:
                 chunks.append(cur)
             cur = [s[3:].strip(), []]
+            continue
+        # A top-level "# " after the document title starts its own card, so a
+        # section (and each appendix) keeps its heading instead of losing it
+        # into the previous card's body.
+        if s.startswith("# ") and title:
+            if cur:
+                chunks.append(cur)
+            cur = [s[2:].strip(), []]
             continue
         if cur is None:
             cur = ["Overview", []]
@@ -382,9 +409,6 @@ DOCS = [
     ("spec/FGC-DIM-001-bar-and-pack-dimensions.md", "spec/dimensions.html",
      "Bar & Pack Dimensions", "Specification",
      "Measured sizes, mould and carton fit"),
-    ("spec/FGC-MPS-001-decisions-worksheet.md", "spec/decisions-worksheet.html",
-     "Decisions Worksheet", "Specification",
-     "Every blank reduced to a decision"),
     ("forms/FG-PO-001-purchase-order.md", "forms/purchase-order.html",
      "Purchase Order", "Forms", "Order terms with quality attached"),
     ("forms/FG-SPEC-001-product-spec.md", "forms/product-spec.html",
@@ -462,7 +486,8 @@ def badge_for(text: str) -> tuple:
     return "b-open", "in progress"
 
 
-def doc_page(md: str) -> str:
+def doc_page(md: str, page_rel: str = "spec/x.html") -> str:
+    md = md.replace("{ASSETS}", asset_path(page_rel))
     title, sections = split_sections(md)
     cards = []
     for idx, (heading, body_md) in enumerate(sections, start=1):
@@ -485,8 +510,9 @@ def doc_page(md: str) -> str:
     body = (f'<span class="eyebrow">Fun Guy Chocolate &middot; OEM specification</span>'
             f'<h1>{H.escape(title)}</h1>'
             f'<p class="lede">Controlling document for manufacturing, packing, testing and shipping. '
-            f'Fields marked <span class="fill">[ FILL ]</span> are buyer decisions; '
-            f'<span class="lock">locked</span> items are non-negotiable.</p>'
+            f'<span class="lock">Locked</span> items are non-negotiable; '
+            f'<span class="fill">[ FILL ]</span> fields are completed by the factory '
+            f'before signing. Every clause carries a named check and a named record.</p>'
             f'{"".join(cards)}'
             f'<footer>Fungi Socolatae LLC &middot; trading as Fun Guy Chocolate &middot; '
             f'framework v0.1 &middot; CC BY 4.0 &middot; Not legal, regulatory or food-safety advice.</footer>')
@@ -508,48 +534,30 @@ nothing is invented.</p>
 </div>
 
 <div class="note"><span class="lab">Read this first</span>
-<p><strong>Decided:</strong> 85% label, on <strong>87% couverture</strong> (98 g &times; 0.87
-= 85.26 g cocoa). <strong>Confirmed:</strong> the bar is <strong>128 &times; 78 &times; 10 mm</strong>
-and weighs <strong>100 g</strong>; at a 3 mm border the geometry closes to within 0.1 mm.
-<strong>Closed since:</strong> the border is measured, and a wrapped bar has been
-tested in the printed carton &mdash; the 2,500 cartons are usable.
-<strong>Still open:</strong> how many <strong>PC mould sets</strong> the Taichung factory
-will run (one 10-cavity set needs ~17 working days per 2,000 bars, so this is a
-questions-for-the-RFQ item, not a desk decision), and <strong>how many of the five
-printed SKUs ship in the first OEM run</strong>.</p></div>
+<p><strong>This product is labelled 85%, on 87% couverture</strong> (98 g &times; 0.87 =
+85.26 g cacao). The bar is <strong>128 &times; 78 &times; 10 mm</strong>, <strong>100 g</strong>,
+10 squares in a 2 &times; 5 grid. <strong>PC (polycarbonate) moulds are required</strong>,
+made to the buyer's drawing. Wrap is thin aluminium foil into a printed carton.
+<strong>The lion's mane extract is supplied by the buyer</strong> — weigh and record on receipt.</p></div>
 
 <p class="h2plain">Documents</p>
 <div class="docs">__CARDS__</div>
 
-<section class="card">
-  <div class="head"><span class="id">Principles</span><h2>What this framework enforces</h2>
-  <span class="badge b-lock">rules</span></div>
-  <div class="pair">
-    <div class="blk true"><span class="lab">The dose is the product</span>
-      <p>A milligram figure without species, plant part, extraction ratio and assay
-      method is not a specification &mdash; it is marketing.</p></div>
-    <div class="blk true"><span class="lab">No number prints before the lab returns</span>
-      <p>Specs, artwork and site pages say &ldquo;awaiting report&rdquo; until a real
-      third-party COA exists.</p></div>
-    <div class="blk stop"><span class="lab">What stops it today</span>
-      <p>Two things, both needing someone else's answer: <strong>how many PC mould sets the
-      factory will run</strong> (goes in the RFQ), and <strong>how many of the five printed
-      SKUs the first run makes</strong> (our decision, and it gates the extract order).</p></div>
-  </div>
-</section>
+
 
 <section class="card">
-  <div class="head"><span class="id">Use</span><h2>How to use it</h2>
-  <span class="badge b-open">sequence</span></div>
+  <div class="head"><span class="id">Using</span><h2>How the factory uses this document</h2>
+  <span class="badge b-ok">In order</span></div>
   <ol>
-    <li>Read Section 0. Decide the cacao figure.</li>
-    <li>Fill the decisions worksheet top to bottom &mdash; it is ordered by dependency.</li>
-    <li>Send the factory the spec, product spec, extract spec and quality agreement.
-        Ask what they cannot meet <em>before</em> quoting.</li>
-    <li>Make and sign a golden sample. It becomes the definition of &ldquo;correct&rdquo;.</li>
-    <li>No deposit before the manufacturing agreement, IP assignment and signed golden
-        sample exist.</li>
+    <li>Read §1–§3 first: product identity, bill of materials, ingredient specifications.</li>
+    <li>On receipt, test per §4 — <strong>verify the couverture's cocoa solids</strong>, and check the extract's lot number against its COA.</li>
+    <li>Make per §6–§7, recording every actual parameter.</li>
+    <li>Control the process per §8; test and release per §9.</li>
+    <li>Pack, label and case per §10–§12.</li>
+    <li>Run the pre-shipment check per §16. Payment is released after it passes.</li>
+    <li>Before signing §18, raise anything you cannot meet <strong>in writing, before the first bad batch — not after</strong>.</li>
   </ol>
+  <p><strong>Attachment:</strong> <a href="/funguy-oem/assets/FGC-MOLD-001.dwg" download>Download mould drawing FGC-MOLD-001 (DWG)</a> — tooling must follow this drawing; cavity size and emboss may not be altered.</p>
 </section>
 
 <footer>Documentation CC BY 4.0 &mdash; adapt freely, credit &ldquo;Fun Guy Chocolate OEM
@@ -560,7 +568,7 @@ Not legal, regulatory or food-safety advice.</footer>"""
 def main() -> None:
     for src, dst, title, _g, _d in DOCS:
         md = open(os.path.join(HERE, src), encoding="utf-8").read()
-        html = shell(dst, title, doc_page(md), prefix="../")
+        html = shell(dst, title, doc_page(md, dst), prefix="../")
         path = os.path.join(HERE, dst)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "w", encoding="utf-8").write(html)
@@ -572,7 +580,7 @@ def main() -> None:
         for _s, dst, t, g, d in DOCS
     )
     index = shell("index.html", "OEM Manufacturing Specification",
-                  INDEX_BODY.replace("__CARDS__", cards), prefix="")
+                  INDEX_BODY.replace("__CARDS__", cards).replace("{ASSETS}", asset_path("index.html")), prefix="")
     open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(index)
     print(f"{'index.html':44} {len(index):>8,}")
 

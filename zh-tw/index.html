@@ -120,7 +120,8 @@ tr:last-child td{border-bottom:0}
  color:var(--muted);margin:6px 0 14px}
 
 .fill{background:#FFF6C9;box-shadow:0 0 0 1px #E7D27A inset;border-radius:3px;
- padding:1px 4px;font:600 12px/1.4 var(--mono);white-space:nowrap}
+ padding:1px 4px;font:600 12px/1.4 var(--mono);white-space:normal;word-break:break-word;
+ display:inline}
 .lock{display:inline-block;font:700 8.5px/1 var(--mono);letter-spacing:.09em;
  text-transform:uppercase;color:#fff;background:#243B8F;padding:3px 5px;border-radius:3px;vertical-align:1px}
 .chk{list-style:none;margin-left:0}
@@ -212,7 +213,7 @@ th{ letter-spacing:.02em; text-transform:none; font-size:11px; }
 <div class="shell">
   <aside class="side" data-open="false">
     <span class="eyebrow">文件目錄</span>
-    <div class="grp"><span>規範</span><ul class="kids"><li><a href="spec/master-manufacturing-spec.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">製造規範總表</a></li><li><a href="spec/dimensions.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">磚體、模具與包裝尺寸</a></li><li><a href="spec/decisions-worksheet.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">決策清單</a></li></ul></div><div class="grp"><span>表單</span><ul class="kids"><li><a href="forms/purchase-order.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">採購訂單</a></li><li><a href="forms/product-spec.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">產品規格書</a></li><li><a href="forms/extract-spec.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">萃取物規格書</a></li><li><a href="forms/quality-agreement.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">品質協議</a></li></ul></div>
+    <div class="grp"><span>規範</span><ul class="kids"><li><a href="spec/master-manufacturing-spec.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">製造規範總表</a></li><li><a href="spec/dimensions.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">磚體、模具與包裝尺寸</a></li></ul></div><div class="grp"><span>表單</span><ul class="kids"><li><a href="forms/purchase-order.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">採購訂單</a></li><li><a href="forms/product-spec.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">產品規格書</a></li><li><a href="forms/extract-spec.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">萃取物規格書</a></li><li><a href="forms/quality-agreement.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="">品質協議</a></li></ul></div>
     <div class="status"><span class="dot"></span>框架 v0.1 · 草案</div>
   </aside>
   <main><span class="eyebrow">Fun Guy Chocolate · OEM 製造規範</span>
@@ -229,48 +230,34 @@ th{ letter-spacing:.02em; text-transform:none; font-size:11px; }
 </div>
 
 <div class="note"><span class="lab">請先閱讀</span>
-<p><strong>已定案：</strong>標示 85%，使用 <strong>87% 調溫巧克力</strong>（98 g × 0.87
-= 85.26 g 可可）。<strong>已確認：</strong>磚體為 <strong>128 × 78 × 10 mm</strong>、
-重量 <strong>100 g</strong>；以 3 mm 邊框計算，幾何誤差在 0.1 mm 內。
-<strong>已於 11-30 結案：</strong>邊框寬度已實測；包裝後磚體已實際放入紙盒測試通過，
-<strong>現有 2,500 個紙盒可用</strong>。
-<strong>仍待決定：</strong><strong>PC 模具組數</strong>（須由台中代工廠依實際循環時間回覆，
-列入詢價單）、以及<strong>第一批 OEM 生產五款中的幾款</strong>。</p></div>
+<p><strong>本產品標示 85%，使用 <strong>87% 調溫巧克力</strong></strong>（98 g × 0.87 = 85.26 g 可可）。
+磚體為 <strong>128 × 78 × 10 mm</strong>、每片 <strong>100 g</strong>，10 格 2 × 5 排列。
+<strong>需要 PC（聚碳酸酯）塑膠模具</strong>，依買方提供之模具圖制作。
+包裝為薄鋁箔加已印製紙盒。<strong>猴頭菇萃取物由買方提供</strong>，製造廠收料後秤重記錄。</p></div>
 
 <p class="h2plain">文件</p>
 <div class="docs"><a class="doc" href="spec/master-manufacturing-spec.html"><span class="g">規範</span><span class="t">製造規範總表</span></a>
 <a class="doc" href="spec/dimensions.html"><span class="g">規範</span><span class="t">磚體、模具與包裝尺寸</span></a>
-<a class="doc" href="spec/decisions-worksheet.html"><span class="g">規範</span><span class="t">決策清單</span></a>
 <a class="doc" href="forms/purchase-order.html"><span class="g">表單</span><span class="t">採購訂單</span></a>
 <a class="doc" href="forms/product-spec.html"><span class="g">表單</span><span class="t">產品規格書</span></a>
 <a class="doc" href="forms/extract-spec.html"><span class="g">表單</span><span class="t">萃取物規格書</span></a>
 <a class="doc" href="forms/quality-agreement.html"><span class="g">表單</span><span class="t">品質協議</span></a></div>
 
-<section class="card">
-  <div class="head"><span class="id">原則</span><h2>本規範強制執行的事項</h2>
-  <span class="badge b-lock">已定案</span></div>
-  <div class="pair">
-    <div class="blk true"><span class="lab">劑量就是產品</span>
-      <p>沒有載明菌種、使用部位、萃取比例與檢驗方法的毫克數字，不是規格，而是行銷話術。</p></div>
-    <div class="blk true"><span class="lab">報告未出，數字不印</span>
-      <p>在第三方檢驗報告核發之前，規格書、包裝稿與官網一律標示「檢驗中」。</p></div>
-    <div class="blk stop"><span class="lab">目前卡住的地方</span>
-      <p>只剩兩件事，而且都要等別人的回答：<strong>代工廠要用幾組 PC 模具</strong>（列入詢價單），
-      以及<strong>第一批生產五款中的幾款</strong>（這是我們的決定，且卡住萃取物採購）。</p></div>
-  </div>
-</section>
+
 
 <section class="card">
-  <div class="head"><span class="id">使用</span><h2>如何使用本文件</h2>
-  <span class="badge b-open">進行中</span></div>
+  <div class="head"><span class="id">使用</span><h2>製造廠如何使用本文件</h2>
+  <span class="badge b-ok">依序執行</span></div>
   <ol>
-    <li>第 0 節已定案（87% 調溫巧克力、標示 85%）— 請確認到貨確實為 87%。</li>
-    <li>由上而下填完決策清單 — 它依相依順序排列。</li>
-    <li>把製造規範、產品規格書、萃取物規格書與品質協議交給工廠，
-        要求他們在報價<em>之前</em>說明無法達成的項目。</li>
-    <li>製作並簽署金標樣品，它就是「正確」的定義。</li>
-    <li>在代工合約、IP 讓與與金標樣品齊備之前，不支付訂金。</li>
+    <li>先讀 §1–§3，確認產品識別、用料表與原料規格。</li>
+    <li>收料時依 §4 檢驗：<strong>調溫巧克力須驗可可固形物</strong>，萃取物核對批號與檢驗報告。</li>
+    <li>依 §6–§7 配料與製作，記錄每一項實際參數。</li>
+    <li>依 §8 執行製程管制，依 §9 成品檢驗並放行。</li>
+    <li>依 §10–§12 包裝、標示、裝箱。</li>
+    <li>依 §16 出貨前檢驗，完成後方可請款。</li>
+    <li>§18 簽署前，若任一條款無法達成，<strong>請以書面提出，不要等到首批不良之後</strong>。</li>
   </ol>
+  <p><strong>附件：</strong><a href="/funguy-oem/assets/FGC-MOLD-001.dwg" download>下載模具圖 FGC-MOLD-001（DWG）</a> — 開模必須依此圖，不得自行修改模穴尺寸或壓紋。</p>
 </section>
 
 <footer>文件採用 CC BY 4.0 — 可自由改作，請註明「Fun Guy Chocolate OEM 製造規範」。

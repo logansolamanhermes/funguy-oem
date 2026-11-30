@@ -24,8 +24,6 @@ DOCS_ZH = [
      "製造規範總表", "規範"),
     ("spec/FGC-DIM-001-bar-and-pack-dimensions.md", "spec/dimensions.html",
      "磚體、模具與包裝尺寸", "規範"),
-    ("spec/FGC-MPS-001-decisions-worksheet.md", "spec/decisions-worksheet.html",
-     "決策清單", "規範"),
     ("forms/FG-PO-001-purchase-order.md", "forms/purchase-order.html",
      "採購訂單", "表單"),
     ("forms/FG-SPEC-001-product-spec.md", "forms/product-spec.html",
@@ -74,7 +72,8 @@ def card_titles(md: str):
     return en.split_sections(md)
 
 
-def zh_doc_page(md: str) -> str:
+def zh_doc_page(md: str, page_rel: str = "spec/x.html") -> str:
+    md = md.replace("{ASSETS}", en.asset_path("zh-tw/" + page_rel))
     title, sections = card_titles(md)
     cards = []
     for idx, (heading, body_md) in enumerate(sections, start=1):
@@ -98,8 +97,9 @@ def zh_doc_page(md: str) -> str:
         '<span class="eyebrow">Fun Guy Chocolate · OEM 製造規範</span>'
         f"<h1>{H.escape(title)}</h1>"
         '<p class="lede">本文件為製造、包裝、檢驗與出貨的管制規範。'
-        '標示 <span class="fill">[ FILL ]</span> 者為買方應決定之項目；'
-        '標示 <span class="lock">已定案</span> 者不得自行變更。</p>'
+        '<span class="lock">已定案</span> 者不得自行變更；'
+        '標示 <span class="fill">[ FILL ]</span> 者由製造廠於簽署前填入。'
+        '每一條款均載明查核方式與對應紀錄。</p>'
         f'{"".join(cards)}'
         "<footer>Fungi Socolatae LLC · 以 Fun Guy Chocolate 名義營運 · 框架 v0.1 · "
         "CC BY 4.0 · 本文件不構成法律、法規或食品安全意見。</footer>"
@@ -170,42 +170,29 @@ INDEX_ZH = """<span class="eyebrow">Fun Guy Chocolate · OEM 製造規範</span>
 </div>
 
 <div class="note"><span class="lab">請先閱讀</span>
-<p><strong>已定案：</strong>標示 85%，使用 <strong>87% 調溫巧克力</strong>（98 g × 0.87
-= 85.26 g 可可）。<strong>已確認：</strong>磚體為 <strong>128 × 78 × 10 mm</strong>、
-重量 <strong>100 g</strong>；以 3 mm 邊框計算，幾何誤差在 0.1 mm 內。
-<strong>已於 11-30 結案：</strong>邊框寬度已實測；包裝後磚體已實際放入紙盒測試通過，
-<strong>現有 2,500 個紙盒可用</strong>。
-<strong>仍待決定：</strong><strong>PC 模具組數</strong>（須由台中代工廠依實際循環時間回覆，
-列入詢價單）、以及<strong>第一批 OEM 生產五款中的幾款</strong>。</p></div>
+<p><strong>本產品標示 85%，使用 <strong>87% 調溫巧克力</strong></strong>（98 g × 0.87 = 85.26 g 可可）。
+磚體為 <strong>128 × 78 × 10 mm</strong>、每片 <strong>100 g</strong>，10 格 2 × 5 排列。
+<strong>需要 PC（聚碳酸酯）塑膠模具</strong>，依買方提供之模具圖制作。
+包裝為薄鋁箔加已印製紙盒。<strong>猴頭菇萃取物由買方提供</strong>，製造廠收料後秤重記錄。</p></div>
 
 <p class="h2plain">文件</p>
 <div class="docs">__CARDS__</div>
 
-<section class="card">
-  <div class="head"><span class="id">原則</span><h2>本規範強制執行的事項</h2>
-  <span class="badge b-lock">已定案</span></div>
-  <div class="pair">
-    <div class="blk true"><span class="lab">劑量就是產品</span>
-      <p>沒有載明菌種、使用部位、萃取比例與檢驗方法的毫克數字，不是規格，而是行銷話術。</p></div>
-    <div class="blk true"><span class="lab">報告未出，數字不印</span>
-      <p>在第三方檢驗報告核發之前，規格書、包裝稿與官網一律標示「檢驗中」。</p></div>
-    <div class="blk stop"><span class="lab">目前卡住的地方</span>
-      <p>只剩兩件事，而且都要等別人的回答：<strong>代工廠要用幾組 PC 模具</strong>（列入詢價單），
-      以及<strong>第一批生產五款中的幾款</strong>（這是我們的決定，且卡住萃取物採購）。</p></div>
-  </div>
-</section>
+
 
 <section class="card">
-  <div class="head"><span class="id">使用</span><h2>如何使用本文件</h2>
-  <span class="badge b-open">進行中</span></div>
+  <div class="head"><span class="id">使用</span><h2>製造廠如何使用本文件</h2>
+  <span class="badge b-ok">依序執行</span></div>
   <ol>
-    <li>第 0 節已定案（87% 調溫巧克力、標示 85%）— 請確認到貨確實為 87%。</li>
-    <li>由上而下填完決策清單 — 它依相依順序排列。</li>
-    <li>把製造規範、產品規格書、萃取物規格書與品質協議交給工廠，
-        要求他們在報價<em>之前</em>說明無法達成的項目。</li>
-    <li>製作並簽署金標樣品，它就是「正確」的定義。</li>
-    <li>在代工合約、IP 讓與與金標樣品齊備之前，不支付訂金。</li>
+    <li>先讀 §1–§3，確認產品識別、用料表與原料規格。</li>
+    <li>收料時依 §4 檢驗：<strong>調溫巧克力須驗可可固形物</strong>，萃取物核對批號與檢驗報告。</li>
+    <li>依 §6–§7 配料與製作，記錄每一項實際參數。</li>
+    <li>依 §8 執行製程管制，依 §9 成品檢驗並放行。</li>
+    <li>依 §10–§12 包裝、標示、裝箱。</li>
+    <li>依 §16 出貨前檢驗，完成後方可請款。</li>
+    <li>§18 簽署前，若任一條款無法達成，<strong>請以書面提出，不要等到首批不良之後</strong>。</li>
   </ol>
+  <p><strong>附件：</strong><a href="/funguy-oem/assets/FGC-MOLD-001.dwg" download>下載模具圖 FGC-MOLD-001（DWG）</a> — 開模必須依此圖，不得自行修改模穴尺寸或壓紋。</p>
 </section>
 
 <footer>文件採用 CC BY 4.0 — 可自由改作，請註明「Fun Guy Chocolate OEM 製造規範」。
@@ -216,7 +203,7 @@ def main() -> None:
     for src, dst, title, _g in DOCS_ZH:
         path_in = os.path.join(ZH_ROOT, src)
         md = open(path_in, encoding="utf-8").read()
-        html = zh_shell(dst, title, zh_doc_page(md), prefix="../")
+        html = zh_shell(dst, title, zh_doc_page(md, dst), prefix="../")
         path_out = os.path.join(ZH_ROOT, dst)
         os.makedirs(os.path.dirname(path_out), exist_ok=True)
         open(path_out, "w", encoding="utf-8").write(html)
@@ -228,7 +215,7 @@ def main() -> None:
         for _s, dst, t, g in DOCS_ZH
     )
     index = zh_shell("index.html", "OEM 製造規範",
-                     INDEX_ZH.replace("__CARDS__", cards), prefix="")
+                     INDEX_ZH.replace("__CARDS__", cards).replace("{ASSETS}", en.asset_path("zh-tw/index.html")), prefix="")
     open(os.path.join(ZH_ROOT, "index.html"), "w", encoding="utf-8").write(index)
     print(f"{'zh-tw/index.html':45} {len(index):>8,}")
 
