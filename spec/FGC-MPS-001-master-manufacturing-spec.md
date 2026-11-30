@@ -1,9 +1,9 @@
 # MASTER MANUFACTURING SPECIFICATION
-## FUN GUY CHOCOLATE — THE BAR
+## THE FUN GUY CHOCOLATE — THE BAR
 **Document:** FGC-MPS-001 · **Revision:** 0.1 DRAFT · **Date:** 16 November 2026
-**Buyer:** Fungi Socolatae LLC (Wyoming, US) · **Brand:** Fun Guy Chocolate
+**Buyer:** Fungi Socolatae LLC (Wyoming, US) · **Brand:** The Fun Guy Chocolate
 **Manufacturer:** `[ FILL: contracting factory legal name and address ]` — this specification is written for **any** OEM factory engaged by Fungi Socolatae LLC, not a specific site
-**Production context (30 Nov 2026):** **five SKUs x 500 units = 2,500 bars**, matched exactly to the **2,500 printed cartons on hand**; **bar 128 × 78 × 10 mm confirmed, 100 g confirmed by test pour**; **PC plastic moulds are required**; **87% couverture, label 85%**; wrap is thin aluminium foil. **The five printed cartons and the five extracts are supplied by the buyer.**
+**Production context:** **five SKUs x 500 units = 2,500 bars**, matched exactly to the **2,500 printed cartons on hand**; **bar 128 × 78 × 10 mm confirmed, 100 g confirmed by test pour**; **PC plastic moulds are required**; **87% couverture, label 85%**; wrap is thin aluminium foil. **The five printed cartons and the five extracts are supplied by the buyer.**
 
 **Status:** FRAMEWORK — fields marked `[ FILL ]` must be completed and signed before production. Fields marked `🔒` are locked decisions and must not be changed without a written revision.
 
@@ -54,9 +54,8 @@ record is an incomplete clause — the record is what proves the clause was met.
 ## 0.0 WHO THIS DOCUMENT IS FOR
 
 **This is a universal specification.** It is written so that **any** OEM factory
-that Fungi Socolatae LLC engages — in Taiwan, elsewhere in Asia, Europe or North
-America — can make this chocolate to the same standard without site-specific
-knowledge. Nothing in it depends on a particular building, machine brand or
+that Fungi Socolatae LLC engages, **anywhere in the world**, can make this
+chocolate to the same standard without site-specific knowledge. Nothing in it depends on a particular building, machine brand or
 supplier.
 
 Three consequences follow, and the factory should understand them before pricing:
@@ -153,7 +152,7 @@ jointly, in writing.**
 | HS code | `[ FILL: 1806.xx.xx ]` — confirm with customs broker |
 | Mode of sale | DTC e-commerce + wholesale, one unit per carton |
 | Allergen status | **Contains: soy (lecithin).** May contain: `[ FILL: tree nuts / milk — confirm from the couverture's "may contain" statement ]`. See §2A.2 |
-| Regulatory basis | US FDA 21 CFR 101 (labelling), FDA Food Traceability Rule where applicable, FSMA preventive controls; EU 1169/2011 if sold in the EU; Codex STAN 87-1981 for chocolate composition. **Target market for this run: `[ FILL: US / TW / EU ]`** |
+| Regulatory basis | **Destination market: `[ FILL: country/region of sale ]`.** Labelling to that market's food-information rules; Codex STAN 87-1981 for chocolate composition. EU 1169/2011 if sold in the EU. **This product is not sold into the United States** — US FDA labelling, Prior Notice and FSVP do not apply |
 
 ---
 
@@ -398,13 +397,15 @@ supplier COAs. Do not populate from an online ingredient database. ]`
 | Protein | `[ FILL ]` g | `[ FILL ]` g | Lab |
 | Salt | `[ FILL ]` g | `[ FILL ]` g | Lab |
 
-> **US labelling:** nutrition facts panel, serving size, and the "added sugars"
-> line are required under 21 CFR 101.9. Serving size must reflect what people
-> actually eat — for a 100 g bar sold as 10 squares, declare the realistic
-> serving and keep it consistent with the pack copy.
+> **Nutrition is mandatory in every target market.** Declare per 100 g, and per
+> serving if the destination requires it. For a 100 g bar sold as 10 squares,
+> state the realistic serving and keep it consistent with the pack copy.
 >
 > **EU labelling:** nutrition per 100 g is mandatory under 1169/2011 Art. 30;
 > the 14-allergen declaration must be emphasised in the ingredient list.
+>
+> **Not sold in the US** — US nutrition-facts formatting (21 CFR 101.9) does not
+> apply to this product.
 
 ---
 
@@ -627,7 +628,6 @@ Buyer written approval issued. Release is a **Buyer** decision, not the factory'
 | Carton | **135 × 86 × 13 mm external**; rigid board `[ FILL: gsm ]`, matte Cacao Obsidian, soft-touch laminate; **verify internal height clears a 10.2 mm wrapped bar** (FGC-DIM-001 §2.2) |
 | Brand panel | **sticker or sleeve, not printed into the film** (rebrand cost bounded) |
 | Artwork | `[ FILL: FG-ART-001 rev ___ ]` — only Buyer-approved artwork may be printed |
-| QR | on-pack, resolves to that batch's COA |
 | Print colours | PMS per brand guide; foil Kurz Luxor 385 `[ FILL: confirm with printer ]` |
 | Dieline tolerance | `[ FILL: ± ___ mm ]` |
 
@@ -723,12 +723,6 @@ Format: `FG-FOC-YYWW-NNN`
 Best-before format `[ FILL: DD/MM/YYYY or MM/YYYY ]`, applied to secondary and
 tertiary where the primary cannot carry it. Position: `[ FILL ]`.
 
-## 11.5 QR behaviour
-One QR per carton resolving to `funguychocolate.com/lab-results?lot=<code>`.
-Test every batch: scan must land on the correct lot record. A QR that 404s is
-worse than no QR.
-
----
 
 # 12. CARTONING, PALLETISATION & WAREHOUSE HANDLING
 
@@ -878,21 +872,24 @@ passed · balance payment terms satisfied · export documents complete.
 | Melt guarantee | `[ FILL: offer / not offer ]` — offer only when the data supports it |
 
 ## 16.6 Export documents (factory prepares, Buyer verifies)
-1. Commercial invoice (buyer = Fungi Socolatae LLC, EIN shown)
+1. Commercial invoice (buyer = Fungi Socolatae LLC, with the buyer's tax registration as shown on the PO)
 2. Packing list (shipper count, weights, dimensions)
 3. Certificate of Origin — `[ FILL: country of manufacture ]`
 4. Air waybill / bill of lading
-5. Factory's FDA food facility registration number + US agent
-6. **Finished-bar COA — five, one per SKU** (the extracts' COAs are supplied by the Buyer and travel with the shipment)
-7. Product specification sheet (this document, current revision)
-8. Insurance certificate `[ FILL: who arranges ]`
+5. **Finished-bar COA — five, one per SKU** (the extracts' COAs are supplied by the Buyer and travel with the shipment)
+6. Product specification sheet (this document, current revision)
+7. Insurance certificate `[ FILL: who arranges ]`
 
 ## 16.7 Import (Buyer arranges)
-1. **FDA Prior Notice** filed before arrival — no filing, no entry
-2. **FSVP** importer records for the foreign supplier
-3. Entry declaration + HS code 1806 classification
-4. Duty + VAT/GST paid; record actual landed cost per bar
-5. Broker's arrival notice and delivery booking
+
+**This product is not sold into the United States.** No US entry, FDA Prior
+Notice or FSVP record is required, and the factory is not asked to hold a US food
+facility registration or a US agent.
+
+1. Entry declaration in the destination market + HS code 1806 classification
+2. Duty + VAT/GST paid at the destination; record actual landed cost per bar
+3. Broker's arrival notice and delivery booking
+4. Destination-market labelling check before release to sale
 
 ## 16.8 Receiving at destination
 | Step | Action |
@@ -1087,7 +1084,7 @@ specification satisfies it.
 | Finished product verification | §9.1–§9.3 |
 | Release of product | §9.4, §16.1 |
 | Packaging (product contact and otherwise) | §10.1–§10.4 |
-| Labelling | §11.1–§11.5 |
+| Labelling | §11.1–§11.4 |
 | Handling, storage, distribution | §12, §16 |
 | Sampling and retention | §13 |
 | Nonconformity and corrective action | §14, §14.7 |

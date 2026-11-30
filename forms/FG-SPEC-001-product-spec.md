@@ -1,5 +1,5 @@
 # PRODUCT SPECIFICATION / 產品規格書
-**FG-SPEC-001 v1.0** · Buyer: Fungi Socolatae LLC · Brand: Fun Guy Chocolate
+**FG-SPEC-001 v1.0** · Buyer: Fungi Socolatae LLC · Brand: The Fun Guy Chocolate
 Supplier: [SUPPLIER LEGAL NAME / 供應商名稱] · Date: ________
 
 **This sheet controls quality. If the factory cannot meet a line, it must say so in writing before quoting.**

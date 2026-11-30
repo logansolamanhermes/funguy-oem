@@ -94,14 +94,14 @@ def zh_doc_page(md: str, page_rel: str = "spec/x.html") -> str:
         )
 
     return (
-        '<span class="eyebrow">Fun Guy Chocolate · OEM 製造規範</span>'
+        '<span class="eyebrow">The Fun Guy Chocolate · OEM 製造規範</span>'
         f"<h1>{H.escape(title)}</h1>"
         '<p class="lede">本文件為製造、包裝、檢驗與出貨的管制規範。'
         '<span class="lock">已定案</span> 者不得自行變更；'
         '標示 <span class="fill">[ FILL ]</span> 者由製造廠於簽署前填入。'
         '每一條款均載明查核方式與對應紀錄。</p>'
         f'{"".join(cards)}'
-        "<footer>Fungi Socolatae LLC · 以 Fun Guy Chocolate 名義營運 · 框架 v0.1 · "
+        "<footer>Fungi Socolatae LLC · 以 The Fun Guy Chocolate 名義營運 · 框架 v0.1 · "
         "CC BY 4.0 · 本文件不構成法律、法規或食品安全意見。</footer>"
     )
 
@@ -130,14 +130,14 @@ def zh_shell(active: str, title: str, body: str, prefix: str = "../") -> str:
     return f"""<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F5F5EF">
-<title>{H.escape(title)} — Fun Guy Chocolate 製造規範</title>
+<title>{H.escape(title)} — The Fun Guy Chocolate 製造規範</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>{en.CSS}{EXTRA_CSS}</style></head><body>
 <header class="hd">
   <span class="dot"></span>
-  <span class="brand">Fun Guy Chocolate <span>/ 製造規範</span></span>
+  <span class="brand">The Fun Guy Chocolate <span>/ 製造規範</span></span>
   <button class="menu-btn" aria-label="展開目錄"
     onclick="var s=document.querySelector('.side');s.dataset.open=s.dataset.open==='false'?'true':'false'">選單</button>
   <nav class="hd-links">
@@ -156,7 +156,7 @@ def zh_shell(active: str, title: str, body: str, prefix: str = "../") -> str:
 </body></html>"""
 
 
-INDEX_ZH = """<span class="eyebrow">Fun Guy Chocolate · OEM 製造規範</span>
+INDEX_ZH = """<span class="eyebrow">The Fun Guy Chocolate · OEM 製造規範</span>
 <h1>巧克力磚如何製造、包裝、檢驗與出貨</h1>
 <p class="lede">這是一份讓代工廠能逐條遵循的製造規範。所有數字都是實測值或空白 —
 沒有任一個是憑空填寫的。</p>
@@ -195,7 +195,7 @@ INDEX_ZH = """<span class="eyebrow">Fun Guy Chocolate · OEM 製造規範</span>
   <p><strong>附件：</strong><a href="/funguy-oem/assets/FGC-MOLD-001.dwg" download>下載模具圖 FGC-MOLD-001（DWG）</a> — 開模必須依此圖，不得自行修改模穴尺寸或壓紋。</p>
 </section>
 
-<footer>文件採用 CC BY 4.0 — 可自由改作，請註明「Fun Guy Chocolate OEM 製造規範」。
+<footer>文件採用 CC BY 4.0 — 可自由改作，請註明「The Fun Guy Chocolate OEM 製造規範」。
 商業條件與供應商身分不對外公布。<br>本文件不構成法律、法規或食品安全意見。</footer>"""
 
 

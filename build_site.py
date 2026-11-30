@@ -125,8 +125,6 @@ th{background:#F1F2EC;text-align:left;font:700 9.5px/1.3 var(--mono);letter-spac
  text-transform:uppercase;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
-.swipe{font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;
- color:var(--muted);margin:6px 0 14px}
 
 .img{max-width:100%;width:auto;height:auto;display:block;border-radius:6px;border:1px solid var(--line);background:#fff}
 .card>p>img,.card>img{max-width:640px;margin:14px 0;width:auto}
@@ -312,8 +310,7 @@ def md_body(md: str) -> str:
                 cs = [c.strip() for c in r.strip("|").split("|")]
                 h.append("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in cs) + "</tr>")
             h.append("</table></div>")
-            if len(body) > 3:
-                h.append('<p class="swipe">swipe the table sideways &rarr;</p>')
+
             out.append("".join(h))
             continue
         if st == "---":
@@ -503,14 +500,14 @@ def shell(active: str, title: str, body: str, prefix: str) -> str:
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F5F5EF">
-<title>{H.escape(title)} — Fun Guy Chocolate OEM</title>
+<title>{H.escape(title)} — The Fun Guy Chocolate OEM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <header class="hd">
   <span class="dot"></span>
-  <span class="brand">Fun Guy Chocolate <span>/ OEM spec</span></span>
+  <span class="brand">The Fun Guy Chocolate <span>/ OEM spec</span></span>
   <button class="menu-btn" aria-label="Toggle contents"
     onclick="var s=document.querySelector('.side');s.dataset.open=s.dataset.open==='false'?'true':'false'">Menu</button>
   <nav class="hd-links">
@@ -562,19 +559,19 @@ def doc_page(md: str, page_rel: str = "spec/x.html") -> str:
             f'<h2>{inline(sentence_case(hname))}</h2><span class="badge {cls}">{label}</span></div>'
             f'{rendered}</section>'
         )
-    body = (f'<span class="eyebrow">Fun Guy Chocolate &middot; OEM specification</span>'
+    body = (f'<span class="eyebrow">The Fun Guy Chocolate &middot; OEM specification</span>'
             f'<h1>{H.escape(title)}</h1>'
             f'<p class="lede">Controlling document for manufacturing, packing, testing and shipping. '
             f'<span class="lock">Locked</span> items are non-negotiable; '
             f'<span class="fill">[ FILL ]</span> fields are completed by the factory '
             f'before signing. Every clause carries a named check and a named record.</p>'
             f'{"".join(cards)}'
-            f'<footer>Fungi Socolatae LLC &middot; trading as Fun Guy Chocolate &middot; '
+            f'<footer>Fungi Socolatae LLC &middot; trading as The Fun Guy Chocolate &middot; '
             f'framework v0.1 &middot; CC BY 4.0 &middot; Not legal, regulatory or food-safety advice.</footer>')
     return body
 
 
-INDEX_BODY = """<span class="eyebrow">Fun Guy Chocolate &middot; OEM specification</span>
+INDEX_BODY = """<span class="eyebrow">The Fun Guy Chocolate &middot; OEM specification</span>
 <h1>How the bar is made, packed, tested and shipped</h1>
 <p class="lede">A manufacturing specification written so a contract manufacturer can
 follow it line by line. Every number here is either measured or blank &mdash;
@@ -615,7 +612,7 @@ made to the buyer's drawing. Wrap is thin aluminium foil into a printed carton.
   <p><strong>Attachment:</strong> <a href="/funguy-oem/assets/FGC-MOLD-001.dwg" download>Download mould drawing FGC-MOLD-001 (DWG)</a> — tooling must follow this drawing; cavity size and emboss may not be altered.</p>
 </section>
 
-<footer>Documentation CC BY 4.0 &mdash; adapt freely, credit &ldquo;Fun Guy Chocolate OEM
+<footer>Documentation CC BY 4.0 &mdash; adapt freely, credit &ldquo;The Fun Guy Chocolate OEM
 Specification&rdquo;. Commercial terms and supplier identities are not published.<br>
 Not legal, regulatory or food-safety advice.</footer>"""
 

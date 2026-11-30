@@ -1,5 +1,5 @@
 # PURCHASE ORDER / 採購訂單
-**Fun Guy Chocolate — Fungi Socolatae LLC**
+**The Fun Guy Chocolate — Fungi Socolatae LLC**
 PO No. FG-PO-2026-001 · Date: ____ · Page 1 of 1
 
 | | Buyer / 買方 | Supplier / 賣方 |
@@ -8,7 +8,7 @@ PO No. FG-PO-2026-001 · Date: ____ · Page 1 of 1
 | Reg. no. | Wyoming LLC · EIN ____________ | 統一編號 ____________ |
 | Address | ______________________ | [SUPPLIER ADDRESS] |
 | Contact | ______________________ | [OEM SIGNATORY] · [EMAIL] · [PHONE] |
-| Brand manufactured | **Fun Guy Chocolate** (trading name only) | — |
+| Brand manufactured | **The Fun Guy Chocolate** (trading name only) | — |
 
 ## 1. Goods / 品項
 

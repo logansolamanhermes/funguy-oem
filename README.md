@@ -1,11 +1,11 @@
-# Fun Guy Chocolate — OEM Manufacturing Specification
+# The Fun Guy Chocolate — OEM Manufacturing Specification
 
 An open, reusable **manufacturing specification framework** for functional
 mushroom chocolate: how the bar is made, packed, tested and shipped, written so
 a contract manufacturer can follow it line by line.
 
 Published by **[Fungi Socolatae LLC](https://funguychocolate.com)** (trading as
-Fun Guy Chocolate) so that other small food brands — and their factories — can
+The Fun Guy Chocolate) so that other small food brands — and their factories — can
 start from a document that takes quality and labelling seriously instead of a
 one-paragraph brief.
 
@@ -94,4 +94,4 @@ published here and are not part of this repository.
 ## Licence
 
 Documentation released under [CC BY 4.0](LICENSE) — use it, adapt it, credit
-"Fun Guy Chocolate OEM Specification" and link back. No warranty.
+"The Fun Guy Chocolate OEM Specification" and link back. No warranty.

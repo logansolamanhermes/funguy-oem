@@ -1,5 +1,5 @@
 # 產品規格書
-**FG-SPEC-001 第 1.0 版** · 買方：Fungi Socolatae LLC · 品牌：Fun Guy Chocolate
+**FG-SPEC-001 第 1.0 版** · 買方：Fungi Socolatae LLC · 品牌：The Fun Guy Chocolate
 供應商：[供應商名稱] · 日期：________
 
 **本規格書管制品質。工廠若無法達到任一條款，必須在報價前以書面說明。**
