@@ -1,0 +1,9 @@
+# Commercial and internal material is never published
+*.pdf
+*quotation*
+*pricing*
+*P&L*
+*forecast*
+costs-local/
+.internal/
+.DS_Store

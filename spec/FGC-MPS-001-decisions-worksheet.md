@@ -1,0 +1,117 @@
+# FGC-MPS-001 — DECISIONS WORKSHEET
+**The companion to the master manufacturing specification.** 114 blanks reduced
+to the decisions only you can make. Fill this sheet, then hand both documents to
+the factory. Cascade order matters: section A unblocks everything below it.
+
+**How to use:** answer A first. Each row has one owner and one deadline shape.
+Anything left blank after the first production run is a defect in this process.
+
+---
+
+## A. BLOCKING — cannot quote, cannot print artwork
+
+| # | Decision | Where in spec | Your answer |
+|---|---|---|---|
+| A1 | **Cacao %: print 83% (85% couverture) or 85% (87% couverture)?** | §0 | |
+| A2 | Couverture brand + product code | §2 RM-01 | |
+| A3 | Extract supplier (and whether factory buys or we supply) | §2 RM-02 | |
+| A4 | Vanilla: extract / powder / none — and quantity | §2 | |
+| A5 | Python: shelf life in months | §1 | |
+| A6 | HS code (confirm with broker) | §1 | |
+| A7 | Batch size the factory will run (kg / bars) | §6 | |
+
+## B. PROCESS — machine-specific, ask the factory to propose
+
+| # | Parameter | Where | Factory proposes | You approve |
+|---|---|---|---|---|
+| B1 | Conche time and temperature | §7.3 | | |
+| B2 | Seed percentage | §7.5 | | |
+| B3 | Temper index / temper-meter method | §7.6 | | |
+| B4 | Deposit weight tolerance | §7.8 | | |
+| B5 | Vibration time / frequency | §7.9 | | |
+| B6 | Cooling tunnel time and temperature | §7.10 | | |
+| B7 | Cure time and temperature | §7.12 | | |
+| B8 | Particle-size gauge and method | §8.5 | | |
+| B9 | Metal detector spec (Fe / non-Fe) | §8.8 | | |
+| B10 | Seal integrity test method | §8.9 | | |
+
+## C. QUALITY LIMITS — the standards we hold them to
+
+| # | Limit | Where | Your answer |
+|---|---|---|---|
+| C1 | **Bloom rate allowed on arrival (%)** | §9.3 | |
+| C2 | Heavy-metal limits (Cd, Pb, As, Hg) | §9.2 | |
+| C3 | Micro limits (TPC, yeast/mould) | §9.2 | |
+| C4 | Accredited lab to use | §9.2 | |
+| C5 | Net weight tolerance | §9.1 | |
+| C6 | Bar dimensions + tolerance | §9.1 | |
+| C7 | Sensory panel size for snap test | §9.1 | |
+| C8 | Sampling plans (incoming, in-process, finished) | §4, §9 | |
+| C9 | Sample quantities and retention period | §13 | |
+
+## D. PACKAGING — mostly factory-proposed, you approve
+
+| # | Item | Where | Your answer |
+|---|---|---|---|
+| D1 | Inner foil material / gsm, fold and seal type | §10.1 | |
+| D2 | Carton board gsm and finish | §10.2 | |
+| D3 | Artwork revision to print (FG-ART-001 rev __) | §10.2 | |
+| D4 | Dieline tolerance | §10.2 | |
+| D5 | Shipper grade + bars per shipper | §10.3 | |
+| D6 | Insulation trigger temperature | §10.3 | |
+| D7 | Colour proof acceptance method (ΔE vs visual) | §10.4 | |
+
+## E. LABELLING & CODING
+
+| # | Item | Where | Your answer |
+|---|---|---|---|
+| E1 | Final compliance sentence wording (regulatory review) | §11.1 | |
+| E2 | Confirm lot scheme `FG-FOC-YYWW-NNN` with their inkjet | §11.3 | |
+| E3 | Date format and position | §11.4 | |
+
+## F. CARTONING & PALLET
+
+| # | Item | Where | Factory proposes | You approve |
+|---|---|---|---|---|
+| F1 | Bars per inner / inners per shipper | §12 | | |
+| F2 | Shippers per layer / layers per pallet | §12 | | |
+| F3 | Pallet type and max height / weight | §12 | | |
+| F4 | Stretch wrap and corner boards | §12 | | |
+| F5 | Max stacking | §12 | | |
+
+## G. LOGISTICS — decide before booking anything
+
+| # | Decision | Where | Your answer |
+|---|---|---|---|
+| G1 | **Incoterm** (DAP recommended over DDP for a small OEM) | §16.3 | |
+| G2 | Mode and routing (air vs sea; no sea May–Sep) | §16.4 | |
+| G3 | Transit time commitment and cut-off day | §16.4 | |
+| G4 | Insulation type and gel-pack count | §16.5 | |
+| G5 | Thermal indicator: type and validation | §16.5 | |
+| G6 | **Melt guarantee: offer or not** (only when data supports it) | §16.5 | |
+| G7 | Who arranges insurance | §16.6 | |
+| G8 | Arrival inspection window (hours) | §16.8 | |
+| G9 | NCR window after delivery (days) | §16.8 | |
+| G10 | **Landed cost per bar — all nine lines** | §16.9 | |
+
+## H. DEVIATION & APPROVAL
+
+| # | Item | Where | Your answer |
+|---|---|---|---|
+| H1 | Buyer decision window on an NCR (days) | §14.4 | |
+| H2 | Signatory name, title, chop | §18 | |
+
+---
+
+## THE FIVE THAT MATTER MOST
+
+1. **A1 — 83% or 85%.** Blocks artwork and the couverture order. Wrong answer here is a
+   label-integrity failure and the one thing this brand cannot survive.
+2. **A3 — extract supplier and who buys it.** The 8:1 ratio in writing, or the dose claim
+   collapses to 2 g. This is the product.
+3. **C1 — bloom limit.** Without a number, the factory's "bloom is normal" clause stands
+   and every transit failure is our cost.
+4. **G1 — Incoterm.** Determines who owns the goods when they melt.
+5. **G10 — landed cost per bar.** The only figure that should drive retail pricing.
+
+Everything else can be filled while the first batch is being made. These five cannot.
