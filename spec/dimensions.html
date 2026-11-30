@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#161311">
+<title>Bar &amp; Pack Dimensions &mdash; Fun Guy Chocolate OEM</title>
+<style>
+:root{--ink:#161311;--paper:#F2ECE1;--gold:#D4AF6A;--bronze:#8C6239;--cobalt:#1B4DFF;
+--rule:rgba(22,19,17,.16);--muted:#6b5c4c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);
+font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;
+-webkit-font-smoothing:antialiased;padding:0 0 60px}
+a{color:var(--bronze);text-decoration:none;border-bottom:1px solid rgba(140,98,57,.35)}
+a:active{color:var(--cobalt)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:var(--paper);padding:26px 0 22px;margin-bottom:26px}
+header .wrap{padding:0 18px}
+.eyebrow{font:600 10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
+text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block}
+header h1{font-size:clamp(22px,6vw,30px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+header p{color:rgba(242,236,225,.72);font-size:13.5px;margin-top:8px}
+.back{display:inline-block;margin-top:14px;font:600 11px/1 ui-monospace,monospace;
+letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:0}
+h1,h2,h3,h4{line-height:1.22;letter-spacing:-.015em}
+h1{font-size:clamp(24px,7vw,34px);margin:0 0 14px}
+h2{font-size:clamp(19px,5vw,24px);margin:38px 0 12px;padding-top:16px;border-top:1px solid var(--rule)}
+h3{font-size:17px;margin:26px 0 8px}
+h4{font-size:15px;margin:20px 0 6px;color:var(--bronze)}
+p,li{font-size:15.5px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px 20px}
+li{margin-bottom:7px}
+strong{font-weight:700}
+code{font:600 .88em/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(22,19,17,.055);
+padding:1.5px 5px;border-radius:2px;word-break:break-word}
+hr{border:0;border-top:1px solid var(--rule);margin:26px 0}
+blockquote{border-left:3px solid var(--gold);background:rgba(212,175,106,.13);
+padding:12px 14px;margin:14px 0;font-size:14.5px}
+blockquote p{margin:0 0 6px}
+blockquote p:last-child{margin:0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 0;
+border:1px solid var(--rule);border-radius:3px;background:rgba(255,255,255,.42)}
+table{border-collapse:collapse;width:100%;min-width:440px;font-size:13.5px}
+th{background:rgba(22,19,17,.06);text-align:left;font:700 10.5px/1.35 ui-monospace,monospace;
+letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:9px 10px;
+border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.swipe{font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;
+color:var(--bronze);margin:6px 0 18px;opacity:.8}
+.fill{background:#FFF3C4;box-shadow:0 0 0 1px #E8CF7A inset;border-radius:2px;font-weight:600;
+padding:1px 4px;font-size:.92em}
+.lock{display:inline-block;font:700 9px/1 ui-monospace,monospace;letter-spacing:.1em;
+text-transform:uppercase;color:#fff;background:var(--cobalt);padding:3px 6px;border-radius:2px;
+vertical-align:1px;white-space:nowrap}
+.chk{list-style:none;margin-left:0}
+.chk li{padding-left:24px;position:relative}
+.chk li:before{content:"\2610";position:absolute;left:0;color:var(--bronze);font-size:15px}
+.cards{display:grid;gap:12px;margin:18px 0 8px}
+.card{display:block;background:#fff;border:1px solid var(--rule);border-radius:4px;
+padding:16px 16px 14px}
+.card:active{background:#fffdf5}
+.card .t{font-weight:800;font-size:16px;display:block;color:var(--ink);margin-bottom:4px}
+.card .d{font-size:13.5px;color:var(--muted);display:block;line-height:1.5}
+.card .m{font:600 10px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;
+color:var(--bronze);display:block;margin-bottom:8px}
+.warn{background:var(--ink);color:var(--paper);border-radius:4px;padding:16px 16px 14px;margin:20px 0}
+.warn .h{font:700 10.5px/1.4 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;
+color:var(--gold);display:block;margin-bottom:8px}
+.warn p{font-size:14.5px;color:rgba(242,236,225,.9);margin:0}
+.warn code{background:rgba(242,236,225,.14);color:var(--paper)}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);
+font-size:12px;color:var(--muted)}
+@media(prefers-color-scheme:dark){
+  body{background:#171310;color:#EDE6DA}
+  a{color:var(--gold)}
+  header{background:#0F0C0A}
+  .tw{background:rgba(255,255,255,.04)}
+  th{background:rgba(255,255,255,.06);color:#B9AA93}
+  td,th{border-color:rgba(237,230,218,.16)}
+  code{background:rgba(255,255,255,.1);color:#F5EEE2}
+  .card{background:#211B16;border-color:rgba(237,230,218,.16)}
+  .card .t{color:#EDE6DA}
+  .card .d{color:#B9AA93}
+  .fill{background:#4A3D10;box-shadow:0 0 0 1px #8A7326 inset;color:#FFE9A8}
+  .warn{background:#0F0C0A}
+  h2{border-color:rgba(237,230,218,.16)}
+}
+</style></head><body>
+<header><div class="wrap"><span class="eyebrow">Fun Guy Chocolate &middot; OEM specification</span>
+<h1>Bar &amp; Pack Dimensions</h1><p>FGC-DIM-001 — measured sizes and three conflicts to resolve</p><a class="back" href="../index.html">&larr; All documents</a></div></header>
+<main class="wrap"><h1>FGC-DIM-001 — BAR, MOULD AND PACK DIMENSIONS</h1>
+<p><strong>Revision 0.1 · 16 November 2026 · Buyer-measured, not yet factory-confirmed</strong> Attach this to FGC-MPS-001 as the controlling dimensional data.</p>
+<hr>
+<h2>1. MEASURED FACTS AS SUPPLIED BY THE BUYER</h2>
+<div class="tw"><table><tr><th>Item</th><th>Value</th><th>Source</th></tr><tr><td>Carton, external</td><td><strong>135 × 86 × 13 mm</strong></td><td>Buyer measurement</td></tr><tr><td>Bar, finished</td><td><strong>128 × 78 × 10 mm</strong></td><td>Buyer measurement</td></tr><tr><td>Cavities per bar</td><td><strong>10</strong>, arranged <strong>2 columns × 5 rows</strong></td><td>CAD view</td></tr><tr><td>Cavity emboss</td><td>circular emblem, outer ring + spiral motif</td><td>CAD view</td></tr><tr><td>Bar weight, measured</td><td><strong>~100 g</strong> per bar after extract mixing</td><td>Buyer, silicone mould trial</td></tr><tr><td>Boxes on hand</td><td><strong>2,500</strong></td><td>Buyer measurement</td></tr><tr><td>Moulds on hand</td><td><strong>silicone</strong>, 10-cavity, bar weighed at ~100 g</td><td>Buyer</td></tr><tr><td>Wrap</td><td><strong>thin aluminium foil sheet</strong> (not a printed foil pouch)</td><td>Buyer</td></tr></table></div><p class="swipe">swipe the table sideways &rarr;</p>
+<p><strong>Status of the CAD:</strong> the four-view drawing shows an outer plate of 127.99 × 78.00 mm with a 5.00 mm border and 10.00 mm overall thickness. <strong>The cavity depth is not dimensioned separately from the plate thickness</strong> — the 10.00 mm is the plate, and the cavities are milled into it.</p>
+<hr>
+<h2>2. THREE ARITHMETIC CONFLICTS TO RESOLVE BEFORE STEEL IS CUT</h2>
+<p>The silicone mould produced ~100 g bars. The CAD, as drawn, does not.</p>
+<h3>2.1 The CAD yields ~81 g, not 100 g</h3>
+<p>At a 5.00 mm border the cavities are roughly 31.5 × 19.6 mm. At 10 mm deep and a dark-chocolate density of ~1.32 g/cm³, each cavity holds <strong>~8.15 g</strong>, so a bar is <strong>~81 g</strong> — not the ~100 g measured in silicone.</p>
+<div class="tw"><table><tr><th>Border</th><th>Cavity</th><th>Volume</th><th>Per cavity</th><th>Per bar</th></tr><tr><td>3.0 mm</td><td>34.5 × 22.0 × 10</td><td>7.59 cm³</td><td>10.02 g</td><td><strong>100 g</strong> ✓</td></tr><tr><td>5.0 mm</td><td>31.5 × 19.6 × 10</td><td>6.17 cm³</td><td>8.15 g</td><td><strong>81 g</strong> ✗</td></tr></table></div>
+<blockquote><p><strong>Implication:</strong> a steel mould cut to this CAD produces ~81 g bars in a carton</p><p>printed &quot;100 g&quot;. That is a false net-weight statement and a labelling offence.</p><p>Either the border must shrink to <strong>~3 mm</strong>, the depth must increase to</p><p><strong>~12.3 mm</strong> at a 5 mm border, or the declared net weight must change.</p><p>**Confirm the silicone mould&#x27;s actual cavity dimensions before releasing CAD</p><p>to the mould maker.** The silicone evidence (100 g) beats the drawing.</p></blockquote>
+<h3>2.2 The box may not close over the wrapped bar</h3>
+<p>External height 13 mm minus two board thicknesses:</p>
+<div class="tw"><table><tr><th>Board</th><th>Internal height</th><th>Bar + foil (10.2 mm)</th><th>Clearance</th></tr><tr><td>1.0 mm</td><td>11.0 mm</td><td>10.2 mm</td><td>+0.8 mm ✓</td></tr><tr><td>1.2 mm</td><td>10.6 mm</td><td>10.2 mm</td><td>+0.4 mm ✓</td></tr><tr><td><strong>1.5 mm</strong></td><td><strong>10.0 mm</strong></td><td><strong>10.2 mm</strong></td><td><strong>−0.2 mm ✗</strong></td></tr><tr><td>2.0 mm</td><td>9.0 mm</td><td>10.2 mm</td><td>−1.2 mm ✗</td></tr></table></div><p class="swipe">swipe the table sideways &rarr;</p>
+<p>Rigid greyboard is usually 1.5–2.0 mm. If the carton is 1.5 mm board, the bar <strong>physically cannot sit inside once foil-wrapped</strong>. Three options: reduce bar thickness to 9 mm, specify 1.2 mm board, or increase carton external height to ~14.5 mm. <strong>Test one wrapped bar in one real carton before the run.</strong></p>
+<h3>2.3 Foil wrap has no machine specified</h3>
+<p>Thin aluminium sheet is hand-wrap or semi-auto only. It has no seal, so it gives <strong>no barrier and no tamper evidence</strong> — the carton must carry both. Confirm: one sheet per bar, folded ends, sticker or heat-seal tab, and who does it (factory or a separate packer).</p>
+<hr>
+<h2>3. RATING AGAINST THE 2,000-BAR PLAN</h2>
+<div class="tw"><table><tr><th>Item</th><th>Number</th><th>Consequence</th></tr><tr><td>Boxes on hand</td><td>2,500</td><td>500 spare over a 2,000-bar run — reasonable waste allowance (25%)</td></tr><tr><td>Boxes vs 5 printed SKUs</td><td>500 per SKU</td><td><strong>Contradicts the FOCUS-only launch decision.</strong> Five printed SKUs at 500 boxes each cannot fill a 2,000-bar run of one recipe</td></tr><tr><td>Bar weight</td><td>~100 g</td><td>Matches the spec&#x27;s 100 g net weight ✓</td></tr><tr><td>Squares</td><td>10</td><td>Matches spec ✓</td></tr><tr><td>Extract per bar</td><td>2.0 g</td><td>Consistent with measured 100 g after mixing ✓</td></tr></table></div><p class="swipe">swipe the table sideways &rarr;</p>
+<blockquote><p><strong>The SKU question needs an answer now.</strong> 2,500 cartons already printed across</p><p>five SKUs means the &quot;one recipe, five packagings&quot; plan has become &quot;five</p><p>recipes, 500 each&quot; — which reverses internal reference §1 and multiplies COA, extract</p><p>and label work by five. If the cartons are printed per SKU, the run is</p><p>committed to five formulations.</p></blockquote>
+<hr>
+<h2>4. WHAT TO SEND THE FACTORY WITH THIS SHEET</h2>
+<ol><li>This sheet, as FGC-DIM-001, referenced from the PO and the MPS §10.</li><li>The CAD file plus <strong>a dimensioned cavity detail</strong> showing depth separately.</li><li>The <strong>measured silicone bar</strong>: weight, dimensions, and a photograph with</li></ol>
+<p>callipers.</p>
+<ol><li>One wrapped bar inside one real carton, photographed closed.</li><li>Written confirmation of carton board thickness and internal dimensions.</li></ol>
+<h2>Sources</h2>
+<ul><li>Buyer-supplied CAD four-view (16 Nov 2026) and measured values (16 Nov 2026).</li><li>FGC-MPS-001 §§2, 9, 10; internal reference §1 (one-recipe decision).</li></ul>
+<footer>Fungi Socolatae LLC &middot; trading as Fun Guy Chocolate &middot; framework v0.1 &middot; CC BY 4.0<br>
+Not legal, regulatory or food-safety advice.</footer>
+</main></body></html>

@@ -225,6 +225,8 @@ Not legal, regulatory or food-safety advice.</footer>
 DOCS = [
     ("spec/FGC-MPS-001-master-manufacturing-spec.md", "spec/master-manufacturing-spec.html",
      "Master Manufacturing Specification", "18 sections: make, pack, test, ship"),
+    ("spec/FGC-DIM-001-bar-and-pack-dimensions.md", "spec/dimensions.html",
+     "Bar & Pack Dimensions", "FGC-DIM-001 — measured sizes and three conflicts to resolve"),
     ("spec/FGC-MPS-001-decisions-worksheet.md", "spec/decisions-worksheet.html",
      "Decisions Worksheet", "Every blank reduced to a decision"),
     ("forms/FG-PO-001-purchase-order.md", "forms/purchase-order.html",

@@ -18,7 +18,10 @@ Anything left blank after the first production run is a defect in this process.
 | A4 | Vanilla: extract / powder / none — and quantity | §2 | |
 | A5 | Python: shelf life in months | §1 | |
 | A6 | HS code (confirm with broker) | §1 | |
-| A7 | Batch size the factory will run (kg / bars) | §6 | |
+| A7 | **Cavity dimensions: match the silicone (100 g) or the CAD (81 g)?** | FGC-DIM-001 §2.1 | |
+| A8 | **Bar thickness 10 mm vs board thickness — does the wrapped bar fit the 13 mm carton?** | FGC-DIM-001 §2.2 | |
+| A9 | **Five printed SKUs vs FOCUS-only launch — which recipe set is committed?** | FGC-DIM-001 §3 | |
+| A10 | Batch size the factory will run (kg / bars) | §6 | |
 
 ## B. PROCESS — machine-specific, ask the factory to propose
 
@@ -53,8 +56,8 @@ Anything left blank after the first production run is a defect in this process.
 
 | # | Item | Where | Your answer |
 |---|---|---|---|
-| D1 | Inner foil material / gsm, fold and seal type | §10.1 | |
-| D2 | Carton board gsm and finish | §10.2 | |
+| D1 | Aluminium foil thickness (µm), plain or gold, fold/tab method | §10.1 | |
+| D2 | Carton board gsm **and thickness** (must clear a 10.2 mm wrapped bar) | §10.2 | |
 | D3 | Artwork revision to print (FG-ART-001 rev __) | §10.2 | |
 | D4 | Dieline tolerance | §10.2 | |
 | D5 | Shipper grade + bars per shipper | §10.3 | |
@@ -103,7 +106,7 @@ Anything left blank after the first production run is a defect in this process.
 
 ---
 
-## THE FIVE THAT MATTER MOST
+## THE SIX THAT MATTER MOST
 
 1. **A1 — 83% or 85%.** Blocks artwork and the couverture order. Wrong answer here is a
    label-integrity failure and the one thing this brand cannot survive.
@@ -112,6 +115,6 @@ Anything left blank after the first production run is a defect in this process.
 3. **C1 — bloom limit.** Without a number, the factory's "bloom is normal" clause stands
    and every transit failure is our cost.
 4. **G1 — Incoterm.** Determines who owns the goods when they melt.
-5. **G10 — landed cost per bar.** The only figure that should drive retail pricing.
+5. **G10 — landed cost per bar.** Replaces the an earlier figure assumption in internal reference with a real number.
 
 Everything else can be filled while the first batch is being made. These five cannot.

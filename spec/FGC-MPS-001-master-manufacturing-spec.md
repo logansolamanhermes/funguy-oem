@@ -2,7 +2,9 @@
 ## FUN GUY CHOCOLATE — THE BAR
 **Document:** FGC-MPS-001 · **Revision:** 0.1 DRAFT · **Date:** 16 November 2026
 **Buyer:** Fungi Socolatae LLC (Wyoming, US) · **Brand:** Fun Guy Chocolate
-**Manufacturer:** [OEM PARTNER NAME], Taichung, Taiwan
+**Manufacturer:** [SUPPLIER LEGAL NAME / 供應商名稱], Taichung
+**Production context (16 Nov 2026):** **2,500 cartons already printed and on hand**; silicone mould measured at ~100 g/bar; wrap is thin aluminium foil sheet. **Five printed SKUs exist — see the SKU conflict in FGC-DIM-001 §3 and resolve before production.**
+
 **Status:** FRAMEWORK — fields marked `[ FILL ]` must be completed and signed before production. Fields marked `🔒` are locked decisions and must not be changed without a written revision.
 
 ---
@@ -35,7 +37,7 @@ Our locked formulation (6 Nov minutes) uses **85% couverture**, which yields
 **83.3% finished cacao** — so the honest label is **83%**.
 
 But: the factory's quotation is for **"85% 機能巧克力"**, the packaging renders
-say **"85% DARK CHOCOLATE"**, and `brand-style-guide.md` says 85%.
+say **"85% DARK CHOCOLATE"**, and the brand guide says 85%.
 
 | Option | Formulation | Label | Consequence |
 |---|---|---|---|
@@ -55,10 +57,12 @@ say **"85% DARK CHOCOLATE"**, and `brand-style-guide.md` says 85%.
 | Product name (internal) | FGC-BAR-100-FOCUS |
 | Commercial name | FOCUS — LION'S MANE |
 | Description | Moulded dark chocolate bar with lion's mane extract inclusion |
-| Format | 100 g net, 10 snap-apart squares of 10 g nominal |
+| Format | **100 g net, 10 snap-apart squares (~10 g each)** · bar **128 × 78 × 10 mm** · carton **135 × 86 × 13 mm** (see FGC-DIM-001) |
 | Target consumer | Adult, 18+ · no medical claims |
 | Shelf life | `[ FILL: ___ months ]` at ≤24 °C / ≤60% RH |
 | Storage | Cool, dry, odour-free, away from light; **never above 24 °C** |
+| Carton | 135 × 86 × 13 mm external, board thickness **[ FILL: confirm — see FGC-DIM-001 §2.2 ]** |
+| Wrap | **thin aluminium foil sheet**, hand or semi-auto, no seal (see FGC-DIM-001 §2.3) |
 | Country of manufacture | Taiwan |
 | HS code | `[ FILL: 1806.xx.xx ]` — confirm with customs broker |
 | Mode of sale | DTC e-commerce + wholesale, one unit per carton |
@@ -84,6 +88,13 @@ say **"85% DARK CHOCOLATE"**, and `brand-style-guide.md` says 85%.
 | Cocoa butter | 1.5 g | 3.00 kg | kg | `[ FILL ]` kg |
 | Lecithin | 0.3 g | 0.60 kg | kg | `[ FILL ]` kg |
 
+> **Mould / tooling — measured and locked (see FGC-DIM-001):** 10-cavity plate,
+> plate **127.99 × 78.00 mm**, **10.00 mm** overall thickness, cavity emboss = circular
+> emblem. **The cavity depth is not separately dimensioned on the CAD and the CAD
+> implies ~81 g/bar, against ~100 g measured in the silicone mould.** The factory
+> must cut steel only after the measured silicone cavity is dimensioned and signed
+> off. Mould ownership per `brand-style-guide`/agreement: LLC property.
+>
 > **Note on the extract:** 4 kg is the theoretical requirement. Buy
 > `[ FILL: ___ ]` kg to cover loss, retained samples and a re-run margin.
 > The extract is the single most expensive line — do not let the factory
@@ -233,8 +244,8 @@ a first run; accuracy matters more than tidiness.
 | Test | Method | AC |
 |---|---|---|
 | Net weight | calibrated scale, `[ FILL: n ]` bars | 100 g ± `[ FILL: 2 ]` g |
-| Dimensions | callipers | `[ FILL ]` × `[ FILL ]` × `[ FILL ]` mm ± `[ FILL ]` |
-| Squares per bar | count | exactly 10 |
+| Dimensions | callipers | **128 × 78 × 10 mm** ± `[ FILL: ___ ]` (FGC-DIM-001) |
+| Squares per bar | count | exactly **10** in a **2 × 5** grid; emboss = circular emblem (outer ring + spiral) fully formed |
 | Emboss | visual vs golden sample | FC monogram fully formed on every square |
 | Colour / gloss | visual vs golden sample under `[ FILL: lux ]` | match |
 | Snap | sensory panel `[ FILL: n ]` people | clean snap, no crumb |
@@ -278,14 +289,14 @@ Buyer written approval issued. Release is a **Buyer** decision, not the factory'
 ## 10.1 Primary (touches the product)
 | Element | Spec |
 |---|---|
-| Inner foil | heavy food-grade foil `[ FILL: gsm/material ]`, champagne gold, embossable; seals aroma, protects temper |
-| Fold / seal | `[ FILL: fold type ]`; seal `[ FILL: heat/crimp ]` at `[ FILL: temp ]` |
-| Print on foil | `[ FILL: none / batch code ]` |
+| Inner wrap | **thin aluminium foil sheet**, food-grade, `[ FILL: thickness in µm ]`, `[ FILL: plain or gold ]`; hand/semi-auto wrap, **no heat seal**; barrier and tamper evidence are carried by the carton |
+| Fold / seal | fold ends over; `[ FILL: sticker tab / crimp / none ]` — confirm with packer |
+| Print on foil | `[ FILL: none / lot code stamped ]` — if none, lot code must be on carton and inner sleeve |
 
 ## 10.2 Secondary (the carton)
 | Element | Spec |
 |---|---|
-| Carton | rigid board `[ FILL: gsm ]`, matte Cacao Obsidian, soft-touch laminate |
+| Carton | **135 × 86 × 13 mm external**; rigid board `[ FILL: gsm ]`, matte Cacao Obsidian, soft-touch laminate; **verify internal height clears a 10.2 mm wrapped bar** (FGC-DIM-001 §2.2) |
 | Brand panel | **sticker or sleeve, not printed into the film** (rebrand cost bounded) |
 | Artwork | `[ FILL: FG-ART-001 rev ___ ]` — only Buyer-approved artwork may be printed |
 | QR | on-pack, resolves to that batch's COA |
@@ -349,8 +360,8 @@ worse than no QR.
 
 | Item | Spec |
 |---|---|
-| Bars per inner | `[ FILL ]` |
-| Inners per shipper | `[ FILL ]` |
+| Bars per inner | **1** (bar in foil, in its own carton) |
+| Inners per shipper | `[ FILL: ___ — confirm with forwarder ]` |
 | Shippers per layer | `[ FILL ]` |
 | Layers per pallet | `[ FILL ]` |
 | Pallet type | `[ FILL: Euro 1200×800 / 1200×1000 ]` |
@@ -517,7 +528,7 @@ passed · balance payment terms satisfied · export documents complete.
 | **Total landed cost per bar** | `[ FILL ]` |
 
 This table is the only number that matters for pricing. internal reference assumes
-This table is the only figure that should drive retail pricing.
+~an earlier cost assumption; replace the assumption with this figure after shipment one.
 
 ---
 
@@ -544,7 +555,7 @@ factory's cost.**
 By signing, the factory confirms it can meet **every** line in this
 specification, and that any line it cannot meet has been stated in writing.
 
-| | Buyer — Fungi Socolatae LLC | Factory — [OEM PARTNER] |
+| | Buyer — Fungi Socolatae LLC | Factory — [SUPPLIER LEGAL NAME] |
 |---|---|---|
 | Name | | [OEM SIGNATORY] |
 | Title | | |
@@ -578,7 +589,7 @@ guarantee policy · QR scheme confirmation · landed cost table.
 ---
 
 ## Sources
-- Formulation and process: project source documents (not published).
-- Supplier quotation (commercial terms not published).
+- Locked formulation and process: project source documents (not published).
+- Quotation [QUOTATION REFERENCE], [SUPPLIER LEGAL NAME]
 - internal reference (OEM clauses), internal reference (spec, price, COGS), internal reference (factory pack),
-  `brand-style-guide.md` (packaging and labelling rules), internal reference (name).
+  the brand guide (packaging and labelling rules), internal reference (name).

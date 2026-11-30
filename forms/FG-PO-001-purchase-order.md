@@ -7,7 +7,7 @@ PO No. FG-PO-2026-001 · Date: ____ · Page 1 of 1
 | Legal name | Fungi Socolatae LLC | [SUPPLIER LEGAL NAME / 供應商名稱] |
 | Reg. no. | Wyoming LLC · EIN ____________ | 統一編號 ____________ |
 | Address | ______________________ | [SUPPLIER ADDRESS] |
-| Contact | ______________________ | [CONTACT NAME] · [EMAIL] · [PHONE] |
+| Contact | ______________________ | [OEM SIGNATORY] · [EMAIL] · [PHONE] |
 | Brand manufactured | **Fun Guy Chocolate** (trading name only) | — |
 
 ## 1. Goods / 品項
@@ -15,7 +15,7 @@ PO No. FG-PO-2026-001 · Date: ____ · Page 1 of 1
 | # | Description / 品名 | Spec ref | Qty | Unit price (pre-tax) | Amount |
 |---|---|---|---|---|---|
 | 1 | 85% functional dark chocolate bar, 100 g, 10 squares, FC monogram embossed / 85%機能巧克力 100g | Spec Sheet FG-SPEC-001 v__ | 2,000 pcs | NT$________ | NT$________ |
-| 2 | Custom logo mould / 客製化logo模具 | Drawing FG-MOLD-001 | 1 | NT$________ | NT$________ |
+| 2 | Custom logo mould / 客製化logo模具 | Drawing FG-MOLD-001 | 1 | NT$________ (free if 代工 fee ≥ NT$[THRESHOLD]) | NT$________ |
 
 Subtotal (未稅) NT$________ · Business tax 5% (營業稅) NT$________ · **Total (含稅) NT$________**
 
@@ -47,7 +47,7 @@ Subtotal (未稅) NT$________ · Business tax 5% (營業稅) NT$________ · **To
 
 | Buyer — Fungi Socolatae LLC | Supplier — [SUPPLIER LEGAL NAME] |
 |---|---|
-| Name: ______________________ | Name: ______________________ |
+| Name: ______________________ | Name: [OEM SIGNATORY] |
 | Title: ______________________ | Title: ______________________ |
 | Signature / chop: ____________ | Signature / company chop: ____________ |
 | Date: ____________ | Date: ____________ |
