@@ -128,7 +128,7 @@ tr:last-child td{border-bottom:0}
 .swipe{font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;
  color:var(--muted);margin:6px 0 14px}
 
-.fill{background:#FFF6C9;box-shadow:0 0 0 1px #E7D27A inset;border-radius:3px;
+.fill{background:#FFF6C9;color:#000;box-shadow:0 0 0 1px #E7D27A inset;border-radius:3px;
  padding:1px 4px;font:600 12px/1.4 var(--mono);white-space:normal;word-break:break-word;
  display:inline}
 .lock{display:inline-block;font:700 8.5px/1 var(--mono);letter-spacing:.09em;

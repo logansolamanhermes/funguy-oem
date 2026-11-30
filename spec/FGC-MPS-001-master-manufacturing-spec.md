@@ -3,7 +3,7 @@
 **Document:** FGC-MPS-001 · **Revision:** 0.1 DRAFT · **Date:** 16 November 2026
 **Buyer:** Fungi Socolatae LLC (Wyoming, US) · **Brand:** Fun Guy Chocolate
 **Manufacturer:** [SUPPLIER LEGAL NAME / 供應商名稱], Taichung
-**Production context (16 Nov 2026):** **2,500 cartons on hand**; **bar 128 × 78 × 10 mm confirmed, 100 g confirmed by test pour**; **PC plastic moulds are required**; **87% couverture decided, label 85%**; wrap is thin aluminium foil sheet. **Printed cartons for this run are supplied by the buyer.**
+**Production context (30 Nov 2026):** **five SKUs x 500 units = 2,500 bars**, matched exactly to the **2,500 printed cartons on hand**; **bar 128 × 78 × 10 mm confirmed, 100 g confirmed by test pour**; **PC plastic moulds are required**; **87% couverture, label 85%**; wrap is thin aluminium foil. **The five printed cartons and the five extracts are supplied by the buyer.**
 
 **Status:** FRAMEWORK — fields marked `[ FILL ]` must be completed and signed before production. Fields marked `🔒` are locked decisions and must not be changed without a written revision.
 
@@ -110,7 +110,7 @@ jointly, in writing.**
 
 > **Why test on arrival:** if the couverture delivers at 86.4% instead of 87%, the
 > finished bar is 84.7% — below the declared figure, and the whole batch cannot be
-> released. That has to be caught before depositing 2,000 bars, not after.
+> released. That has to be caught before any bars are deposited, not after.
 
 ---
 
@@ -118,9 +118,9 @@ jointly, in writing.**
 
 | Field | Requirement |
 |---|---|
-| Product name (internal) | FGC-BAR-100-FOCUS |
-| Commercial name | FOCUS — LION'S MANE |
-| Description | Moulded dark chocolate bar with lion's mane extract inclusion |
+| Product family (internal) | FGC-BAR-100 (base bar, five SKUs) |
+| Commercial names | **Five SKUs — see §1A.** All are the same base bar at 85% dark chocolate; only the Buyer-supplied extract and the carton differ |
+| Description | Moulded dark chocolate bar, 10 squares, with a Buyer-supplied functional mushroom extract at 2% |
 | Format | **100 g net — CONFIRMED by test pour** · 10 snap-apart squares (~10 g each) · **bar 128 × 78 × 10 mm — CONFIRMED** · carton 135 × 86 × 13 mm (FGC-DIM-001) |
 | Intended use | General adult consumption as a confectionery bar. **Not a medical food, supplement, or meal replacement.** No structure/function or disease claims on pack or site |
 | Target consumer | Adult, 18+ · no medical claims |
@@ -136,24 +136,94 @@ jointly, in writing.**
 
 ---
 
+# 1A. THE FIVE SKUs — 500 UNITS EACH
+
+**This run is five SKUs at 500 units each = 2,500 bars total.** The 2,500 printed
+cartons on hand are consumed exactly, with no waste and no shortfall.
+
+**Everything except the extract and the carton is identical across the five.**
+Same base couverture, same 98 g + 2 g formula, same 100 g bar, same dimensions,
+same mould, same foil, same process, same acceptance criteria. That identity is
+deliberate — it means one process validation, one nutrition panel and one
+in-process control regime cover all five SKUs. **The factory must not vary the
+process between SKUs.**
+
+| # | SKU | Extract (Buyer-supplied) | Botanical name | Quantity | Carton colour | Spine text |
+|---|---|---|---|---|---|---|
+| 1 | **Body Guard** | Chaga | *Inonotus obliquus* | 500 | Dark green | `85% CHOCOLATE · CHAGA · SYSTEMIC DEFENSE` |
+| 2 | **Brain Booster** | Lion's mane | *Hericium erinaceus* | 500 | Black | `85% CHOCOLATE · LION'S MANE · COGNITIVE CLARITY` |
+| 3 | **Chill Shield** | Reishi | *Ganoderma lucidum* | 500 | Dark brown + purple/green | `85% CHOCOLATE · REISHI · CORTISOL REGULATION` |
+| 4 | **Energy Spark** | Cordyceps | *Cordyceps militaris* | 500 | Dark brown + teal/green | `85% CHOCOLATE · CORDYCEPS · PHYSICAL OUTPUT` |
+| 5 | **Lady Glow** | Bamboo fungus | *Dictyophora indusiata* | 500 | Dark brown + green/teal | `85% CHOCOLATE · BAMBOO FUNGUS · RADIANCE & VITALITY` |
+| | **Total** | | | **2,500** | | |
+
+## 1A.1 What this changes for the factory
+
+| Item | Requirement |
+|---|---|
+| Batch structure | **Five separate batches of 500**, not one batch of 2,500. Each batch gets its own batch record and its own finished-product COA |
+| Extract handling | **Five different extracts, five different drums.** Each drum is labelled with its SKU. A drum may not be used for a SKU other than the one it was issued for |
+| Changeover | Full line clean-down between SKUs (dry clean, no shared residue). Record the changeover |
+| Carton | Each SKU has its own printed carton. **Wrong-carton is the highest-risk defect in this run** — a Brain Booster bar in a Body Guard box is a labelling failure and an allergen/claims problem |
+| Labelling | Each SKU's carton carries its own ingredient declaration naming its own fungus. See §11 |
+| Sequencing | Run SKUs one at a time to completion, do not interleave. Finish cartoning SKU 1 before starting SKU 2 |
+| COA | One COA per SKU per batch — five in total for this run |
+
+## 1A.2 What does NOT change
+
+- The base formula (98 g couverture + 2 g extract) is identical for all five.
+- Bar weight, dimensions, square count, emboss and mould are identical.
+- The process, temper curve, cooling and acceptance criteria are identical.
+- **The nutrition panel is identical for all five** — the extract is 2% of mass
+  and each extract is a mushroom powder of similar composition, so a single
+  lab-verified panel serves every SKU. Confirm this with the lab on the first
+  batch; if the lab reports a material difference per SKU, separate panels are
+  required and the Buyer must be told before the remaining SKUs are packed.
+- Allergen status is identical: contains soy (lecithin), subject to the
+  couverture's own "may contain" statement.
+
+## 1A.3 Sequencing recommendation
+
+Run in the order that puts the **most colour-distinct cartons furthest apart**,
+so a carton mis-pick is visible on the line rather than discovered at retail:
+
+1. Body Guard (dark green)
+2. Brain Booster (black)
+3. Energy Spark (dark brown + teal)
+4. Chill Shield (dark brown + purple)
+5. Lady Glow (dark brown + green)
+
+Keep only the current SKU's cartons at the packing station. Cartons for the next
+SKU stay sealed and palletised until the previous SKU is complete and counted out.
+
+---
+
 # 2. BILL OF MATERIALS — PER 100 g BAR (🔒)
 
 | # | Component | Mass/bar | % | Specification ref | Supplier |
 |---|---|---|---|---|---|
 | 1 | Dark couverture **87% cocoa solids**, cocoa butter only | 98.0 g | 98.0% | RM-01 | `[ FILL: Cacao Barry / Callebaut / Valrhona + product code ]` |
-| 2 | Lion's mane 8:1 dual extract, 100% fruiting body, milled <30 µm | 2.0 g | 2.0% | RM-02 | **Supplied by the buyer** |
+| 2 | **Functional mushroom extract — one of five, per SKU (§1A):** chaga, lion's mane, reishi, cordyceps or bamboo fungus. 8:1 dual extract, 100% fruiting body, milled <30 µm | 2.0 g | 2.0% | RM-02a–e | **Supplied by the buyer** |
 | 3 | Cocoa butter (added for viscosity) | 1.5 g | 1.5% | RM-03 | `[ FILL ]` |
 | 4 | Soy lecithin (emulsifier) | 0.3 g | 0.3% | RM-04 | `[ FILL ]` |
 | 5 | Vanilla `[ FILL: extract / powder / none ]` | `[ FILL: ___ g ]` | `[ FILL ]` | RM-05 | `[ FILL ]` |
 
-**Scale-up for one production batch of 2,000 bars:**
+**Scale-up — this run is five batches of 500 bars (2,500 total):**
 
-| Component | Per bar | × 2,000 | + process loss `[ FILL: ___% ]` | **Order quantity** |
+| Component | Per bar | Per SKU (500) | Five SKUs (2,500) | + loss `[ FILL: ___% ]` |
 |---|---|---|---|---|
-| Couverture | 98.0 g | 196.0 kg | kg | `[ FILL ]` kg |
-| Extract | 2.0 g | 4.00 kg | kg | `[ FILL ]` kg |
-| Cocoa butter | 1.5 g | 3.00 kg | kg | `[ FILL ]` kg |
-| Lecithin | 0.3 g | 0.60 kg | kg | `[ FILL ]` kg |
+| Couverture 87% | 98.0 g | 49.0 kg | **245.0 kg** | `[ FILL ]` kg |
+| Cocoa butter | 1.5 g | 0.75 kg | 3.75 kg | `[ FILL ]` kg |
+| Lecithin | 0.3 g | 0.15 kg | 0.75 kg | `[ FILL ]` kg |
+| **Extract** | 2.0 g | **1.0 kg per SKU** | **5.0 kg total, split 1 kg per SKU** | supplied by Buyer |
+
+> **The extract is split five ways, one drum per SKU.** Total is 5 kg, not 4 kg —
+> five batches of 500, each needing 1.0 kg. Each drum must be labelled with its
+> SKU before it reaches the line. A drum must never be used across two SKUs.
+>
+> **Couverture is the one material bought in bulk for all five SKUs** (245 kg at
+> target). It is the same specification for every SKU, so a single purchase order
+> covers the run.
 
 > **Mould / tooling — 10-cavity, **2 × 5** grid, **bar 128 × 78 × 10 mm**, 3 mm nominal
 > border (34.5 × 22.0 × 10 mm cavities), circular emblem emboss. **PC (polycarbonate)
@@ -168,10 +238,12 @@ jointly, in writing.**
 > or chlorinated cleaning; store flat and cool, away from heat and sunlight.
 > Mould ownership: LLC property, marked, returned on termination.
 >
-> **The extract is supplied by the buyer.** 4 kg is the theoretical requirement for
-> 2,000 bars; the buyer ships more to cover loss and retention samples. Extract is
-> the highest unit-cost item — any over-draw must be weighed and recorded, and the
-> remainder returned in its original drum.
+> **The extract is supplied by the buyer — five drums, one per SKU.** 5 kg total
+> is the theoretical requirement for this run (1 kg per 500-bar batch); the buyer
+> ships more to cover loss and retention samples. Extract is the highest
+> unit-cost item — any over-draw must be weighed and recorded, and the remainder
+> returned in its original drum. **Each drum is labelled with its SKU and may not
+> be used for another.**
 
 ---
 
@@ -192,7 +264,7 @@ laboratory, and the method is named.**
 | Moisture | `[ FILL: 0.8–1.5 ]`% | — | Karl Fischer or oven |
 | **Water activity (aw)** | **≤ 0.60** | — | Aw meter — chocolate is a low-aw product; any batch above 0.60 is a moisture/condensation failure |
 | Total fat | `[ FILL ]` g/100 g | — | Lab (Soxhlet / Weibull) |
-| Lion's mane extract | **2.0 g/100 g** | ±0.1 g | Weigh-back against batch record |
+| Extract (any of the five) | **2.0 g/100 g** | ±0.1 g | Weigh-back against batch record |
 | β-glucan | **reported, with method named** | — | Megazyme enzymatic |
 
 ## 2A.2 Allergen declaration and control
@@ -254,23 +326,43 @@ supplier COAs. Do not populate from an online ingredient database. ]`
 | Lot traceability | lot code on every bag/box | record |
 | Shelf life on arrival | ≥ `[ FILL: ___ ]` months remaining | label |
 
-## 3.2 RM-02 — Lion's mane extract (the product's reason to exist)
-| Parameter | Requirement | AC |
-|---|---|---|
-| Species | *Hericium erinaceus* only | identity test |
-| Part | **100% fruiting body / 子實體** | supplier declaration + test |
-| **Banned outright** | **菌絲體 mycelium, myceliated grain, maltodextrin, starch, dextrin, any carrier or filler** | declaration + alpha-glucan test |
-| Extraction | 8:1 dual extract (water + ethanol) **stated in writing** | supplier letter |
-| Particle size | milled, **<30 µm**, no grittiness in finished bar | sieve / sensory |
-| β-glucan | measured, **named method stated** (e.g. Megazyme enzymatic) | COA |
-| Alpha-glucan / starch | reported — proves no grain filler | COA |
-| Heavy metals | Pb / Cd / As / Hg reported | COA |
-| Microbiology | TPC, yeast & mould, E. coli, Salmonella | COA |
-| Pesticides | multi-residue screen | COA |
-| COA | per drum, dated, lab named, **delivered before production** | document check |
+## 3.2 RM-02a–e — the five mushroom extracts (supplied by the Buyer)
 
-> 🔒 **If the supplier will not state the 8:1 ratio in writing, assume 1:1 — which
-> makes the dose 2 g total and the claim worthless.** No ratio letter, no order.
+**These five ingredients are supplied by Fungi Socolatae LLC. The factory does
+not purchase them, does not approve them, and is not responsible for their
+composition, identity, potency or testing.** Each SKU receives exactly one
+extract, matched to its carton:
+
+| Code | SKU | Extract |
+|---|---|---|
+| RM-02a | Body Guard | chaga |
+| RM-02b | Brain Booster | lion's mane |
+| RM-02c | Chill Shield | reishi |
+| RM-02d | Energy Spark | cordyceps |
+| RM-02e | Lady Glow | bamboo fungus | Quality assurance of the extract is the Buyer's
+obligation, discharged before the material ships.
+
+What the factory must do is narrow and mechanical:
+
+| Factory obligation | Detail |
+|---|---|
+| Receive and weigh | Weigh each drum on arrival; record weight against the dispatch note |
+| Record identity | Write the drum's lot number and the date received into the batch record |
+| Store correctly | Sealed, below 24 °C, RH below 60%, away from light and odour, segregated from other materials |
+| Use as instructed | Add 2.0 g per 100 g bar per §6. Substitute nothing, blend nothing |
+| Control the draw | Two-person weigh. Record any over-draw. Return the remainder in its original drum |
+| Escalate damage only | If a seal is broken, the drum is damaged, or the lot number does not match the dispatch note, **stop, quarantine and notify the Buyer**. Do not attempt to assess the material yourself |
+
+The extract's specification (species, fruiting body only, 8:1 dual extraction,
+particle size, β-glucan, heavy metals, microbiology) is held in FG-SPEC-002 and
+is warranted by the Buyer to the factory. **The factory is entitled to rely on
+the drum as delivered.** It is not expected to re-test, re-identify or audit the
+material, and no clause of this specification makes it liable for the extract's
+composition.
+
+> **Limit of responsibility:** the factory answers for what it does with the
+> extract — weighing, storage, dispersion, and the finished bar's uniformity.
+> It does not answer for what the extract is.
 
 ## 3.3 RM-03 / RM-04 / RM-05
 Cocoa butter: 100% pure, deodorised, food grade, COA.
@@ -444,6 +536,22 @@ Buyer written approval issued. Release is a **Buyer** decision, not the factory'
 | Print colours | PMS per brand guide; foil Kurz Luxor 385 `[ FILL: confirm with printer ]` |
 | Dieline tolerance | `[ FILL: ± ___ mm ]` |
 
+### 10.2.1 Wrong-carton control — the highest-risk defect in this run
+
+Five SKUs share one bar but have five different cartons. **A correct bar in the
+wrong carton is a labelling failure, a false ingredient declaration and a false
+claims statement at the same time**, and it is visible to any customer who reads
+the box. This is the single most likely way this run fails.
+
+| Control | Requirement |
+|---|---|
+| One SKU at a time | Only the current SKU's cartons at the packing station. All other cartons sealed and palletised elsewhere |
+| Line clearance | Before starting a SKU, remove and count out every carton of the previous SKU. Record the clearance |
+| Count reconciliation | At the end of each SKU: bars made, bars packed, cartons consumed. Cartons consumed must equal bars packed; a discrepancy is an NCR |
+| 100% artwork check | The first 5 and the last 5 cartons of each SKU are checked against the approved artwork for **that** SKU, and signed off |
+| In-process spot check | Every 50 cartons: confirm the carton's SKU matches the extract drum in use |
+| Quarantine on doubt | Any carton whose SKU cannot be confirmed is quarantined, not shipped |
+
 ## 10.3 Tertiary (shipping)
 | Element | Spec |
 |---|---|
@@ -471,8 +579,38 @@ Legal name and address of the responsible entity (**Fungi Socolatae LLC**),
 product name, net weight (100 g), ingredient list in descending order,
 allergen declaration (soy), storage instruction, best-before, batch/lot code,
 country of origin, and the compliance statement
-`Zero psilocybin · Zero anamita muscaria · Zero added caffeine`
+`Zero psilocybin · Zero amanita muscaria · Zero added caffeine`
 `[ FILL: confirm final wording with regulatory review ]`.
+
+### 11.1.1 Per-SKU ingredient declaration
+
+**The ingredient declaration differs by SKU and must name that SKU's own fungus.**
+The carton is printed, so the declaration is already fixed on it — the factory's
+duty is to **verify the carton in hand matches the extract in the drum**, not to
+print anything.
+
+| SKU | Declared fungus (in the ingredient list) |
+|---|---|
+| Body Guard | chaga (*Inonotus obliquus*) |
+| Brain Booster | lion's mane (*Hericium erinaceus*) |
+| Chill Shield | reishi (*Ganoderma lucidum*) |
+| Energy Spark | cordyceps (*Cordyceps militaris*) |
+| Lady Glow | bamboo fungus (*Dictyophora indusiata*) |
+
+**Check before packing:** the fungus named on the carton must match the drum's
+SKU label. A mismatch is a stop-and-quarantine event, not something to note and
+continue. Eight of the ten possible mismatches produce a declaration that is
+simply false.
+
+### 11.1.2 Claims boundary
+
+Pack copy on some SKUs uses benefit language (e.g. "cognitive clarity",
+"cortisol regulation", "systemic defense"). **The factory makes no claim and is
+not responsible for claim substantiation** — that is the Buyer's regulatory
+obligation. The factory's obligation is to print and pack only the approved
+artwork, unaltered. If an employee believes a claim on the carton is unlawful,
+the correct action is to notify the Buyer in writing and continue to the extent
+safe, not to alter or over-sticker the carton.
 
 ## 11.2 Prohibited content
 🔒 No structure/function claims. No "supports memory", "boosts focus",
@@ -650,7 +788,7 @@ passed · balance payment terms satisfied · export documents complete.
 3. Certificate of Origin — Taiwan
 4. Air waybill / bill of lading
 5. Factory's FDA food facility registration number + US agent
-6. Extract COA + finished-bar COA per batch
+6. **Finished-bar COA — five, one per SKU** (the extracts' COAs are supplied by the Buyer and travel with the shipment)
 7. Product specification sheet (this document, current revision)
 8. Insurance certificate `[ FILL: who arranges ]`
 
@@ -702,7 +840,7 @@ Any change to material, supplier, process, facility, mould or artwork requires
 
 | Change type | Approval | Retest |
 |---|---|---|
-| Extract supplier or ratio | Buyer + new COA | full batch |
+| Extract species, supplier or ratio | Buyer notifies in writing, new extract COA issued by Buyer | full batch |
 | Couverture origin or % | Buyer | sample batch |
 | Process parameter | Buyer | IPC validation |
 | Facility or line | Buyer | full audit |
@@ -769,8 +907,11 @@ when training a new line, and when investigating where a defect entered.
 Each box is a controlled process. Arrows are hand-offs; the text on the arrow is
 what must be true at that hand-off for the next process to start.
 
+**This map runs five times — once per SKU, 500 bars each.** Complete one SKU
+through P9 before starting the next; do not interleave SKUs.
+
 ```
-   [ P1  RECEIVING ]  --couverture COA >=85.0% cacao, extract lot verified-->
+   [ P1  RECEIVING ]  --couverture COA verified, extract weighed and lot recorded-->
           |
           v
    [ P2  STORAGE ]   --material in date, seal intact, temp logged-->
@@ -805,21 +946,21 @@ controlled.
 
 | # | Process | Input (source, condition) | Output (receiver, standard) | Measure | Record |
 |---|---|---|---|---|---|
-| P1 | Receiving | Couverture (approved supplier, COA ≥87.0% cacao solids); extract (Buyer, sealed drum, COA) | Accepted material (store, seals intact) or rejected (held, NCR) | Cocoa solids on COA; drum weight vs dispatch note | Goods receipt note (App A) |
+| P1 | Receiving | Couverture (approved supplier, COA ≥87.0% cacao solids); extract (Buyer-supplied, sealed drum) | Accepted material (store, seals intact) or rejected (held, NCR) | Cocoa solids on COA; extract drum weight vs dispatch note | Goods receipt note (App A) |
 | P2 | Storage | Accepted material (P1) | In-date material (formulation, within shelf life) | Temperature ≤24 °C, RH ≤60% | Temperature log |
-| P3 | Formulation | Material (P2); locked formula §6 | Weighed batch (refining, within tolerance) | Each component within ±0.5% of target | Batch record (App B) |
+| P3 | Formulation | Material (P2); locked formula §6; **the one extract for this SKU** | Weighed batch (refining, within tolerance) | Each component within ±0.5% of target; **drum SKU matches carton SKU** | Batch record (App B) |
 | P4 | Refine/conche | Weighed batch (P3) | Refined mass (tempering, <30 µm) | Particle size by gauge | Batch record |
 | P5 | Temper/deposit | Refined mass (P4); PC moulds (clean, dry) | Deposited bars (cooling, 100 ± 2 g) | Temper curve; weight per cavity | Temper log; weight sheet |
 | P6 | Cool/demould | Deposited bars (P5) | Demoulded bars (wrapping, gloss + snap OK) | Visual vs golden sample | Batch record |
-| P7 | Wrap/carton | Bars (P6); foil, cartons, labels (Buyer) | Packed units (QC, complete) | Seal intact; artwork match | Packing record |
-| P8 | QC/release | Packed units (P7); lab results | Released lot (ship, with COA) | All §9 criteria met | COA; release note |
+| P7 | Wrap/carton | Bars (P6); foil, **this SKU's cartons** (Buyer) | Packed units (QC, complete) | Seal intact; **carton SKU = extract SKU**; artwork match | Packing record |
+| P8 | QC/release | Packed units (P7); lab results | Released lot (ship, with **its own COA**) | All §9 criteria met | COA (one per SKU); release note |
 | P9 | Ship | Released lot (P8) | Consignment (Buyer, on time, in condition) | Pre-shipment checklist; temp in transit | Shipping docs §16.6 |
 
 ## E.3 Interfaces that most often fail
 
 | Interface | Failure mode | Control |
 |---|---|---|
-| Buyer → factory (extract) | Drum arrives without COA, or weight short | §3.2 receipt discipline; refuse without COA |
+| Buyer → factory (extract) | Drum arrives damaged, or weight short | §3.2 receipt discipline; stop and notify the Buyer |
 | Receiving → storage | Material accepted on trust, COA unread | §4 requires COA review before acceptance |
 | Formulation → refine | Over-draw of the expensive extract | §6 two-person weigh, over-draw logged |
 | Temper → deposit | Moulds cold or wet, bars bloom | §7 pre-heat and dry check |
