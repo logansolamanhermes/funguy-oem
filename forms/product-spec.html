@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#161311">
+<title>Product Specification &mdash; Fun Guy Chocolate OEM</title>
+<style>
+:root{--ink:#161311;--paper:#F2ECE1;--gold:#D4AF6A;--bronze:#8C6239;--cobalt:#1B4DFF;
+--rule:rgba(22,19,17,.16);--muted:#6b5c4c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);
+font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;
+-webkit-font-smoothing:antialiased;padding:0 0 60px}
+a{color:var(--bronze);text-decoration:none;border-bottom:1px solid rgba(140,98,57,.35)}
+a:active{color:var(--cobalt)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:var(--paper);padding:26px 0 22px;margin-bottom:26px}
+header .wrap{padding:0 18px}
+.eyebrow{font:600 10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
+text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block}
+header h1{font-size:clamp(22px,6vw,30px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+header p{color:rgba(242,236,225,.72);font-size:13.5px;margin-top:8px}
+.back{display:inline-block;margin-top:14px;font:600 11px/1 ui-monospace,monospace;
+letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:0}
+h1,h2,h3,h4{line-height:1.22;letter-spacing:-.015em}
+h1{font-size:clamp(24px,7vw,34px);margin:0 0 14px}
+h2{font-size:clamp(19px,5vw,24px);margin:38px 0 12px;padding-top:16px;border-top:1px solid var(--rule)}
+h3{font-size:17px;margin:26px 0 8px}
+h4{font-size:15px;margin:20px 0 6px;color:var(--bronze)}
+p,li{font-size:15.5px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px 20px}
+li{margin-bottom:7px}
+strong{font-weight:700}
+code{font:600 .88em/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(22,19,17,.055);
+padding:1.5px 5px;border-radius:2px;word-break:break-word}
+hr{border:0;border-top:1px solid var(--rule);margin:26px 0}
+blockquote{border-left:3px solid var(--gold);background:rgba(212,175,106,.13);
+padding:12px 14px;margin:14px 0;font-size:14.5px}
+blockquote p{margin:0 0 6px}
+blockquote p:last-child{margin:0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 0;
+border:1px solid var(--rule);border-radius:3px;background:rgba(255,255,255,.42)}
+table{border-collapse:collapse;width:100%;min-width:440px;font-size:13.5px}
+th{background:rgba(22,19,17,.06);text-align:left;font:700 10.5px/1.35 ui-monospace,monospace;
+letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:9px 10px;
+border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.swipe{font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;
+color:var(--bronze);margin:6px 0 18px;opacity:.8}
+.fill{background:#FFF3C4;box-shadow:0 0 0 1px #E8CF7A inset;border-radius:2px;font-weight:600;
+padding:1px 4px;font-size:.92em}
+.lock{display:inline-block;font:700 9px/1 ui-monospace,monospace;letter-spacing:.1em;
+text-transform:uppercase;color:#fff;background:var(--cobalt);padding:3px 6px;border-radius:2px;
+vertical-align:1px;white-space:nowrap}
+.chk{list-style:none;margin-left:0}
+.chk li{padding-left:24px;position:relative}
+.chk li:before{content:"\2610";position:absolute;left:0;color:var(--bronze);font-size:15px}
+.cards{display:grid;gap:12px;margin:18px 0 8px}
+.card{display:block;background:#fff;border:1px solid var(--rule);border-radius:4px;
+padding:16px 16px 14px}
+.card:active{background:#fffdf5}
+.card .t{font-weight:800;font-size:16px;display:block;color:var(--ink);margin-bottom:4px}
+.card .d{font-size:13.5px;color:var(--muted);display:block;line-height:1.5}
+.card .m{font:600 10px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;
+color:var(--bronze);display:block;margin-bottom:8px}
+.warn{background:var(--ink);color:var(--paper);border-radius:4px;padding:16px 16px 14px;margin:20px 0}
+.warn .h{font:700 10.5px/1.4 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;
+color:var(--gold);display:block;margin-bottom:8px}
+.warn p{font-size:14.5px;color:rgba(242,236,225,.9);margin:0}
+.warn code{background:rgba(242,236,225,.14);color:var(--paper)}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);
+font-size:12px;color:var(--muted)}
+@media(prefers-color-scheme:dark){
+  body{background:#171310;color:#EDE6DA}
+  a{color:var(--gold)}
+  header{background:#0F0C0A}
+  .tw{background:rgba(255,255,255,.04)}
+  th{background:rgba(255,255,255,.06);color:#B9AA93}
+  td,th{border-color:rgba(237,230,218,.16)}
+  code{background:rgba(255,255,255,.1);color:#F5EEE2}
+  .card{background:#211B16;border-color:rgba(237,230,218,.16)}
+  .card .t{color:#EDE6DA}
+  .card .d{color:#B9AA93}
+  .fill{background:#4A3D10;box-shadow:0 0 0 1px #8A7326 inset;color:#FFE9A8}
+  .warn{background:#0F0C0A}
+  h2{border-color:rgba(237,230,218,.16)}
+}
+</style></head><body>
+<header><div class="wrap"><span class="eyebrow">Fun Guy Chocolate &middot; OEM specification</span>
+<h1>Product Specification</h1><p>FG-SPEC-001 — the finished bar</p><a class="back" href="../index.html">&larr; All documents</a></div></header>
+<main class="wrap"><h1>PRODUCT SPECIFICATION / 產品規格書</h1>
+<p><strong>FG-SPEC-001 v1.0</strong> · Buyer: Fungi Socolatae LLC · Brand: Fun Guy Chocolate Supplier: [SUPPLIER LEGAL NAME / 供應商名稱] · Date: ________</p>
+<p><strong>This sheet controls quality. If the factory cannot meet a line, it must say so in writing before quoting.</strong></p>
+<h2>1. Finished product</h2>
+<div class="tw"><table><tr><th>Item</th><th>Requirement</th></tr><tr><td>Format</td><td>100 g bar, moulded, <strong>10 squares of 10 g</strong>, snap-apart</td></tr><tr><td>Emboss</td><td>FC monogram on every square, depth ____ mm, per drawing FG-MOLD-001</td></tr><tr><td>Cacao</td><td>85% couverture declared; <strong>finished cacao ≥83%</strong> — final label figure agreed from the couverture&#x27;s actual cocoa solids</td></tr><tr><td>Chocolate system</td><td>Cocoa mass + cane sugar + cocoa butter (+ soy lecithin, vanilla). <strong>No CBS / 代可可脂, no palm kernel oil, no compound coating</strong></td></tr><tr><td>Extract inclusion</td><td><strong>2.0 g per 100 g bar</strong> (2.0%), milled &lt;30 µm, dispersed without grittiness</td></tr><tr><td>Added cocoa butter</td><td>+1.5% for viscosity (declare on label if it changes composition)</td></tr><tr><td>Lecithin</td><td>+0.3%</td></tr><tr><td>Temper</td><td>Dark chocolate curve; gloss and snap per approved golden sample</td></tr><tr><td>Appearance</td><td>No visible bloom, no sugar bloom, no fat streaks, no air holes on the face</td></tr><tr><td>Dimensions</td><td>____ × ____ × ____ mm ± ____ mm; net weight 100 g ± 2 g</td></tr><tr><td>Shelf life</td><td>____ months at ≤24 °C, RH ≤60%, dark</td></tr><tr><td>Packaging</td><td>Supplied by Buyer: carton, gold inner foil, COA sleeve, seal — packed per FG-ART-001</td></tr></table></div><p class="swipe">swipe the table sideways &rarr;</p>
+<h2>2. Mushroom extract / 機能原料</h2>
+<div class="tw"><table><tr><th>Item</th><th>Requirement</th></tr><tr><td>Species</td><td><em>Hericium erinaceus</em> (猴頭菇 / lion&#x27;s mane) — <strong>this SKU only</strong></td></tr><tr><td>Part</td><td><strong>100% fruiting body / 子實體</strong></td></tr><tr><td>Process</td><td>8:1 dual extract (water + ethanol), <strong>no carrier, no maltodextrin, no grain</strong></td></tr><tr><td>Banned</td><td><strong>菌絲體 mycelium</strong>, myceliated grain, starch filler, undeclared diluent</td></tr><tr><td>Identity</td><td>Verified by NMR or equivalent per drum</td></tr><tr><td>β-glucan</td><td>Measured, with <strong>named method</strong> stated on the COA (no target number printed on pack until measured)</td></tr><tr><td>Safety</td><td>Cd, Pb, As, Hg; total plate count; E. coli; Salmonella; pesticide residue</td></tr><tr><td>COA</td><td>Per drum, supplied to Buyer <strong>before</strong> production; retained 5 years</td></tr></table></div><p class="swipe">swipe the table sideways &rarr;</p>
+<h2>3. Supplier-supplied vs buyer-supplied</h2>
+<p>☐ <strong>Buyer-supplied extract (客供料):</strong> factory receives, weighs, records lot, stores sealed, returns unused; no substitution. Quantity issued: ____ kg. ☐ <strong>Supplier-sourced to this spec:</strong> supplier must submit extract COA + supplier name for Buyer approval <strong>before</strong> the run.</p>
+<h2>4. Acceptance</h2>
+<p>Sampling per AQL ____ (or 100% on first run). Retained samples: 2 bars per batch, held ____ months. Independent lab: ______________________. Retest cost borne by the party whose result is wrong. Remedy ladder: rework → credit note → replacement → termination (per OEM Agreement).</p>
+<h2>5. Golden sample</h2>
+<p>Sealed, dated, initialled by both parties. <strong>This sample defines &quot;correct&quot; for gloss, snap, square geometry and wrapper fit.</strong> Buyer initials: ______ Date: ______  Supplier initials/chop: ______ Date: ______</p>
+<h2>6. Declarations</h2>
+<p>Supplier confirms: no unauthorised ingredients; no subcontracted production; mould not used for any other customer; all records available for audit. Name/title: ______________________  Signature/chop: ______________________</p>
+<footer>Fungi Socolatae LLC &middot; trading as Fun Guy Chocolate &middot; framework v0.1 &middot; CC BY 4.0<br>
+Not legal, regulatory or food-safety advice.</footer>
+</main></body></html>

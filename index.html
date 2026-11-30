@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#161311">
+<title>Fun Guy Chocolate &mdash; OEM Specification</title>
+<style>
+:root{--ink:#161311;--paper:#F2ECE1;--gold:#D4AF6A;--bronze:#8C6239;--cobalt:#1B4DFF;
+--rule:rgba(22,19,17,.16);--muted:#6b5c4c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);
+font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;
+-webkit-font-smoothing:antialiased;padding:0 0 60px}
+a{color:var(--bronze);text-decoration:none;border-bottom:1px solid rgba(140,98,57,.35)}
+a:active{color:var(--cobalt)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:var(--paper);padding:26px 0 22px;margin-bottom:26px}
+header .wrap{padding:0 18px}
+.eyebrow{font:600 10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;
+text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block}
+header h1{font-size:clamp(22px,6vw,30px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+header p{color:rgba(242,236,225,.72);font-size:13.5px;margin-top:8px}
+.back{display:inline-block;margin-top:14px;font:600 11px/1 ui-monospace,monospace;
+letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:0}
+h1,h2,h3,h4{line-height:1.22;letter-spacing:-.015em}
+h1{font-size:clamp(24px,7vw,34px);margin:0 0 14px}
+h2{font-size:clamp(19px,5vw,24px);margin:38px 0 12px;padding-top:16px;border-top:1px solid var(--rule)}
+h3{font-size:17px;margin:26px 0 8px}
+h4{font-size:15px;margin:20px 0 6px;color:var(--bronze)}
+p,li{font-size:15.5px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px 20px}
+li{margin-bottom:7px}
+strong{font-weight:700}
+code{font:600 .88em/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(22,19,17,.055);
+padding:1.5px 5px;border-radius:2px;word-break:break-word}
+hr{border:0;border-top:1px solid var(--rule);margin:26px 0}
+blockquote{border-left:3px solid var(--gold);background:rgba(212,175,106,.13);
+padding:12px 14px;margin:14px 0;font-size:14.5px}
+blockquote p{margin:0 0 6px}
+blockquote p:last-child{margin:0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 0;
+border:1px solid var(--rule);border-radius:3px;background:rgba(255,255,255,.42)}
+table{border-collapse:collapse;width:100%;min-width:440px;font-size:13.5px}
+th{background:rgba(22,19,17,.06);text-align:left;font:700 10.5px/1.35 ui-monospace,monospace;
+letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:9px 10px;
+border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.swipe{font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;
+color:var(--bronze);margin:6px 0 18px;opacity:.8}
+.fill{background:#FFF3C4;box-shadow:0 0 0 1px #E8CF7A inset;border-radius:2px;font-weight:600;
+padding:1px 4px;font-size:.92em}
+.lock{display:inline-block;font:700 9px/1 ui-monospace,monospace;letter-spacing:.1em;
+text-transform:uppercase;color:#fff;background:var(--cobalt);padding:3px 6px;border-radius:2px;
+vertical-align:1px;white-space:nowrap}
+.chk{list-style:none;margin-left:0}
+.chk li{padding-left:24px;position:relative}
+.chk li:before{content:"\2610";position:absolute;left:0;color:var(--bronze);font-size:15px}
+.cards{display:grid;gap:12px;margin:18px 0 8px}
+.card{display:block;background:#fff;border:1px solid var(--rule);border-radius:4px;
+padding:16px 16px 14px}
+.card:active{background:#fffdf5}
+.card .t{font-weight:800;font-size:16px;display:block;color:var(--ink);margin-bottom:4px}
+.card .d{font-size:13.5px;color:var(--muted);display:block;line-height:1.5}
+.card .m{font:600 10px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;
+color:var(--bronze);display:block;margin-bottom:8px}
+.warn{background:var(--ink);color:var(--paper);border-radius:4px;padding:16px 16px 14px;margin:20px 0}
+.warn .h{font:700 10.5px/1.4 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;
+color:var(--gold);display:block;margin-bottom:8px}
+.warn p{font-size:14.5px;color:rgba(242,236,225,.9);margin:0}
+.warn code{background:rgba(242,236,225,.14);color:var(--paper)}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);
+font-size:12px;color:var(--muted)}
+@media(prefers-color-scheme:dark){
+  body{background:#171310;color:#EDE6DA}
+  a{color:var(--gold)}
+  header{background:#0F0C0A}
+  .tw{background:rgba(255,255,255,.04)}
+  th{background:rgba(255,255,255,.06);color:#B9AA93}
+  td,th{border-color:rgba(237,230,218,.16)}
+  code{background:rgba(255,255,255,.1);color:#F5EEE2}
+  .card{background:#211B16;border-color:rgba(237,230,218,.16)}
+  .card .t{color:#EDE6DA}
+  .card .d{color:#B9AA93}
+  .fill{background:#4A3D10;box-shadow:0 0 0 1px #8A7326 inset;color:#FFE9A8}
+  .warn{background:#0F0C0A}
+  h2{border-color:rgba(237,230,218,.16)}
+}
+</style></head><body>
+<header><div class="wrap"><span class="eyebrow">Fungi Socolatae LLC &middot; Fun Guy Chocolate</span>
+<h1>OEM Manufacturing Specification</h1>
+<p>How the bar is made, packed, tested and shipped &mdash; written so a contract
+manufacturer can follow it line by line.</p></div></header>
+<main class="wrap">
+<div class="warn"><span class="h">Read this first</span>
+<p>Section&nbsp;0 of the master spec is one blocking decision: 98&nbsp;g of
+<strong>85% couverture</strong> plus 2&nbsp;g extract yields <strong>83.3%</strong>
+cacao, so the honest label is 83%. Printing 85% requires
+<strong>87% couverture</strong>. Everything else follows that choice.</p></div>
+<h2>Documents</h2>
+<div class="cards"><a class="card" href="spec/master-manufacturing-spec.html"><span class="m">spec</span><span class="t">Master Manufacturing Specification</span><span class="d">18 sections: make, pack, test, ship</span></a>
+<a class="card" href="spec/decisions-worksheet.html"><span class="m">spec</span><span class="t">Decisions Worksheet</span><span class="d">Every blank reduced to a decision</span></a>
+<a class="card" href="forms/purchase-order.html"><span class="m">forms</span><span class="t">Purchase Order</span><span class="d">Order terms with quality and tooling attached</span></a>
+<a class="card" href="forms/product-spec.html"><span class="m">forms</span><span class="t">Product Specification</span><span class="d">FG-SPEC-001 — the finished bar</span></a>
+<a class="card" href="forms/extract-spec.html"><span class="m">forms</span><span class="t">Extract Specification</span><span class="d">FG-SPEC-002 — the mushroom input</span></a>
+<a class="card" href="forms/quality-agreement.html"><span class="m">forms</span><span class="t">Quality Agreement</span><span class="d">Standards, testing, acceptance, remedy</span></a></div>
+<h2>What this framework enforces</h2>
+<ul>
+<li><strong>The dose is the product.</strong> A milligram figure without species,
+plant part, extraction ratio and assay method is not a specification.</li>
+<li><strong>No number prints before the lab returns.</strong> Specs, artwork and web
+pages say &ldquo;awaiting report&rdquo; until a real third-party COA exists.</li>
+<li><strong>Bloom is measurable.</strong> A maximum bloom rate on arrival replaces
+&ldquo;bloom is normal&rdquo;, with retained samples to prove cause.</li>
+<li><strong>Tooling belongs to the brand.</strong> Buyer-paid moulds are marked,
+returned, never reused for another customer.</li>
+<li><strong>Quality is a release gate.</strong> Pass/fail criteria with a remedy
+ladder: rework &rarr; credit &rarr; replacement &rarr; termination.</li>
+</ul>
+<h2>How to use it</h2>
+<ol>
+<li>Read Section&nbsp;0. Decide the cacao figure.</li>
+<li>Fill the decisions worksheet top to bottom &mdash; it is ordered by dependency.</li>
+<li>Send the factory the spec, product spec, extract spec and quality agreement.
+Ask what they cannot meet <em>before</em> quoting.</li>
+<li>Make and sign a golden sample. It becomes the definition of &ldquo;correct&rdquo;.</li>
+<li>No deposit before the manufacturing agreement, IP assignment and signed golden
+sample exist.</li>
+</ol>
+<footer>Documentation CC BY 4.0 &mdash; adapt freely, credit &ldquo;Fun Guy Chocolate
+OEM Specification&rdquo;.<br>Not legal, regulatory or food-safety advice. Commercial
+terms and supplier identities are not published.</footer>
+</main></body></html>
