@@ -579,8 +579,8 @@ nothing is invented.</p>
 
 <div class="metrics">
   <div class="metric"><span class="k">Documents</span><span class="v">7</span><span class="s">spec + forms</span></div>
-  <div class="metric"><span class="k">Sections</span><span class="v">18</span><span class="s">master spec</span></div>
-  <div class="metric"><span class="k">Open fields</span><span class="v">114</span><span class="s">buyer decisions</span></div>
+  <div class="metric"><span class="k">Sections</span><span class="v">74</span><span class="s">master spec</span></div>
+  <div class="metric"><span class="k">Fields to fill</span><span class="v">154</span><span class="s">completed by the factory</span></div>
   <div class="metric"><span class="k">Bar</span><span class="v">100 g</span><span class="s">128 &times; 78 &times; 10 mm ✓</span></div>
   <div class="metric"><span class="k">Carton</span><span class="v">135&times;86&times;13</span><span class="s">mm external ✓ fits</span></div>
 </div>
@@ -590,7 +590,7 @@ nothing is invented.</p>
 85.26 g cacao). The bar is <strong>128 &times; 78 &times; 10 mm</strong>, <strong>100 g</strong>,
 10 squares in a 2 &times; 5 grid. <strong>PC (polycarbonate) moulds are required</strong>,
 made to the buyer's drawing. Wrap is thin aluminium foil into a printed carton.
-<strong>The lion's mane extract is supplied by the buyer</strong> — weigh and record on receipt.</p></div>
+<strong>All five mushroom extracts are supplied by the buyer</strong> — one drum per SKU; weigh and record each on receipt.</p></div>
 
 <p class="h2plain">Documents</p>
 <div class="docs">__CARDS__</div>

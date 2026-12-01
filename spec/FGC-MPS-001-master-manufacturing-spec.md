@@ -3,7 +3,6 @@
 **Document:** FGC-MPS-001 · **Revision:** 0.1 DRAFT · **Date:** 16 November 2026
 **Buyer:** Fungi Socolatae LLC (Wyoming, US) · **Brand:** The Fun Guy Chocolate
 **Manufacturer:** `[ FILL: contracting factory legal name and address ]` — this specification is written for **any** OEM factory engaged by Fungi Socolatae LLC, not a specific site
-**Production context:** **five SKUs x 500 units = 2,500 bars**, matched exactly to the **2,500 printed cartons on hand**; **bar 128 × 78 × 10 mm confirmed, 100 g confirmed by test pour**; **PC plastic moulds are required**; **87% couverture, label 85%**; wrap is thin aluminium foil. **The five printed cartons and the five extracts are supplied by the buyer.**
 
 **Status:** FRAMEWORK — fields marked `[ FILL ]` must be completed and signed before production. Fields marked `🔒` are locked decisions and must not be changed without a written revision.
 
@@ -156,10 +155,11 @@ jointly, in writing.**
 
 ---
 
-# 1A. THE FIVE SKUs — 500 UNITS EACH
+# 1A. THE FIVE SKUs
 
-**This run is five SKUs at 500 units each = 2,500 bars total.** The 2,500 printed
-cartons on hand are consumed exactly, with no waste and no shortfall.
+There are five SKUs. **How many of each to make is a commercial matter and is
+stated in the purchase order, not here.** This section defines what each SKU is,
+so that any quantity can be produced to the same standard.
 
 **Everything except the extract and the carton is identical across the five.**
 Same base couverture, same 98 g + 2 g formula, same 100 g bar, same dimensions,
@@ -168,20 +168,19 @@ deliberate — it means one process validation, one nutrition panel and one
 in-process control regime cover all five SKUs. **The factory must not vary the
 process between SKUs.**
 
-| # | SKU | Extract (Buyer-supplied) | Botanical name | Quantity | Carton colour | Spine text |
-|---|---|---|---|---|---|---|
-| 1 | **Body Guard** | Chaga | *Inonotus obliquus* | 500 | Dark green | `85% CHOCOLATE · CHAGA · SYSTEMIC DEFENSE` |
-| 2 | **Brain Booster** | Lion's mane | *Hericium erinaceus* | 500 | Black | `85% CHOCOLATE · LION'S MANE · COGNITIVE CLARITY` |
-| 3 | **Chill Shield** | Reishi | *Ganoderma lucidum* | 500 | Dark brown + purple/green | `85% CHOCOLATE · REISHI · CORTISOL REGULATION` |
-| 4 | **Energy Spark** | Cordyceps flower | *Cordyceps militaris* | 500 | Dark brown + teal/green | `85% CHOCOLATE · CORDYCEPS · PHYSICAL OUTPUT` |
-| 5 | **Lady Glow** | Bamboo fungus | *Dictyophora indusiata* | 500 | Dark brown + green/teal | `85% CHOCOLATE · BAMBOO FUNGUS · RADIANCE & VITALITY` |
-| | **Total** | | | **2,500** | | |
+| # | SKU | Extract (Buyer-supplied) | Botanical name | Carton colour | Spine text |
+|---|---|---|---|---|---|
+| 1 | **Body Guard** | Chaga | *Inonotus obliquus* | Dark green | `85% CHOCOLATE · CHAGA · SYSTEMIC DEFENSE` |
+| 2 | **Brain Booster** | Lion's mane | *Hericium erinaceus* | Black | `85% CHOCOLATE · LION'S MANE · COGNITIVE CLARITY` |
+| 3 | **Chill Shield** | Reishi | *Ganoderma lucidum* | Dark brown + purple/green | `85% CHOCOLATE · REISHI · CORTISOL REGULATION` |
+| 4 | **Energy Spark** | Cordyceps flower | *Cordyceps militaris* | Dark brown + teal/green | `85% CHOCOLATE · CORDYCEPS · PHYSICAL OUTPUT` |
+| 5 | **Lady Glow** | Bamboo fungus | *Dictyophora indusiata* | Dark brown + green/teal | `85% CHOCOLATE · BAMBOO FUNGUS · RADIANCE & VITALITY` |
 
 ## 1A.1 What this changes for the factory
 
 | Item | Requirement |
 |---|---|
-| Batch structure | **Five separate batches of 500**, not one batch of 2,500. Each batch gets its own batch record and its own finished-product COA |
+| Batch structure | **One batch per SKU.** A batch may not contain two SKUs. Each batch gets its own batch record and its own finished-product COA |
 | Extract handling | **Five different extracts, five different drums.** Each drum is labelled with its SKU. A drum may not be used for a SKU other than the one it was issued for |
 | Changeover | Full line clean-down between SKUs (dry clean, no shared residue). Record the changeover |
 | Carton | Each SKU has its own printed carton. **Wrong-carton is the highest-risk defect in this run** — a Brain Booster bar in a Body Guard box is a labelling failure and an allergen/claims problem |
@@ -228,22 +227,26 @@ SKU stay sealed and palletised until the previous SKU is complete and counted ou
 | 4 | Soy lecithin (emulsifier) | 0.3 g | 0.3% | RM-04 | `[ FILL ]` |
 | 5 | Vanilla `[ FILL: extract / powder / none ]` | `[ FILL: ___ g ]` | `[ FILL ]` | RM-05 | `[ FILL ]` |
 
-**Scale-up — this run is five batches of 500 bars (2,500 total):**
+**Scale-up is arithmetic, not a fixed order:** every component scales linearly
+from the per-bar figure. Multiply by the number of bars ordered.
 
-| Component | Per bar | Per SKU (500) | Five SKUs (2,500) | + loss `[ FILL: ___% ]` |
-|---|---|---|---|---|
-| Couverture 87% | 98.0 g | 49.0 kg | **245.0 kg** | `[ FILL ]` kg |
-| Cocoa butter | 1.5 g | 0.75 kg | 3.75 kg | `[ FILL ]` kg |
-| Lecithin | 0.3 g | 0.15 kg | 0.75 kg | `[ FILL ]` kg |
-| **Extract** | 2.0 g | **1.0 kg per SKU** | **5.0 kg total, split 1 kg per SKU** | supplied by Buyer |
+| Component | Per bar | Per 100 kg of finished bar | Formula |
+|---|---|---|---|
+| Couverture 87% | 98.0 g | 98.0 kg | bars x 0.098 kg |
+| Cocoa butter | 1.5 g | 1.5 kg | bars x 0.0015 kg |
+| Lecithin | 0.3 g | 0.3 kg | bars x 0.0003 kg |
+| **Extract** | 2.0 g | 2.0 kg | **per SKU: bars for that SKU x 0.002 kg** |
 
-> **The extract is split five ways, one drum per SKU.** Total is 5 kg, not 4 kg —
-> five batches of 500, each needing 1.0 kg. Each drum must be labelled with its
-> SKU before it reaches the line. A drum must never be used across two SKUs.
+> **Add process loss** for the factory's own yield — `[ FILL ]`% is the factory's
+> figure, not ours, because it depends on the line. State it in the quotation.
 >
-> **Couverture is the one material bought in bulk for all five SKUs** (245 kg at
-> target). It is the same specification for every SKU, so a single purchase order
-> covers the run.
+> **The extract is supplied by the Buyer, one drum per SKU.** Requisition is
+> per-SKU, never pooled: an order for three SKUs is three separate extract
+> requisitions. Each drum is labelled with its SKU and may not be used across
+> SKUs.
+>
+> **Couverture is the only material common to all five SKUs**, so it can be
+> bought in a single lot for the whole order. Everything else is per-SKU.
 
 > **Mould / tooling — 10-cavity, **2 × 5** grid, **bar 128 × 78 × 10 mm**, 3 mm nominal
 > border (34.5 × 22.0 × 10 mm cavities), circular emblem emboss. **PC (polycarbonate)
@@ -258,12 +261,11 @@ SKU stay sealed and palletised until the previous SKU is complete and counted ou
 > or chlorinated cleaning; store flat and cool, away from heat and sunlight.
 > Mould ownership: LLC property, marked, returned on termination.
 >
-> **The extract is supplied by the buyer — five drums, one per SKU.** 5 kg total
-> is the theoretical requirement for this run (1 kg per 500-bar batch); the buyer
-> ships more to cover loss and retention samples. Extract is the highest
-> unit-cost item — any over-draw must be weighed and recorded, and the remainder
-> returned in its original drum. **Each drum is labelled with its SKU and may not
-> be used for another.**
+> **The extract is supplied by the buyer, one drum per SKU.** Requisition scales
+> with the order (bars x 2.0 g); the buyer ships the margin for loss and retention
+> samples. Extract is the highest unit-cost item — any over-draw must be weighed
+> and recorded, and the remainder returned in its original drum. **Each drum is
+> labelled with its SKU and may not be used for another.**
 
 ---
 
@@ -999,8 +1001,8 @@ when training a new line, and when investigating where a defect entered.
 Each box is a controlled process. Arrows are hand-offs; the text on the arrow is
 what must be true at that hand-off for the next process to start.
 
-**This map runs five times — once per SKU, 500 bars each.** Complete one SKU
-through P9 before starting the next; do not interleave SKUs.
+**This map runs once per SKU.** Complete one SKU through P9 before starting the
+next; do not interleave SKUs.
 
 ```
    [ P1  RECEIVING ]  --couverture COA verified, extract weighed and lot recorded-->

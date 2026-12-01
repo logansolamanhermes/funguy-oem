@@ -12,12 +12,21 @@ PO No. FG-PO-2026-001 · Date: ____ · Page 1 of 1
 
 ## 1. Goods / 品項
 
-| # | Description / 品名 | Spec ref | Qty | Unit price (pre-tax) | Amount |
+| # | SKU | Description / 品名 | Qty (pcs) | Unit price | Amount |
 |---|---|---|---|---|---|
-| 1 | 85% functional dark chocolate bar (87% couverture), 100 g, 128 x 78 x 10 mm, 10 squares, FC monogram embossed / 85%機能巧克力 100g（87%調溫巧克力） | Spec Sheet FG-SPEC-001 v__ | 2,000 pcs | NT$________ | NT$________ |
-| 2 | **PC plastic** custom logo mould, food-grade / PC塑膠客製化模具（食品級） | Drawing FG-MOLD-001 | 1 | NT$________ (free if 代工 fee ≥ NT$[THRESHOLD]) | NT$________ |
+| 1 | Body Guard | 85% dark chocolate bar, 100 g, 128 x 78 x 10 mm, 10 squares — chaga | ________ | ________ | ________ |
+| 2 | Brain Booster | same, 85% dark chocolate bar — lion's mane | ________ | ________ | ________ |
+| 3 | Chill Shield | same, 85% dark chocolate bar — reishi | ________ | ________ | ________ |
+| 4 | Energy Spark | same, 85% dark chocolate bar — cordyceps flower | ________ | ________ | ________ |
+| 5 | Lady Glow | same, 85% dark chocolate bar — bamboo fungus | ________ | ________ | ________ |
+| | | **Total bars** | **________** | | |
+| 6 | — | **PC plastic** mould set, food-grade, to drawing FG-MOLD-001 | ________ sets | ________ | ________ |
 
-Subtotal (未稅) NT$________ · Business tax 5% (營業稅) NT$________ · **Total (含稅) NT$________**
+*All five SKUs are the same bar to the same specification (FG-SPEC-001); they differ
+only in the Buyer-supplied extract and the printed carton. Quantities are stated
+per SKU here and nowhere else — the specification is deliberately quantity-free.*
+
+Subtotal (未稅) ________ · tax at origin ________ · **Total ________**
 
 ## 2. Terms
 

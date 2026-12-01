@@ -57,7 +57,7 @@ A 100 g bar built from 98 g of **85% couverture** plus 2 g of extract contains
 
 Printing "85%" on 85% couverture is false, and it is the kind of error a label
 audit catches. The framework forces the choice into the open at section 0 rather
-than letting it be discovered after 2,000 cartons are printed.
+than letting it be discovered after the cartons are printed.
 
 ---
 

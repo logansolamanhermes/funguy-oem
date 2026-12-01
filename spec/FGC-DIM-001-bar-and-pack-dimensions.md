@@ -13,7 +13,6 @@ Attach this to FGC-MPS-001 as the controlling dimensional data.
 | Cavities per bar | **10**, arranged **2 columns × 5 rows** | CAD view |
 | Cavity emboss | circular emblem, outer ring + spiral motif | CAD view |
 | Bar weight, **confirmed** | **100 g per bar**, 85% dark chocolate + extract mix | Buyer poured a real test bar, 16 Nov 2026 |
-| Boxes on hand | **2,500** | Buyer measurement |
 | Moulds on hand | **silicone** trial mould (10-cavity) + **PC plastic** production moulds | Buyer |
 | Wrap | **thin aluminium foil sheet** (not a printed foil pouch) | Buyer |
 
@@ -88,7 +87,7 @@ The risk moves to the **height**:
 Rigid greyboard is usually 1.5–2.0 mm, and on paper the 1.5 mm case does not clear.
 
 > **Tested and resolved (buyer, 30 Nov 2026): the wrapped bar goes into the
-> printed carton.** The 2,500 cartons on hand are usable. This removes the height
+> printed carton.** The printed carton in use is confirmed usable. This removes the height
 > risk entirely — but it also means **the actual board caliper should be recorded**
 > here, because every future carton reorder must match it. A thinner board on the
 > next print run is a different fit, not the same one.
@@ -108,17 +107,18 @@ That is a legitimate choice for a 10-cavity bar mould — PC is cheap to tool,
 transparent (you can see fill and bubbles), and standard for craft chocolate.
 But it constrains throughput, and that constraint has not been priced:
 
-| Cycle time (mould → fill → set → demould) | 200 fills for 2,000 bars | Working days (8 h) |
-|---|---|---|
-| 30 min | 100 h | 12.5 |
-| 40 min | 133 h | 16.7 |
-| 50 min | 167 h | 20.8 |
-| 60 min | 200 h | 25.0 |
+| Cycle per mould | Bars/hour (10 cavities) | Bars per 8 h shift | Moulds for 1,000 bars/day |
+|---|---|---|---|
+| 30 min | 20 | 160 | 7 |
+| 40 min | 15 | 120 | 9 |
+| 50 min | 12 | 96 | 11 |
+| 60 min | 10 | 80 | 13 |
 
-> **2,000 bars cannot come off one 10-cavity PC mould in a sensible window.**
-> At a realistic 40-minute cycle it is ~17 working days of continuous mould
-> occupancy. Either the factory buys **multiple PC mould sets** (cheap — this is
-> the point of PC), or the run is split across weeks, or the quantity drops.
+> **Throughput is the constraint, not the recipe.** At a 40-minute cycle one
+> 10-cavity mould yields **15 bars an hour, 120 per eight-hour shift**. To sustain
+> 1,000 bars a day the factory needs about **nine mould sets in rotation** — cheap
+> in PC, which is why PC was chosen. State the achievable rate and the mould count
+> in the quotation; the Buyer sets the order quantity against it.
 
 ### 2.4.1 The three questions to put in the RFQ
 
@@ -128,7 +128,7 @@ request for quotation:
 
 1. **Cycle time per mould**, measured on their line for a 100 g, 10-cavity bar —
    minutes from deposit to demould.
-2. **How many PC mould sets they will supply** for a 2,000-bar run, and whether
+2. **How many PC mould sets they will supply**, and the resulting daily output, and whether
    the moulds are charged per set or amortised into the per-bar price.
 3. **Whether the moulds belong to the LLC and leave with us** on termination —
    note the Taichung quotation said the mould may not leave the factory, which
@@ -147,7 +147,7 @@ cost both fall out of the same two numbers.
 | Flex life | PC moulds flex to release; record rated cycles and **retire at the maker's limit** (scratched or crazed moulds produce dull bars) |
 | Cleaning | No abrasives, no chlorinated sanitisers on PC; document the approved method |
 | Storage | Flat, cool, away from heat and sunlight — PC warps and holds warp permanently |
-| Quantity | **`[ OPEN: Taichung OEM to answer ]`** — how many sets they will run for a 2,000-bar order. Ask for their **actual cycle time per mould** — the table above is our estimate, not their figure |
+| Quantity | **`[ OPEN: factory to answer in the quotation ]`** — how many sets, and the resulting daily output. Ask for their **actual cycle time per mould** — the table above is our estimate, not their figure |
 | Replacement | Budget per 1,000 bars, so the cost model includes mould attrition |
 | Ownership | Moulds paid for by the LLC remain LLC property, marked and returned on termination (unchanged) |
 
@@ -158,23 +158,22 @@ recorded per cavity on the first batch.
 
 ---
 
-## 3. RATING AGAINST THE 2,000-BAR PLAN
+## 3. DIMENSIONAL CONSISTENCY CHECK
 
-| Item | Number | Consequence |
+The numbers in this sheet, checked against each other. Any ✗ is a defect in the
+specification, not in the factory's work.
+
+| Item | Number | Verdict |
 |---|---|---|
-| Boxes on hand | 2,500 | 500 spare over a 2,000-bar run — reasonable waste allowance (25%) |
-| Boxes vs 5 printed SKUs | 500 per SKU | **Contradicts the FOCUS-only launch decision.** Five printed SKUs at 500 boxes each cannot fill a 2,000-bar run of one recipe |
-| Carton vs bar | slack 3.5 / 4.0 mm per side | correct fit; height is the real risk on 1.5 mm board (§2.2) |
-| Mould throughput | PC, 10 cavities, ~40 min/cycle | ~17 working days for 2,000 bars on one mould (§2.4) — buy multiple sets |
-| Bar weight | ~100 g | Matches the spec's 100 g net weight ✓ |
-| Squares | 10 | Matches spec ✓ |
-| Extract per bar | 2.0 g | Consistent with measured 100 g after mixing ✓ |
+| Bar weight | 100 g | Matches FGC-MPS-001 net weight ✓ |
+| Squares | 10 in a 2 x 5 grid | Matches the mould drawing ✓ |
+| Extract per bar | 2.0 g of 100 g | Consistent with the measured 100 g after mixing ✓ |
+| Cavity arithmetic | 34.5 x 22.0 x 10 mm at 1.32 g/cm³ | 10 x 10.02 g = 100.2 g ✓ |
+| Carton vs bar | slack 3.5 / 4.0 mm per side | Correct fit ✓ (height depends on board — §2.2) |
+| Mould throughput | PC, 10 cavities, ~40 min/cycle | 15 bars/hour per mould — sets required scale with order volume (§2.4) |
 
-> **The SKU question needs an answer now.** 2,500 cartons already printed across
-> five SKUs means the "one recipe, five packagings" plan has become "five
-> recipes, 500 each" — which reverses internal reference §1 and multiplies COA, extract
-> and label work by five. If the cartons are printed per SKU, the run is
-> committed to five formulations.
+**Nothing here is a quantity commitment.** How many bars, how many cartons and how
+many mould sets are commercial terms and belong in the purchase order.
 
 ---
 
@@ -189,4 +188,4 @@ recorded per cavity on the first batch.
 
 ## Sources
 - Buyer-supplied CAD four-view (16 Nov 2026) and measured values (16 Nov 2026).
-- FGC-MPS-001 §§2, 9, 10; internal reference §1 (one-recipe decision).
+- FGC-MPS-001 §§2, 9, 10.

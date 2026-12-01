@@ -163,8 +163,8 @@ INDEX_ZH = """<span class="eyebrow">The Fun Guy Chocolate · OEM 製造規範</s
 
 <div class="metrics">
   <div class="metric"><span class="k">文件</span><span class="v">7</span><span class="s">規範 + 表單</span></div>
-  <div class="metric"><span class="k">章節</span><span class="v">18</span><span class="s">製造規範總表</span></div>
-  <div class="metric"><span class="k">待填欄位</span><span class="v">114</span><span class="s">買方決策</span></div>
+  <div class="metric"><span class="k">章節</span><span class="v">74</span><span class="s">製造規範總表</span></div>
+  <div class="metric"><span class="k">待填欄位</span><span class="v">154</span><span class="s">由製造廠填寫</span></div>
   <div class="metric"><span class="k">每片重量</span><span class="v">100 g</span><span class="s">128 × 78 × 10 mm ✓</span></div>
   <div class="metric"><span class="k">紙盒</span><span class="v">135×86×13</span><span class="s">mm 外徑 ✓ 可放入</span></div>
 </div>
@@ -173,7 +173,7 @@ INDEX_ZH = """<span class="eyebrow">The Fun Guy Chocolate · OEM 製造規範</s
 <p><strong>本產品標示 85%，使用 <strong>87% 調溫巧克力</strong></strong>（98 g × 0.87 = 85.26 g 可可）。
 磚體為 <strong>128 × 78 × 10 mm</strong>、每片 <strong>100 g</strong>，10 格 2 × 5 排列。
 <strong>需要 PC（聚碳酸酯）塑膠模具</strong>，依買方提供之模具圖制作。
-包裝為薄鋁箔加已印製紙盒。<strong>猴頭菇萃取物由買方提供</strong>，製造廠收料後秤重記錄。</p></div>
+包裝為薄鋁箔加已印製紙盒。<strong>五款菇類萃取物均由買方提供</strong>，每款一桶；製造廠收料後逐桶秤重記錄。</p></div>
 
 <p class="h2plain">文件</p>
 <div class="docs">__CARDS__</div>
